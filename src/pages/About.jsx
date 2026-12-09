@@ -40,7 +40,7 @@ const TRAITS = {
   ],
 };
 
-// Matches the current résumé (public/FanYiH_resume.pdf).
+// Matches the résumés in public/resume/ (EN and ZH PDFs); update both together.
 // The UK volunteer work is the One Sky Collective role.
 const EXPERIENCE = [
   {
@@ -49,27 +49,35 @@ const EXPERIENCE = [
     role: { en: "Front-End Developer", zh: "前端工程師" },
     details: [
       {
-        en: "Owned the front-end build of a new Singapore storefront for a luxury brand, from requirements through launch.",
-        zh: "負責精品品牌新加坡官網的前端建置，從需求到上線。",
+        en: "Led the rebrand of a luxury brand's Singapore Shopify store, from requirements to launch.",
+        zh: "主導精品品牌新加坡 Shopify 官網改版，從需求確認到上線。",
       },
       {
-        en: "Built a gift-with-purchase campaign on native Shopify with automated gift limits; gift-set sales grew 3.7x in 15 days.",
-        zh: "以 Shopify 原生功能打造滿額贈活動，並自動控管贈品數量；禮盒銷售在 15 天內成長 3.7 倍。",
+        en: "Built a delivery flow from scratch by integrating Detrack with Shopify, handling 238 orders in 3 months.",
+        zh: "從零建立配送流程，整合 Detrack 與 Shopify，上線 3 個月處理 238 筆訂單。",
       },
       {
-        en: "Built a member loyalty campaign flow in C# with a backend developer, covering survey, profile updates and points issuance, plus edge cases such as repeat submissions and expired campaigns.",
-        zh: "與後端工程師以 C# 建置會員活動流程，涵蓋問卷、會員資料更新與點數發放，並處理重複送出、活動過期等邊界情況。",
+        en: "Built a pizza brand's member campaign in 20 days with a backend developer, handling duplicate entries and submissions after the campaign ended. In its first two weeks, the campaign brought 81 new members and orders grew 40%.",
+        zh: "與後端工程師合作，20 天內完成披薩品牌會員活動，處理重複參加、活動結束後提交等情境。活動上線兩週新增 81 位會員，訂單成長 40%。",
       },
       {
-        en: "Created self-serve tools for non-engineering teams, including theme settings for marketing to manage non-shipping dates and a browser-based translation tool for store localization.",
-        zh: "為非工程團隊打造自助工具，包括讓行銷自行管理不出貨日期的主題設定，以及用於商店在地化的瀏覽器翻譯工具。",
+        en: "Built a gift-with-purchase campaign on native Shopify. Gift-set sales grew 3.7x in 15 days.",
+        zh: "以 Shopify 原生功能開發滿額贈活動，15 天內禮盒銷量成長 3.7 倍。",
       },
       {
-        en: "Collaborate in English with teams in Japan, Hong Kong, Korea, Singapore and Malaysia on market-specific specs.",
-        zh: "以英文與日本、香港、韓國、新加坡和馬來西亞團隊協作，確認各市場的規格。",
+        en: "Built a 7-step browser tool to turn the Singapore store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
+        zh: "開發 7 步驟的瀏覽器工具，將新加坡官網轉成繁體中文官網。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有出現任何標記錯誤。",
+      },
+      {
+        en: "Built a member registration form with marketing consent tracking, synced to BON CRM. Traced a consent-status tagging error to a third-party app and worked with its developers on the fix.",
+        zh: "開發會員註冊表單與行銷訂閱同意紀錄，並同步至 BON CRM；追查訂閱狀態標記錯誤，定位到第三方 App，並持續與其開發團隊追蹤修正。",
+      },
+      {
+        en: "Worked in English with teams in Japan, Hong Kong, Korea, Singapore and Malaysia to clarify business rules and specs for each market.",
+        zh: "以英文與日本、香港、韓國、新加坡、馬來西亞團隊協作，釐清各市場的業務規則與規格。",
       },
     ],
-    tags: ["Shopify", "C#", { en: "Front-End", zh: "前端" }],
+    tags: ["Shopify", "JavaScript", "Detrack", "BON CRM"],
   },
   {
     period: { en: "Nov 2025 – Jan 2026", zh: "2025.11 – 2026.01" },
@@ -77,11 +85,11 @@ const EXPERIENCE = [
       en: "One Sky Collective (Social Enterprise)",
       zh: "One Sky Collective（社會企業）",
     },
-    role: { en: "Volunteer UI Designer", zh: "UI 設計志工" },
+    role: { en: "Volunteer UI Designer", zh: "志工 UI 設計師" },
     details: [
       {
-        en: "Designed user flows, data visualization, and reward features for a sustainability app, collaborating remotely with international PMs and a React Native team.",
-        zh: "為一款永續 App 設計使用流程、數據視覺化與獎勵功能，並與國際 PM 及 React Native 團隊遠端協作。",
+        en: "Designed user flows, data visualization and reward features for a sustainability app, collaborating remotely with international PMs and a React Native team.",
+        zh: "為永續 App 設計使用者流程、數據視覺化與獎勵功能，與遠端的國際 PM 及 React Native 團隊合作。",
       },
     ],
     tags: ["Figma", "UX", { en: "Remote Collaboration", zh: "遠端協作" }],
@@ -91,28 +99,28 @@ const EXPERIENCE = [
     company: "Neutec Co., Ltd.",
     role: {
       en: "UI/UX Designer & Front-End Developer",
-      zh: "UI/UX 設計師暨前端工程師",
+      zh: "UI/UX 設計師兼前端工程師",
     },
     details: [
       {
-        en: "Designed and developed interfaces for gaming platforms, working with PMs and engineers from concept to release.",
-        zh: "設計並開發遊戲平台介面，與 PM 和工程師合作，從概念到上線。",
+        en: "Designed and built UI for gaming platforms with PMs and engineers.",
+        zh: "與 PM、工程師合作，設計並開發遊戲平台介面。",
       },
       {
-        en: "Simplified game lobby user flows and information architecture, cutting unnecessary steps and improving usability.",
-        zh: "簡化遊戲大廳的使用流程與資訊架構，減少不必要的步驟並提升易用性。",
+        en: "Removed duplicate UI components with engineers and made the game lobby load faster.",
+        zh: "與工程師一起移除重複的 UI 元件，提升遊戲大廳載入速度。",
       },
       {
-        en: "Created reusable design system components, improving UI consistency and reducing duplicate design and engineering work.",
-        zh: "建立可重複使用的 design system 元件，提升介面一致性，減少重複的設計與工程工作。",
+        en: "Simplified game lobby flows and information architecture, removing unnecessary steps.",
+        zh: "簡化遊戲大廳流程與資訊架構，移除不必要的步驟。",
       },
       {
-        en: "Identified product improvements through user research, usability testing and behavioral data analysis.",
-        zh: "透過使用者研究、易用性測試與行為數據分析，找出產品改善方向。",
+        en: "Built reusable design system components to keep the UI consistent.",
+        zh: "建立可重複使用的設計系統元件，維持介面一致性。",
       },
       {
-        en: "Contributed to +30% user retention, +25% engagement and 20% faster page loads through UX and performance work.",
-        zh: "透過 UX 與效能優化，協助使用者留存提升 30%、互動提升 25%，頁面載入加快 20%。",
+        en: "Found UX problems through user research, usability testing and behavior data.",
+        zh: "透過使用者研究、易用性測試與行為數據找出 UX 問題。",
       },
     ],
     tags: [
@@ -128,12 +136,12 @@ const EXPERIENCE = [
     role: { en: "UI Designer", zh: "UI 設計師" },
     details: [
       {
-        en: "Redesigned the mobile purchase flow for security products, lifting conversion 10% and cutting cart abandonment 12%.",
-        zh: "重新設計資安產品的行動版購買流程，轉換率提升 10%，購物車放棄率降低 12%。",
+        en: "Redesigned the mobile purchase flow for security products.",
+        zh: "重新設計資安產品的行動版購買流程。",
       },
       {
-        en: "Created wireframes, prototypes and UI specs in Figma, partnering with developers on responsive builds.",
-        zh: "以 Figma 製作 wireframe、原型與 UI 規格，並與工程師合作完成響應式開發。",
+        en: "Created wireframes, prototypes and UI specs in Figma, and worked with developers on responsive builds.",
+        zh: "以 Figma 製作 wireframe、prototype 與 UI 規格，並與工程師合作完成響應式開發。",
       },
     ],
     tags: ["UI", "Figma", { en: "Product UX", zh: "產品 UX" }],
@@ -147,8 +155,8 @@ const SKILLS = [
       "JavaScript",
       "TypeScript",
       "React",
-      "Vue.js",
       "Next.js",
+      "Vue.js",
       "HTML5",
       "CSS3",
       "Tailwind CSS",
@@ -156,13 +164,13 @@ const SKILLS = [
     ],
   },
   {
-    label: { en: "Front-End Engineering", zh: "前端工程" },
+    label: { en: "Integration", zh: "系統串接" },
     items: [
       "RESTful APIs",
-      "GraphQL",
-      { en: "Responsive Web Design", zh: "響應式網頁設計" },
-      { en: "Accessibility", zh: "無障礙設計" },
-      { en: "Web Performance Optimization", zh: "網頁效能優化" },
+      {
+        en: "Third-party integrations (Detrack, BON CRM)",
+        zh: "三方系統整合（Detrack、BON CRM）",
+      },
     ],
   },
   {
@@ -170,31 +178,38 @@ const SKILLS = [
     items: [
       { en: "User Research", zh: "使用者研究" },
       { en: "Usability Testing", zh: "易用性測試" },
-      { en: "Behavioral Data Analysis", zh: "行為數據分析" },
       { en: "Design Systems", zh: "設計系統" },
-      { en: "Prototyping", zh: "原型設計" },
+      "Prototyping",
+      "Figma",
     ],
   },
   {
     label: { en: "E-commerce Development", zh: "電商開發" },
     items: [
       "Shopify Liquid",
-      "Shopify Functions",
-      { en: "Shopify App Development", zh: "Shopify App 開發" },
-      { en: "E-commerce Business Logic", zh: "電商商業邏輯" },
+      { en: "Theme Development", zh: "佈景主題開發" },
+      { en: "Cart and Checkout Logic", zh: "購物車與結帳規則" },
     ],
   },
   {
     label: { en: "Tools & Collaboration", zh: "工具與協作" },
-    items: ["Git", "GitHub", "npm", "Figma", "Vercel"],
+    items: ["Git", "GitHub", "Vercel"],
   },
 ];
 
+// Both résumés are offered in either site language; `download` names the saved file.
 const FOOTER_LINKS = [
   {
-    label: { en: "View résumé", zh: "查看履歷" },
-    href: { en: "/FanYiH_resume.pdf", zh: "/范翊萱_履歷.pdf" },
-    newTab: true,
+    label: { en: "Résumé (English)", zh: "英文履歷" },
+    href: "/resume/YiHsuan-Fan-Resume-EN.pdf",
+    download: "YiHsuan Fan Design Engineer.pdf",
+    lang: "en",
+  },
+  {
+    label: { en: "Résumé (Chinese)", zh: "中文履歷" },
+    href: "/resume/YiHsuan-Fan-Resume-ZH.pdf",
+    download: "范翊萱_Design Engineer.pdf",
+    lang: "zh-Hant",
   },
   {
     label: { en: "Get in touch", zh: "聯絡我" },
@@ -213,6 +228,7 @@ const COPY = {
   contact: { en: "Résumé and contact", zh: "履歷與聯絡方式" },
   tagsLabel: { en: "Skills used", zh: "使用技能" },
   newTab: { en: "(opens in a new tab)", zh: "（在新分頁開啟）" },
+  pdf: { en: "(PDF download)", zh: "（下載 PDF）" },
 };
 
 // ─── Page ─────────────────────────────────────────────────────
@@ -290,10 +306,16 @@ export default function About() {
               <a
                 href={tx(link.href, language)}
                 className="about-footer__link"
+                download={link.download}
+                hrefLang={link.lang}
+                type={link.download ? "application/pdf" : undefined}
                 target={link.newTab ? "_blank" : undefined}
                 rel={link.newTab ? "noreferrer" : undefined}
               >
                 {t(link.label)}
+                {link.download && (
+                  <span className="sr-only"> {t(COPY.pdf)}</span>
+                )}
                 {link.newTab && (
                   <span className="sr-only"> {t(COPY.newTab)}</span>
                 )}
@@ -308,7 +330,11 @@ export default function About() {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M3 11L11 3M5 3h6v6" />
+                  {link.download ? (
+                    <path d="M7 2v8M3.5 6.5L7 10l3.5-3.5M2.5 12.5h9" />
+                  ) : (
+                    <path d="M3 11L11 3M5 3h6v6" />
+                  )}
                 </svg>
               </a>
             </li>
