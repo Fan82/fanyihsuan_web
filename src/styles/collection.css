@@ -294,7 +294,8 @@
   height: 100%;
 }
 
-.work-article__visual img {
+.work-article__visual img,
+.work-article__visual video {
   display: block;
   width: 100%;
   height: 100%;

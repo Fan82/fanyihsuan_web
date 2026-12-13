@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { UI_COPY, tx, useLanguage } from "../i18n/LanguageContext";
+import ProjectVideo from "./ProjectVideo";
 
 const LAYOUTS = ["wide", "detail", "comparison"];
 // Sections already shown during this page load. Kept in memory so Back from
@@ -127,6 +128,13 @@ export default function Work({ projects }) {
 
 function Visual({ project, layout, eager }) {
   const { language, t } = useLanguage();
+  if (project.video?.src) {
+    return (
+      <figure className="work-article__visual">
+        <ProjectVideo video={project.video} variant="work" eager={eager} />
+      </figure>
+    );
+  }
   const image = project.work?.image;
   const src = image?.src ?? `/projects/${project.id}/hero-mockup.png`;
   const alt = image?.alt

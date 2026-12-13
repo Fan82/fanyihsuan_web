@@ -5,6 +5,8 @@ import { getOutcome } from "../data/outcomes";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { UI_COPY, useLanguage } from "../i18n/LanguageContext";
 import { localizeProject } from "../i18n/projectCh";
+import ProjectVideo from "../components/ProjectVideo";
+import "../styles/case.css";
 
 // ─── Phone Demo Modal ─────────────────────────────────────────
 
@@ -199,11 +201,19 @@ function HeroSection({ project }) {
           </div>
         </div>
 
-        <img
-          src={`/projects/${project.id}/hero-mockup.png`}
-          alt={`${project.name} ${t(UI_COPY.home.keyVisual)}`}
-          className="w-full object-contain drop-shadow-2xl rounded-2xl"
-        />
+        {project.video?.src ? (
+          <ProjectVideo
+            video={project.video}
+            variant="hero"
+            className="w-full aspect-video object-contain rounded-2xl shadow-2xl bg-black"
+          />
+        ) : (
+          <img
+            src={`/projects/${project.id}/hero-mockup.png`}
+            alt={`${project.name} ${t(UI_COPY.home.keyVisual)}`}
+            className="w-full object-contain drop-shadow-2xl rounded-2xl"
+          />
+        )}
       </div>
     </>
   );
@@ -276,6 +286,232 @@ function StorySection({ project }) {
           </div>
         </div>
       ))}
+    </section>
+  );
+}
+
+// ─── Engineering decisions (for projects with `decisions`) ────
+
+// `code` spans in copy: split on backticks, odd parts are code.
+function Inline({ text }) {
+  return text.split("`").map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="case-code">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
+function DecisionBlock({ block }) {
+  switch (block.type) {
+    case "h":
+      return <h4 className="case-subhead">{block.text}</h4>;
+    case "quote":
+      return (
+        <p className="case-quote">
+          <Inline text={block.text} />
+        </p>
+      );
+    case "table":
+      return <CaseTable head={block.head} rows={block.rows} />;
+    case "diagram":
+      return block.name === "dataFlow" ? (
+        <DataFlowDiagram labels={block.labels} />
+      ) : block.name === "storeMigration" ? (
+        <StoreMigrationDiagram labels={block.labels} />
+      ) : null;
+    default:
+      return (
+        <p className="case-p">
+          <Inline text={block.text} />
+        </p>
+      );
+  }
+}
+
+function CaseTable({ head, rows }) {
+  return (
+    <div className="case-table-wrap">
+      <table className="case-table">
+        <thead>
+          <tr>
+            {head.map((cell, i) => (
+              <th key={i} scope="col">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={i}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function FlowArrow({ label, muted = false, style }) {
+  return (
+    <div
+      className={`flow-arrow${muted ? " flow-arrow--muted" : ""}`}
+      style={style}
+      aria-hidden={label ? undefined : "true"}
+    >
+      {label && <span className="flow-arrow__label">{label}</span>}
+    </div>
+  );
+}
+
+// Server Components → read → Store Functions; Client Components → update →
+// Route Handlers → Store Functions; Store Functions → PostgreSQL.
+function DataFlowDiagram({ labels }) {
+  return (
+    <div className="flow">
+      <div className="flow-node" style={{ gridArea: "1 / 1" }}>
+        Server Components
+      </div>
+      <div className="flow-node" style={{ gridArea: "1 / 2" }}>
+        Client Components
+      </div>
+      <FlowArrow label={labels.read} style={{ gridArea: "2 / 1 / 5 / 2" }} />
+      <FlowArrow label={labels.update} style={{ gridArea: "2 / 2" }} />
+      <div className="flow-node" style={{ gridArea: "3 / 2" }}>
+        Route Handlers
+      </div>
+      <FlowArrow style={{ gridArea: "4 / 2" }} />
+      <div className="flow-node flow-node--wide" style={{ gridArea: "5 / 1 / 6 / 3" }}>
+        Store Functions
+      </div>
+      <FlowArrow style={{ gridArea: "6 / 1 / 7 / 3" }} />
+      <div className="flow-node flow-node--db" style={{ gridArea: "7 / 1 / 8 / 3" }}>
+        Supabase PostgreSQL
+      </div>
+    </div>
+  );
+}
+
+// Pages and Route Handlers → Product Store → before: arrays / after: PostgreSQL
+function StoreMigrationDiagram({ labels }) {
+  return (
+    <div className="flow">
+      <div className="flow-node" style={{ gridArea: "1 / 1 / 2 / 3" }}>
+        {labels.callers}
+      </div>
+      <FlowArrow style={{ gridArea: "2 / 1 / 3 / 3" }} />
+      <div className="flow-node flow-node--wide" style={{ gridArea: "3 / 1 / 4 / 3" }}>
+        {labels.store}
+      </div>
+      <FlowArrow label={labels.before} muted style={{ gridArea: "4 / 1" }} />
+      <FlowArrow label={labels.after} style={{ gridArea: "4 / 2" }} />
+      <div className="flow-node flow-node--muted" style={{ gridArea: "5 / 1" }}>
+        {labels.memory}
+      </div>
+      <div className="flow-node flow-node--db" style={{ gridArea: "5 / 2" }}>
+        {labels.db}
+      </div>
+    </div>
+  );
+}
+
+function DecisionNote({ label, text }) {
+  return (
+    <div className="case-note">
+      <p className="case-note__label">{label}</p>
+      <p className="case-note__text">{text}</p>
+    </div>
+  );
+}
+
+function DecisionsSection({ project }) {
+  const { t } = useLanguage();
+  const decisions = project.decisions;
+  if (!decisions?.items?.length) return null;
+
+  return (
+    <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-4">
+      <h2 className="key-title">{t(UI_COPY.project.decisions)}</h2>
+      {decisions.intro && <p className="case-lede">{decisions.intro}</p>}
+
+      {decisions.items.map((item, i) => (
+        <article
+          key={item.question}
+          className="case-decision grid case:grid-cols-[200px_1fr] gap-4 case:gap-16 py-12"
+        >
+          <div className="flex case:flex-col items-baseline case:items-start gap-3 case:gap-2 pt-1">
+            <span className="case-decision__num tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="case-decision__label">{item.title}</span>
+          </div>
+
+          <div className="min-w-0">
+            <h3 className="case-decision__question">{item.question}</h3>
+            <div className="case-body">
+              {item.blocks.map((block, j) => (
+                <DecisionBlock key={j} block={block} />
+              ))}
+            </div>
+            {(item.tradeoff || item.learned) && (
+              <div className="case-notes">
+                {item.tradeoff && (
+                  <DecisionNote
+                    label={t(UI_COPY.project.tradeoff)}
+                    text={item.tradeoff}
+                  />
+                )}
+                {item.learned && (
+                  <DecisionNote
+                    label={t(UI_COPY.project.learned)}
+                    text={item.learned}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function ReflectionSection({ project }) {
+  const { t } = useLanguage();
+  const reflection = project.reflection;
+  if (!reflection?.paragraphs?.length) return null;
+
+  return (
+    <section className="case-reflection px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-12">
+      <h2 className="key-title">{t(UI_COPY.project.reflection)}</h2>
+      <div className="grid case:grid-cols-[200px_1fr] gap-4 case:gap-16">
+        <div aria-hidden="true" />
+        <div className="min-w-0">
+          {reflection.heading && (
+            <h3 className="case-reflection__heading">{reflection.heading}</h3>
+          )}
+          <div className="case-body">
+            {reflection.paragraphs.map((text) => (
+              <p key={text} className="case-p">
+                {text}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -385,6 +621,7 @@ function BackToWork({ id, className = "" }) {
 function OverviewSection({ project }) {
   const { t } = useLanguage();
   if (project.story?.length) return null; // replaced by StorySection
+  if (!project.overview?.problem || !project.overview?.solution) return null;
   return (
     <section className="px-6 pt-12 pb-8 max-w-[1200px] grid gap-10 case:grid-cols-2 case:gap-6 lg:px-12 mx-auto">
       <div className="min-w-0">
@@ -537,6 +774,8 @@ export default function ProjectDetail() {
 
       {/* New story format — shown when project has a `story` array */}
       <StorySection project={project} />
+      <DecisionsSection project={project} />
+      <ReflectionSection project={project} />
 
       {/* Legacy format — shown only when project has no `story` */}
       <OverviewSection project={project} />
