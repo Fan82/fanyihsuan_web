@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "src": "/(.*\\.(png|webp|jpg|jpeg|gif|svg|ico|pdf|html|js|css|woff2?))",
+      "src": "/(.*\\.(png|webp|jpg|jpeg|gif|svg|ico|pdf|html|js|css|woff2?|mp4|webm))",
       "dest": "/$1"
     },
     {
