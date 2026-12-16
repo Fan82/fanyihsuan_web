@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getProject, projects } from "../data/projects";
-import { getOutcome } from "../data/outcomes";
+import { getOutcome, getOutcomeStats } from "../data/outcomes";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { UI_COPY, useLanguage } from "../i18n/LanguageContext";
 import { localizeProject } from "../i18n/projectCh";
@@ -198,6 +198,21 @@ function HeroSection({ project }) {
                 <span className="font-light">{val}</span>
               </div>
             ))}
+            {project.repoUrl && (
+              <div>
+                <small className="block key-title mb-1">
+                  {t(UI_COPY.project.meta.Repo)}
+                </small>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-light underline underline-offset-4"
+                >
+                  {t(UI_COPY.project.viewCode)}
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -219,8 +234,26 @@ function HeroSection({ project }) {
   );
 }
 
+// ─── Summary (TL;DR, right below the hero) ─────────────────────
+
+function SummarySection({ project }) {
+  const { t } = useLanguage();
+  if (!project.summary) return null;
+
+  return (
+    <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-8 pb-4">
+      <div className="case-summary">
+        <p className="case-summary__label">{t(UI_COPY.project.summary)}</p>
+        <p className="case-summary__text">{project.summary}</p>
+      </div>
+    </section>
+  );
+}
+
 // ─── Story (new: for projects with a `story` array) ───────────
 
+// A beat has a label, then either `heading` + `body` (one paragraph), or
+// `paragraphs` / `list` without a heading. `image` is optional.
 function StorySection({ project }) {
   if (!project.story?.length) return null;
 
@@ -263,30 +296,75 @@ function StorySection({ project }) {
           </div>
 
           {/* Right: heading + body */}
-          <div>
-            <h3
-              className="font-medium mb-4 leading-snug"
-              style={{
-                fontSize: "clamp(1.1rem, 2vw, 1.375rem)",
-                color: "var(--accent-text)",
-              }}
-            >
-              {beat.heading}
-            </h3>
-            <p
-              className="leading-relaxed"
-              style={{
-                fontSize: "0.9375rem",
-                color: "var(--accent-text)",
-                opacity: 0.6,
-              }}
-            >
-              {beat.body}
-            </p>
+          <div className="min-w-0">
+            {beat.heading && (
+              <h3
+                className="font-medium mb-4 leading-snug"
+                style={{
+                  fontSize: "clamp(1.1rem, 2vw, 1.375rem)",
+                  color: "var(--accent-text)",
+                }}
+              >
+                {beat.heading}
+              </h3>
+            )}
+            {beat.body && (
+              <p
+                className="leading-relaxed"
+                style={{
+                  fontSize: "0.9375rem",
+                  color: "var(--accent-text)",
+                  opacity: 0.6,
+                }}
+              >
+                {beat.body}
+              </p>
+            )}
+            {(beat.paragraphs?.length > 0 || beat.list?.length > 0) && (
+              <div className="case-body">
+                {beat.paragraphs?.map((text) => (
+                  <p key={text} className="case-p">
+                    <Inline text={text} />
+                  </p>
+                ))}
+                {beat.list?.length > 0 && (
+                  <ul className="case-list">
+                    {beat.list.map((item) => (
+                      <li key={item.term}>
+                        <strong>{item.term}</strong> <Inline text={item.text} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            {beat.image && (
+              <CaseImage src={beat.image.src} alt={beat.image.alt} />
+            )}
           </div>
         </div>
       ))}
     </section>
+  );
+}
+
+// Hides itself if the file is missing, so an unfinished asset never
+// shows as a broken image.
+function CaseImage({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <figure className="case-figure">
+      <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+    </figure>
+  );
+}
+
+function CaseCode({ code, lang }) {
+  return (
+    <pre className="case-pre" data-lang={lang}>
+      <code>{code}</code>
+    </pre>
   );
 }
 
@@ -317,6 +395,10 @@ function DecisionBlock({ block }) {
       );
     case "table":
       return <CaseTable head={block.head} rows={block.rows} />;
+    case "image":
+      return <CaseImage src={block.src} alt={block.alt} />;
+    case "code":
+      return <CaseCode code={block.code} lang={block.lang} />;
     case "diagram":
       return block.name === "dataFlow" ? (
         <DataFlowDiagram labels={block.labels} />
@@ -394,11 +476,17 @@ function DataFlowDiagram({ labels }) {
         Route Handlers
       </div>
       <FlowArrow style={{ gridArea: "4 / 2" }} />
-      <div className="flow-node flow-node--wide" style={{ gridArea: "5 / 1 / 6 / 3" }}>
+      <div
+        className="flow-node flow-node--wide"
+        style={{ gridArea: "5 / 1 / 6 / 3" }}
+      >
         Store Functions
       </div>
       <FlowArrow style={{ gridArea: "6 / 1 / 7 / 3" }} />
-      <div className="flow-node flow-node--db" style={{ gridArea: "7 / 1 / 8 / 3" }}>
+      <div
+        className="flow-node flow-node--db"
+        style={{ gridArea: "7 / 1 / 8 / 3" }}
+      >
         Supabase PostgreSQL
       </div>
     </div>
@@ -413,7 +501,10 @@ function StoreMigrationDiagram({ labels }) {
         {labels.callers}
       </div>
       <FlowArrow style={{ gridArea: "2 / 1 / 3 / 3" }} />
-      <div className="flow-node flow-node--wide" style={{ gridArea: "3 / 1 / 4 / 3" }}>
+      <div
+        className="flow-node flow-node--wide"
+        style={{ gridArea: "3 / 1 / 4 / 3" }}
+      >
         {labels.store}
       </div>
       <FlowArrow label={labels.before} muted style={{ gridArea: "4 / 1" }} />
@@ -441,10 +532,15 @@ function DecisionsSection({ project }) {
   const { t } = useLanguage();
   const decisions = project.decisions;
   if (!decisions?.items?.length) return null;
+  // Items with a `kind` (design / engineering) mix types, so the section
+  // gets a neutral heading and each item shows its kind on the left.
+  const mixed = decisions.items.some((item) => item.kind);
 
   return (
     <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-4">
-      <h2 className="key-title">{t(UI_COPY.project.decisions)}</h2>
+      <h2 className="key-title">
+        {t(mixed ? UI_COPY.project.keyDecisions : UI_COPY.project.decisions)}
+      </h2>
       {decisions.intro && <p className="case-lede">{decisions.intro}</p>}
 
       {decisions.items.map((item, i) => (
@@ -456,7 +552,9 @@ function DecisionsSection({ project }) {
             <span className="case-decision__num tabular-nums">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="case-decision__label">{item.title}</span>
+            <span className="case-decision__label">
+              {item.kind ?? item.title}
+            </span>
           </div>
 
           <div className="min-w-0">
@@ -567,21 +665,34 @@ function ProductLensSection({ project }) {
 function OutcomeSection({ project }) {
   const { language, t } = useLanguage();
   const outcome = getOutcome(project.id, language);
-  if (!outcome) return null;
+  const stats = getOutcomeStats(project.id, language);
+  if (!outcome && !stats.length) return null;
 
   return (
     <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-12 pb-8">
       <h2 className="key-title">{t(UI_COPY.project.outcome)}</h2>
-      <p
-        className="leading-relaxed"
-        style={{
-          fontSize: "clamp(1.125rem, 2vw, 1.5rem)",
-          color: "var(--accent-text)",
-          whiteSpace: "pre-line",
-        }}
-      >
-        {outcome}
-      </p>
+      {stats.length > 0 && (
+        <dl className="case-stats">
+          {stats.map((stat) => (
+            <div key={stat.value} className="case-stat">
+              <dt className="case-stat__label">{stat.label}</dt>
+              <dd className="case-stat__value tabular-nums">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {outcome && (
+        <p
+          className="leading-relaxed"
+          style={{
+            fontSize: "clamp(1.125rem, 2vw, 1.5rem)",
+            color: "var(--accent-text)",
+            whiteSpace: "pre-line",
+          }}
+        >
+          {outcome}
+        </p>
+      )}
     </section>
   );
 }
@@ -760,6 +871,10 @@ export default function ProjectDetail() {
     );
   }
 
+  const isCaseStudy = Boolean(
+    project.story?.length || project.decisions?.items?.length,
+  );
+
   return (
     <main
       id="main"
@@ -771,19 +886,22 @@ export default function ProjectDetail() {
       }}
     >
       <HeroSection project={project} />
+      <SummarySection project={project} />
 
-      {/* New story format — shown when project has a `story` array */}
+      {/* Case study format: story → decisions → result → reflection */}
       <StorySection project={project} />
       <DecisionsSection project={project} />
+      {isCaseStudy && <OutcomeSection project={project} />}
       <ReflectionSection project={project} />
 
       {/* Legacy format — shown only when project has no `story` */}
       <OverviewSection project={project} />
       <ProductLensSection project={project} />
       <InspirationSection project={project} />
+      {/* Process: the step list; on a case study it closes the page as an appendix */}
       <ProcessSection project={project} />
 
-      <OutcomeSection project={project} />
+      {!isCaseStudy && <OutcomeSection project={project} />}
 
       {/* Screens — shown for both formats if screenCount > 0 */}
       <UserFlowSection project={project} />

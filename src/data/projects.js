@@ -1,3 +1,5 @@
+import { CHECK_MARKERS_CODE, DEFLATE_CODE } from "./shopifyTranslationCode";
+
 export const projects = [
   // ─── Ecommerce Admin (latest) ─────────────────────────────────
   {
@@ -235,7 +237,7 @@ export const projects = [
     tagline: "A guided tool for rebuilding a store in another language.",
     tags: ["Workflow Design", "UX Design", "HTML / JavaScript"],
     meta: {
-      Role: "Frontend Engineer · Sole designer, developer and user",
+      Role: "Frontend Engineer · sole designer, developer and user",
       Stack: "HTML · JavaScript · Browser APIs",
       Year: "2026",
       Status: "In use",
@@ -243,46 +245,115 @@ export const projects = [
     desc: "To rebuild an overseas luxury brand client's Singapore store as a Traditional Chinese store for Taiwan, I turned a long chain of exports, cleanup, merges and imports into an eight-step browser tool.",
     focus: "Workflow design · Problem solving",
     demoUrl: "https://fan82.github.io/shopify-translation-demo/",
+    repoUrl: "https://github.com/Fan82/shopify-translation-demo",
     demoMode: "desktop",
+
+    // TL;DR, shown right below the hero.
+    summary:
+      "Rebuilding a client's English Shopify store in Traditional Chinese meant eight order-dependent steps, each with its own file format. I built a single-file browser tool that unlocks steps one by one, prepares clean files for translators and checks every merge. It cut 2,824 source rows to 1,367 for translation, filled all 93 products, and the merge found 0 marker errors.",
 
     story: [
       {
-        label: "Background",
-        heading:
-          "It looked like a translation task. It was a chain of different jobs.",
-        body: "My job at an HK e-commerce company included rebuilding existing Shopify stores in another language. The first was an overseas luxury brand client: its English Singapore store, rebuilt as a separate Traditional Chinese store for Taiwan. That meant exporting translation data, sorting what actually needed translating, merging the translations, then handling the theme, products and images, each with its own file format and its own corner of the Shopify admin. I had joined in July 2026 and had never used Shopify before.",
+        label: "Context & Problem",
+        paragraphs: [
+          "I joined an e-commerce company in Hong Kong in July 2026, with no Shopify experience. My first rebuild: an overseas luxury brand client's English Singapore store, as a separate Traditional Chinese store for Taiwan.",
+          "Each step's output fed the next, so one wrong file broke everything after it. The export mixed real copy with handles, URLs, JSON and repeated sentences, all of which had to be sorted before marketing could translate. The rest lived in my memory: Excel turning IDs into 8.1E+12, translations dropping HTML tags, theme images matched only by exact file name.",
+          "No single step was hard. The difficulty was how much I had to remember and re-check.",
+        ],
+        image: {
+          src: "/projects/shopifyTranslation/case/c1-original-flow.webp",
+          alt: "The original workflow, with the three places it broke",
+        },
       },
       {
-        label: "Problem",
-        heading:
-          "The difficulty wasn't any single step. It was how much I had to remember and re-check.",
-        body: "Each step's output fed the next, so one wrong file broke everything after it. The export mixed real copy with handles, URLs, JSON and the same sentence repeated across products, all of which had to be sorted before marketing could translate. And the details lived in my memory: Excel turning IDs into 8.1E+12, translations dropping HTML tags, theme images found only by exact file name, and content types with no CSV import at all.",
-      },
-      {
-        label: "Approach",
-        heading:
-          "Turn the know-how in my head into a process I can simply follow.",
-        body: "Writing the workflow down, a fixed order appeared, in four stages: prepare the data, translate, migrate the content, then check the new store. Eight steps in all. If the order never changes, it can live in one interface that shows which step I'm on, which files it needs and where to find them in the admin, and hands back files already named for the next step.",
-      },
-      {
-        label: "Solution",
-        heading:
-          "Guidance instead of memory, and checks where mistakes happen.",
-        body: "Steps unlock only when the previous one is done. The translator file shows each sentence once, turns numbers into {1} and HTML into markers like 〔1〕text〔/1〕, and skips handles, URLs, theme sample text and customer fields, logging every skipped row with its reason. At merge, a translation that breaks a marker keeps the original text and is flagged in the report, so broken HTML never reaches the store.",
-      },
-      {
-        label: "Trade-off",
-        heading:
-          "One HTML file with no libraries, because my work computer can't run a terminal.",
-        body: "Python and Node scripts were out, and custom apps aren't allowed on this store. So I wrote the ZIP, XLSX and CSV handling on native browser APIs (CompressionStream, DOMParser, Blob). It means more code to maintain, but it runs anywhere with a double-click, and every file stays on my computer.",
-      },
-      {
-        label: "Reflection",
-        heading:
-          "Design can start from a daily work problem, not only a product idea.",
-        body: "Being the requester, the designer and the user at once meant asking which problems were real and which were just my own habits. If the marketing team or colleagues running other markets start using the tool, I'll test the flow and guidance again with them.",
+        label: "Role & Constraints",
+        list: [
+          {
+            term: "Role:",
+            text: "requester, designer, developer and first user. The marketing team translates the worksheet.",
+          },
+          {
+            term: "No terminal:",
+            text: "my work computer can't run Python or Node scripts.",
+          },
+          { term: "No custom apps:", text: "the store doesn't allow them." },
+          {
+            term: "Local files only:",
+            text: "every file stays on my own computer.",
+          },
+        ],
       },
     ],
+
+    decisions: {
+      items: [
+        {
+          kind: "Design decision",
+          question:
+            "How do I keep someone on track through eight steps that break if one file is wrong?",
+          blocks: [
+            {
+              type: "p",
+              text: "Writing the workflow down, a fixed order appeared in four stages: prepare the data, translate, migrate the content, check the new store. I could speed up single steps, or guide the whole flow. I chose to guide the whole flow, because the errors came from the hand-offs between steps.",
+            },
+            {
+              type: "p",
+              text: "A step unlocks only when the previous one is done. Each step shows which files it needs and where to find them in the Shopify admin, and hands back files already named for the next step.",
+            },
+            {
+              type: "image",
+              src: "/projects/shopifyTranslation/case/d1-step-lock.webp",
+              alt: "Locked steps, with the next file already named",
+            },
+          ],
+          tradeoff:
+            "The tool is stricter than a checklist. I can't jump ahead, even when I know a step is fine.",
+        },
+        {
+          kind: "Design decision",
+          question: "How can translators move formatting without breaking HTML?",
+          blocks: [
+            {
+              type: "p",
+              text: "Translators work in Excel, and a broken tag would reach the live store. So the worksheet shows each sentence once, turns numbers into `{1}` and HTML into markers like `〔1〕text〔/1〕`. Translators can move a marker to fit the word order, but they never see the HTML itself.",
+            },
+            {
+              type: "p",
+              text: "The tool also skips handles, URLs, theme sample text and customer fields, and logs every skipped row with its reason. At merge, a translation that breaks a marker keeps the original text and is flagged in the report.",
+            },
+            {
+              type: "image",
+              src: "/projects/shopifyTranslation/case/d2-marker-before-after.webp",
+              alt: "One row before and after: source HTML, then the translator's view",
+            },
+            { type: "code", lang: "js", code: CHECK_MARKERS_CODE },
+          ],
+          tradeoff:
+            "A flagged row stays in English until someone fixes it, which is safer than shipping broken HTML.",
+        },
+        {
+          kind: "Engineering decision",
+          question:
+            "How do I process ZIP and Excel files with no terminal and no libraries?",
+          blocks: [
+            {
+              type: "p",
+              text: "Scripts were out, and custom apps aren't allowed on this store. So the tool is one HTML file, and the ZIP, XLSX and CSV handling runs on native browser APIs: `CompressionStream`, `DOMParser` and `Blob`. On start, it checks that the browser supports these streams.",
+            },
+            { type: "code", lang: "js", code: DEFLATE_CODE },
+          ],
+          tradeoff:
+            "More code to maintain than a library would need. In return it runs anywhere with a double-click, and every file stays on my computer.",
+        },
+      ],
+    },
+
+    reflection: {
+      paragraphs: [
+        "Design can start from a daily work problem, not only a product idea. Being the requester, the designer and the user at once meant asking which problems were real and which were just my own habits.",
+        "If the marketing team or colleagues running other markets start using the tool, I'll test the flow and guidance again with them.",
+      ],
+    },
 
     process: [
       {
@@ -324,29 +395,6 @@ export const projects = [
         num: "08",
         title: "Check the result",
         desc: "Check the new store item by item: products, theme, collections, pages, menus, both screen sizes and the publishing settings.",
-      },
-    ],
-
-    productLens: [
-      {
-        label: "User",
-        value:
-          "Me, as the engineer rebuilding the store, and the marketing team, who should only ever see clean text to translate.",
-      },
-      {
-        label: "Product Goal",
-        value:
-          "Make a long, order-dependent workflow easy to follow, and catch errors before they reach a live store.",
-      },
-      {
-        label: "Key Decision",
-        value:
-          "Guide the whole workflow step by step, instead of speeding up any single step.",
-      },
-      {
-        label: "Measure",
-        value:
-          "Rows sent to translators, marker errors caught at merge, and products filled without manual edits.",
       },
     ],
 

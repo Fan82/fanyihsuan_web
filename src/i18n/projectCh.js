@@ -1,3 +1,5 @@
+import { CHECK_MARKERS_CODE, DEFLATE_CODE } from "../data/shopifyTranslationCode";
+
 const lensLabelsZh = {
   User: "使用者",
   "Product Goal": "產品目標",
@@ -193,39 +195,103 @@ const PROJECT_ZH = {
       Stack: "HTML · JavaScript · 瀏覽器 API",
       Status: "使用中",
     },
+    summary:
+      "把客戶的英文 Shopify 商店重建成繁體中文站，要走八個前後相依的步驟，每一步的檔案格式都不同。我做了一個單一檔案的瀏覽器工具，依序解鎖步驟、產出乾淨的翻譯檔，並在合併時逐筆檢查。工具把 2,824 筆原始資料整理到 1,367 筆交給翻譯，93 個商品全部填入，合併時標記錯誤為 0。",
     story: [
       {
-        label: "背景",
-        heading: "看起來是翻譯工作，實際上是一連串不同的任務。",
-        body: "我在香港電商公司的工作之一，是把既有的 Shopify 商店重建成另一種語言。第一間是一個海外精品品牌客戶：把英文的新加坡站，重建成獨立的台灣繁體中文站。過程包含匯出翻譯資料、整理真正要翻的內容、合併譯文，再處理主題、商品與圖片，每一段都用不同的檔案格式和後台位置。我在 2026 年 7 月加入，之前從沒用過 Shopify。",
+        label: "背景與問題",
+        paragraphs: [
+          "我在 2026 年 7 月加入一間香港電商公司，之前沒用過 Shopify。第一個重建案是海外精品品牌客戶：把英文的新加坡站，重建成獨立的台灣繁體中文站。",
+          "每一步的產出都是下一步的輸入，選錯一個檔案，後面全錯。匯出的資料混著真正的文案、handle、網址、JSON 和重複的句子，都要先整理才能交給行銷翻譯。其餘細節只存在我腦中：Excel 會把 ID 變成 8.1E+12、譯文可能漏掉 HTML 標籤、主題圖片只認完整檔名。",
+          "單一步驟都不難，難在整個流程要我記住並反覆確認的細節太多。",
+        ],
+        image: {
+          src: "/projects/shopifyTranslation/case/c1-original-flow.webp",
+          alt: "原本的流程，標出三個容易出錯的地方",
+        },
       },
       {
-        label: "問題",
-        heading:
-          "難的不是哪一步，而是整個流程要我記住、判斷和反覆確認的細節太多。",
-        body: "每一步的產出都是下一步的輸入，選錯一個檔案，後面全錯。匯出的資料混著真正的文案、handle、網址、JSON，以及在多個商品重複出現的句子，都要先整理才能交給行銷翻譯。細節也只存在我腦中：Excel 會把 ID 變成 8.1E+12、譯文可能漏掉 HTML 標籤、主題圖片只認完整檔名，還有些內容類型根本無法用 CSV 匯入。",
-      },
-      {
-        label: "方法",
-        heading: "把腦中的經驗，變成可以直接照著走的流程。",
-        body: "把流程寫下來後，出現固定的順序，分成四個階段：準備資料、完成翻譯、搬移內容、最後檢查，共八個步驟。既然順序不變，就能放進同一個介面：告訴我現在在哪一步、需要哪些檔案、去後台哪裡拿，並把下一步要用的檔案直接命名好交給我。",
-      },
-      {
-        label: "解法",
-        heading: "用引導取代記憶，在容易出錯的地方設檢查。",
-        body: "前一步完成，下一步才會解鎖。翻譯檔中每個句子只出現一次，數字轉成 {1}，HTML 轉成〔1〕文字〔/1〕這類標記，並略過 handle、網址、主題範例文字與顧客欄位，每一筆略過的資料都記錄原因。合併時，若譯文破壞了標記，就保留原文並在報告中標出，壞掉的 HTML 不會進到商店。",
-      },
-      {
-        label: "取捨",
-        heading: "單一 HTML 檔、不用任何套件，因為公司電腦不能開終端機。",
-        body: "Python 和 Node 腳本都不能用，這間商店也不允許開發自訂 App。所以我用瀏覽器原生 API（CompressionStream、DOMParser、Blob）處理 ZIP、XLSX 和 CSV。要維護的程式碼比較多，但雙擊就能在任何地方執行，檔案也都留在自己的電腦。",
-      },
-      {
-        label: "反思",
-        heading: "設計可以從日常工作的問題出發，不只是從產品點子開始。",
-        body: "同時身為需求方、設計者和使用者，我得分辨哪些是真正的問題，哪些只是自己的習慣。如果之後行銷團隊或負責其他市場的同事也開始使用，我會再和他們一起測試流程與引導。",
+        label: "角色與限制",
+        list: [
+          {
+            term: "角色：",
+            text: "需求方、設計者、開發者，也是第一個使用者。翻譯工作表由行銷團隊填寫。",
+          },
+          {
+            term: "不能開終端機：",
+            text: "公司電腦無法執行 Python 或 Node 腳本。",
+          },
+          { term: "不能裝自訂 App：", text: "這間商店不允許。" },
+          { term: "檔案留在本機：", text: "所有檔案都留在自己的電腦。" },
+        ],
       },
     ],
+    decisions: {
+      items: [
+        {
+          kind: "設計決策",
+          question: "八個步驟只要一個檔案錯就全錯，怎麼讓人不走偏？",
+          blocks: [
+            {
+              type: "p",
+              text: "把流程寫下來後，出現固定的順序，分成四個階段：準備資料、完成翻譯、搬移內容、檢查新商店。我可以加快單一步驟，也可以引導整個流程。我選了後者，因為錯誤都出在步驟之間的交接。",
+            },
+            {
+              type: "p",
+              text: "前一步完成，下一步才會解鎖。每一步都會告訴我需要哪些檔案、去 Shopify 後台哪裡拿，並把下一步要用的檔案直接命名好交給我。",
+            },
+            {
+              type: "image",
+              src: "/projects/shopifyTranslation/case/d1-step-lock.webp",
+              alt: "鎖定的步驟，以及已經命名好的下一個檔案",
+            },
+          ],
+          tradeoff:
+            "工具比檢查清單嚴格，就算我知道某一步沒問題，也不能跳過。",
+        },
+        {
+          kind: "設計決策",
+          question: "怎麼讓翻譯人員調整格式，又不會把 HTML 改壞？",
+          blocks: [
+            {
+              type: "p",
+              text: "翻譯人員用 Excel 作業，一個壞掉的標籤就會直接進到正式商店。所以翻譯檔中每個句子只出現一次，數字轉成 `{1}`，HTML 轉成 `〔1〕文字〔/1〕` 這類標記。翻譯人員可以依語序移動標記，但看不到 HTML 本身。",
+            },
+            {
+              type: "p",
+              text: "工具也會略過 handle、網址、主題範例文字與顧客欄位，每一筆略過的資料都記錄原因。合併時，若譯文破壞了標記，就保留原文並在報告中標出。",
+            },
+            {
+              type: "image",
+              src: "/projects/shopifyTranslation/case/d2-marker-before-after.webp",
+              alt: "同一列的前後對照：原始 HTML 與翻譯人員看到的內容",
+            },
+            { type: "code", lang: "js", code: CHECK_MARKERS_CODE },
+          ],
+          tradeoff:
+            "被標出的那一列會維持英文，直到有人修正，這比讓壞掉的 HTML 上線安全。",
+        },
+        {
+          kind: "工程決策",
+          question: "不能用終端機、也不能裝套件，怎麼處理 ZIP 和 Excel？",
+          blocks: [
+            {
+              type: "p",
+              text: "腳本不能用，這間商店也不允許自訂 App。所以工具是單一 HTML 檔，ZIP、XLSX 和 CSV 都用瀏覽器原生 API 處理：`CompressionStream`、`DOMParser` 和 `Blob`。啟動時會先確認瀏覽器支援這些串流功能。",
+            },
+            { type: "code", lang: "js", code: DEFLATE_CODE },
+          ],
+          tradeoff:
+            "要維護的程式碼比用套件多。換來的是雙擊就能在任何地方執行，檔案也都留在自己的電腦。",
+        },
+      ],
+    },
+    reflection: {
+      paragraphs: [
+        "設計可以從日常工作的問題出發，不只是從產品點子開始。同時身為需求方、設計者和使用者，我得分辨哪些是真正的問題，哪些只是自己的習慣。",
+        "如果之後行銷團隊或負責其他市場的同事也開始使用，我會再和他們一起測試流程與引導。",
+      ],
+    },
     process: [
       {
         title: "來源商店資料",
@@ -259,12 +325,6 @@ const PROJECT_ZH = {
         title: "檢查搬移結果",
         desc: "逐項檢查新商店：商品、主題、商品系列、頁面、選單、桌機與手機畫面，以及發布設定。",
       },
-    ],
-    productLens: [
-      "我自己，負責重建商店的工程師；以及只需要看到乾淨文字來翻譯的行銷團隊。",
-      "讓一個步驟多、順序不能錯的流程容易跟上，並在錯誤進到正式商店前抓出來。",
-      "引導整個流程一步步完成，而不是只加快其中某一步。",
-      "送給翻譯的列數、合併時抓到的標記錯誤，以及不需手動修改就填好的商品數。",
     ],
   },
   roleFitAnalyzer: {
@@ -616,6 +676,7 @@ export function localizeProject(project, language) {
     tags: copy.tags ?? project.tags,
     tagline: copy.tagline ?? project.tagline,
     desc: copy.desc ?? project.desc,
+    summary: copy.summary ?? project.summary,
     focus: copy.focus ?? project.focus,
     meta: {
       ...project.meta,
