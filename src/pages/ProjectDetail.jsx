@@ -238,14 +238,24 @@ function HeroSection({ project }) {
 
 function SummarySection({ project }) {
   const { t } = useLanguage();
-  if (!project.summary) return null;
+  const summary = project.summary;
+  if (!summary?.length) return null;
 
   return (
     <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-8 pb-4">
-      <div className="case-summary">
-        <p className="case-summary__label">{t(UI_COPY.project.summary)}</p>
-        <p className="case-summary__text">{project.summary}</p>
-      </div>
+      <h2 className="key-title">{t(UI_COPY.project.summary)}</h2>
+      {typeof summary === "string" ? (
+        <p className="case-summary__text">{summary}</p>
+      ) : (
+        <div className="case-summary-grid">
+          {summary.map((item) => (
+            <div key={item.label} className="case-summary-card">
+              <p className="case-summary-card__label">{item.label}</p>
+              <p className="case-summary-card__text">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -360,11 +370,23 @@ function CaseImage({ src, alt }) {
   );
 }
 
+// Collapsed by default so the decision reads as text first.
 function CaseCode({ code, lang }) {
+  const { t } = useLanguage();
+  const lines = code.split("\n").length;
   return (
-    <pre className="case-pre" data-lang={lang}>
-      <code>{code}</code>
-    </pre>
+    <details className="case-code-toggle">
+      <summary>
+        {t(UI_COPY.project.showCode)}
+        <span className="case-code-toggle__meta">
+          {lang ? `${lang} · ` : ""}
+          {t({ en: `${lines} lines`, zh: `${lines} 行` })}
+        </span>
+      </summary>
+      <pre className="case-pre" data-lang={lang}>
+        <code>{code}</code>
+      </pre>
+    </details>
   );
 }
 

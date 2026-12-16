@@ -248,9 +248,21 @@ export const projects = [
     repoUrl: "https://github.com/Fan82/shopify-translation-demo",
     demoMode: "desktop",
 
-    // TL;DR, shown right below the hero.
-    summary:
-      "Rebuilding a client's English Shopify store in Traditional Chinese meant eight order-dependent steps, each with its own file format. I built a single-file browser tool that unlocks steps one by one, prepares clean files for translators and checks every merge. It cut 2,824 source rows to 1,367 for translation, filled all 93 products, and the merge found 0 marker errors.",
+    // Summary, shown right below the hero as three cards.
+    summary: [
+      {
+        label: "Problem",
+        text: "Rebuilding a client's English Shopify store in Traditional Chinese meant eight order-dependent steps, each with its own file format.",
+      },
+      {
+        label: "What I built",
+        text: "A single-file browser tool that unlocks steps one by one, prepares clean files for translators and checks every merge.",
+      },
+      {
+        label: "Result",
+        text: "2,824 source rows cut to 1,367 for translation, all 93 products filled, and 0 marker errors in the merge.",
+      },
+    ],
 
     story: [
       {
