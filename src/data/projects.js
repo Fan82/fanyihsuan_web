@@ -364,7 +364,7 @@ export const projects = [
 
     reflection: {
       paragraphs: [
-        "The tool locks each step until the last one is done. I built that rule for safety, yet I still wanted to skip ahead on steps I trusted. If other teams start using it, the first thing I'll test is where that strictness helps and where it only slows people down.",
+        "The tool locks each step until the previous one is done. I built that rule for safety, yet I still wanted to skip ahead on steps I trusted. If other teams start using it, the first thing I'll test is where that strictness helps and where it only slows people down.",
       ],
     },
 

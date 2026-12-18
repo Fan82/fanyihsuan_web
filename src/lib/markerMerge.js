@@ -6,28 +6,28 @@
 export const SOURCE = [
   { t: "text", v: "Hand-picked " },
   { t: "open", id: 1 },
-  { t: "text", v: "Medjool dates" },
+  { t: "text", v: "high-mountain oolong" },
   { t: "close", id: 1 },
-  { t: "text", v: ", filled with " },
+  { t: "text", v: ", scented with " },
   { t: "open", id: 2 },
-  { t: "text", v: "roasted almonds" },
+  { t: "text", v: "osmanthus flowers" },
   { t: "close", id: 2 },
   { t: "text", v: ". Box of " },
   { t: "num", id: 1 },
-  { t: "text", v: "." },
+  { t: "text", v: " tea bags." },
 ];
 
 export const TAGS = {
   1: ["<strong>", "</strong>"],
-  2: ['<a href="/collections/almonds">', "</a>"],
+  2: ['<a href="/collections/osmanthus">', "</a>"],
 };
 export const NUMS = { 1: "12" };
 
 export const PRESETS = {
-  valid: "以〔2〕烘焙杏仁〔/2〕夾餡的精選〔1〕椰棗〔/1〕，每盒 {1} 顆。",
-  drop: "以〔2〕烘焙杏仁夾餡的精選〔1〕椰棗〔/1〕，每盒 {1} 顆。",
-  num: "以〔2〕烘焙杏仁〔/2〕夾餡的精選〔1〕椰棗〔/1〕，每盒十二顆。",
-  cross: "以〔2〕烘焙〔1〕杏仁〔/2〕夾餡的椰棗〔/1〕，每盒 {1} 顆。",
+  valid: "以〔2〕桂花〔/2〕薰香的手採〔1〕高山烏龍〔/1〕，每盒 {1} 包。",
+  drop: "以〔2〕桂花薰香的手採〔1〕高山烏龍〔/1〕，每盒 {1} 包。",
+  num: "以〔2〕桂花〔/2〕薰香的手採〔1〕高山烏龍〔/1〕，每盒十二包。",
+  cross: "以〔2〕桂花〔1〕薰香〔/2〕的高山烏龍〔/1〕，每盒 {1} 包。",
 };
 
 export function parse(cell) {
