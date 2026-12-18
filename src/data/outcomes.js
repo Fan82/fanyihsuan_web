@@ -9,8 +9,10 @@
 export const OUTCOMES = {
   ecommerceAdmin: { en: "", zh: "" },
   shopifyTranslation: {
-    en: "The client's Taiwan store was built with the tool and is live in preview mode.\n\nWhen 8 products failed to import on category metafield conflicts, I re-exported only those 8, then built a partial re-import into step 6, so it no longer needs a manual fix.",
-    zh: "這個海外精品品牌客戶的台灣站以這個工具建置完成，目前以預覽模式上線。\n\n有 8 個商品因分類 metafield 衝突匯入失敗時，我只重新匯出這 8 個，之後把部分重新匯入做進第 6 步，不必再手動修正。",
+    // Result now lives in the Summary card; the old text is in
+    // docs/case-study-originals/shopifyTranslation.md.
+    en: "",
+    zh: "",
   },
   roleFitAnalyzer: { en: "", zh: "" },
   runApp: { en: "", zh: "" },

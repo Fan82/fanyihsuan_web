@@ -148,12 +148,12 @@ export const projects = [
     tagline: "A guided tool for rebuilding a store in another language.",
     tags: ["Workflow Design", "UX Design", "HTML / JavaScript"],
     meta: {
-      Role: "Frontend Engineer · sole designer, developer and user",
+      Role: "Frontend Engineer · solo designer and developer",
       Stack: "HTML · JavaScript · Browser APIs",
       Year: "2026",
       Status: "In use",
     },
-    desc: "To rebuild an overseas luxury brand client's Singapore store as a Traditional Chinese store for Taiwan, I turned a long chain of exports, cleanup, merges and imports into an eight-step browser tool.",
+    desc: "An eight-step browser tool for rebuilding a client's Shopify store in Traditional Chinese.",
     focus: "Workflow design · Problem solving",
     demoUrl: "https://fan82.github.io/shopify-translation-demo/",
     repoUrl: "https://github.com/Fan82/shopify-translation-demo",
@@ -163,15 +163,15 @@ export const projects = [
     summary: [
       {
         label: "Problem",
-        text: "Rebuilding a client's English Shopify store in Traditional Chinese meant eight order-dependent steps, each with its own file format.",
+        text: "Rebuilding an English Shopify store in Traditional Chinese took eight order-dependent steps.",
       },
       {
         label: "What I built",
-        text: "A single-file browser tool that unlocks steps one by one, prepares clean files for translators and checks every merge.",
+        text: "A single-file browser tool that unlocks steps in order and checks every merge.",
       },
       {
         label: "Result",
-        text: "2,824 source rows cut to 1,367 for translation, all 93 products filled, and 0 marker errors in the merge.",
+        text: "Taiwan store live in preview. 2,824 source rows cut to 1,367 for translation, all 93 products filled, 0 marker errors.",
       },
     ],
 
@@ -179,32 +179,18 @@ export const projects = [
       {
         label: "Context & Problem",
         paragraphs: [
-          "Excel turned product IDs into 8.1E+12. Translations dropped HTML tags. Theme images matched only by exact file name. My first Shopify rebuild, an overseas luxury brand's English Singapore store as a Traditional Chinese store for Taiwan, was a chain of steps where one wrong file broke everything after it.",
-          "The export mixed real copy with handles, URLs, JSON and repeated sentences, all of which had to be sorted before marketing could translate.",
-          "No single step was hard. The difficulty was how much I had to remember and re-check.",
+          "I rebuilt a luxury brand's English Shopify store in Traditional Chinese for Taiwan. One wrong file, like Excel turning IDs into 8.1E+12, broke every later step.",
         ],
-        image: {
-          src: "/projects/shopifyTranslation/case/c1-original-flow.webp",
-          alt: "The original workflow, with the three places it broke",
+        flow: {
+          label: "Four stages, eight steps",
+          caption: "Each step's files feed the next.",
+          stages: [
+            { name: "Prepare data", steps: ["Source store data", "Translation scope"] },
+            { name: "Translate", steps: ["Translation worksheet", "Import translations"] },
+            { name: "Migrate content", steps: ["Theme & images", "Products", "Manual content"] },
+            { name: "Check", steps: ["Check the result"] },
+          ],
         },
-      },
-      {
-        label: "Role & Constraints",
-        list: [
-          {
-            term: "Role:",
-            text: "requester, designer, developer and first user. The marketing team translates the worksheet.",
-          },
-          {
-            term: "No terminal:",
-            text: "my work computer can't run Python or Node scripts.",
-          },
-          { term: "No custom apps:", text: "the store doesn't allow them." },
-          {
-            term: "Local files only:",
-            text: "every file stays on my own computer.",
-          },
-        ],
       },
     ],
 
@@ -213,38 +199,23 @@ export const projects = [
         {
           kind: "Design decision",
           question:
-            "How do I keep someone on track through eight steps that break if one file is wrong?",
+            "How do I keep eight fragile steps on track?",
           blocks: [
             {
               type: "p",
-              text: "Writing the workflow down, a fixed order appeared in four stages: prepare the data, translate, migrate the content, check the new store. I could speed up single steps, or guide the whole flow. I chose to guide the whole flow, because the errors came from the hand-offs between steps.",
+              text: "Errors came from hand-offs between steps, so I guided the whole flow: each step unlocks only after the previous one passes its file checks.",
             },
             {
-              type: "p",
-              text: "A step unlocks only when the previous one is done. Each step shows which files it needs and where to find them in the Shopify admin, and hands back files already named for the next step.",
-            },
-            {
-              type: "flow",
-              label: "Four stages, eight steps",
-              stages: [
-                {
-                  name: "Prepare data",
-                  steps: ["Source store data", "Translation scope"],
-                },
-                {
-                  name: "Translate",
-                  steps: ["Translation worksheet", "Import translations"],
-                },
-                {
-                  name: "Migrate content",
-                  steps: ["Theme & images", "Products", "Manual content"],
-                },
-                { name: "Check", steps: ["Check the result"] },
-              ],
+              type: "figure",
+              media: "image",
+              src: "/projects/shopifyTranslation/case/d1-step-check.webp",
+              srcMobile: "/projects/shopifyTranslation/case/d1-step-check-mobile.webp",
+              alt: "Step 1 of 8: both exported files are checked, and a Data check panel confirms them before Confirm and continue",
+              caption: "Step 2 stays locked until both exports pass.",
             },
           ],
           tradeoff:
-            "The tool is stricter than a checklist. I can't jump ahead, even when I know a step is fine.",
+            "Stricter than a checklist: I can't skip a step I trust.",
         },
         {
           kind: "Design decision",
@@ -253,32 +224,45 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "Translators work in Excel, and a broken tag would reach the live store. So the worksheet shows HTML as markers like `〔1〕text〔/1〕` that translators can move but never see as code. At merge, every marker is checked, and a broken row keeps its original text.",
+              text: "Marketing translates in Excel, where one broken tag reaches the live store. So HTML becomes movable markers like `〔1〕text〔/1〕`, and rows with broken markers keep the original.",
             },
             { type: "demo", name: "markerMerge" },
           ],
           tradeoff:
-            "A flagged row stays in English until someone fixes it, which is safer than shipping broken HTML.",
+            "A flagged row stays in English until fixed: safer than broken HTML.",
         },
         {
           kind: "Engineering decision",
           question:
-            "How do I process ZIP and Excel files with no terminal and no libraries?",
+            "How do I handle ZIP and Excel files without scripts?",
           blocks: [
             {
               type: "p",
-              text: "Scripts were out, and custom apps aren't allowed on this store. So the tool is one HTML file, and the ZIP, XLSX and CSV handling runs on native browser APIs: `CompressionStream`, `DOMParser` and `Blob`. On start, it checks that the browser supports these streams.",
+              text: "My work computer can't run scripts and custom apps are banned, so the tool is one HTML file on native browser APIs.",
+            },
+            {
+              type: "figure",
+              media: "diagram",
+              name: "browserFiles",
+              labels: {
+                boundary: "Inside the browser · no server",
+                input: "ZIP · XLSX · CSV",
+                read: "Unzip & parse",
+                check: "Check & merge",
+                output: "Files for the next step",
+              },
+              caption: "Read, checked and written inside one page.",
             },
           ],
           tradeoff:
-            "More code to maintain than a library would need. In return it runs anywhere with a double-click, and every file stays on my computer.",
+            "More code than a library, but it runs with a double-click.",
         },
       ],
     },
 
     reflection: {
       paragraphs: [
-        "The tool locks each step until the previous one is done. I built that rule for safety, yet I still wanted to skip ahead on steps I trusted. If other teams start using it, the first thing I'll test is where that strictness helps and where it only slows people down.",
+        "I built the step lock for safety, yet still wanted to skip steps I trusted. That tension is the first thing I'd test with other teams.",
       ],
     },
 

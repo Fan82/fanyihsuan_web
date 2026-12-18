@@ -278,7 +278,7 @@ function StorySection({ project }) {
       {project.story.map((beat, i) => (
         <div
           key={beat.label}
-          className="grid case:grid-cols-[200px_1fr] gap-4 case:gap-16 py-12"
+          className="grid grid-cols-1 case:grid-cols-[200px_1fr] gap-4 case:gap-x-16 case:gap-y-0 py-12"
           style={{
             borderTop: "1px solid rgba(255,255,255,0.07)",
           }}
@@ -358,6 +358,18 @@ function StorySection({ project }) {
               <CaseImage src={beat.image.src} alt={beat.image.alt} />
             )}
           </div>
+          {beat.flow && (
+            <div className="case-wide case:col-span-full">
+              <figure className="case-figure case-figure--flow" data-figure="">
+                <StageFlow label={beat.flow.label} stages={beat.flow.stages} />
+                {beat.flow.caption && (
+                  <figcaption className="case-figure__caption">
+                    {beat.flow.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          )}
         </div>
       ))}
     </section>
@@ -398,38 +410,35 @@ function WideBlock({ block }) {
   if (block.type === "flow")
     return <StageFlow label={block.label} stages={block.stages} />;
   if (block.type === "demo" && block.name === "markerMerge")
-    return <MarkerMergeDemo />;
+    return (
+      <div data-figure="">
+        <MarkerMergeDemo />
+      </div>
+    );
   return null;
 }
 
 // Stages in order, each with its numbered steps. Numbers run across stages.
+// The numbers are CSS counters: decoration, kept out of the page text.
 function StageFlow({ label, stages }) {
-  let n = 0;
   return (
     <ol className="stage-flow" aria-label={label}>
-      {stages.map((stage, i) => (
+      {stages.map((stage) => (
         <li key={stage.name} className="stage-flow__stage">
           <p className="stage-flow__name">
-            <span className="stage-flow__num tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
+            <span className="stage-flow__num tabular-nums" aria-hidden="true" />
             {stage.name}
           </p>
           <ol className="stage-flow__steps">
-            {stage.steps.map((step) => {
-              n += 1;
-              return (
-                <li key={step} className="stage-flow__step">
-                  <span
-                    className="stage-flow__step-num tabular-nums"
-                    aria-hidden="true"
-                  >
-                    {n}
-                  </span>
-                  {step}
-                </li>
-              );
-            })}
+            {stage.steps.map((step) => (
+              <li key={step} className="stage-flow__step">
+                <span
+                  className="stage-flow__step-num tabular-nums"
+                  aria-hidden="true"
+                />
+                {step}
+              </li>
+            ))}
           </ol>
         </li>
       ))}
@@ -503,6 +512,7 @@ function Diagram({ name, labels }) {
     return <StoreMigrationDiagram labels={labels} />;
   if (name === "migrationPaths")
     return <MigrationPathsDiagram labels={labels} />;
+  if (name === "browserFiles") return <BrowserFilesDiagram labels={labels} />;
   return null;
 }
 
@@ -525,7 +535,7 @@ function CaseFigure({ block }) {
       />
     );
   } else if (block.media === "image") {
-    media = (
+    const img = (
       <img
         src={block.src}
         alt={block.alt}
@@ -533,6 +543,15 @@ function CaseFigure({ block }) {
         className="case-figure__media"
         onError={fail}
       />
+    );
+    // Optional tighter crop for phones, where a full screen is too small to read.
+    media = block.srcMobile ? (
+      <picture>
+        <source media="(max-width: 640px)" srcSet={block.srcMobile} />
+        {img}
+      </picture>
+    ) : (
+      img
     );
   } else if (block.media === "diagram") {
     media = <Diagram name={block.name} labels={block.labels} />;
@@ -647,6 +666,31 @@ function MigrationPathsDiagram({ labels }) {
           {labels.mockApi}
         </div>
         <p className="flow-note">{labels.othersNote}</p>
+      </div>
+    </div>
+  );
+}
+
+// One HTML page: files in → unzip & parse → check & merge → files out,
+// all inside a browser boundary. Native APIs label the two middle steps.
+function BrowserFilesDiagram({ labels }) {
+  return (
+    <div className="flow flow--browser">
+      <div className="flow-node">{labels.input}</div>
+      <FlowArrow />
+      <div className="flow-boundary">
+        <p className="flow-boundary__title">{labels.boundary}</p>
+        <div className="flow-node">
+          {labels.read}
+          <span className="flow-node__api">DecompressionStream · DOMParser</span>
+        </div>
+        <FlowArrow />
+        <div className="flow-node">{labels.check}</div>
+        <FlowArrow />
+        <div className="flow-node">
+          {labels.output}
+          <span className="flow-node__api">CompressionStream · Blob</span>
+        </div>
       </div>
     </div>
   );

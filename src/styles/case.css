@@ -367,6 +367,7 @@ video.case-figure__media {
 
 /* ── Stage flow (four stages, eight steps) ── */
 .stage-flow {
+  counter-reset: stage step;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -519,4 +520,61 @@ video.case-figure__media {
   .flow--lanes {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ── Browser-only file path (one column, browser boundary) ── */
+.flow--browser {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.flow--browser > .flow-node,
+.flow-boundary > .flow-node {
+  width: min(100%, 22rem);
+}
+
+.flow-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 28rem);
+  padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 1.25rem;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 0.875rem;
+}
+
+.flow-boundary__title {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.flow-node__api {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--accent-text) 60%, transparent);
+}
+
+.case-figure--flow {
+  margin: 0;
+}
+
+.stage-flow__stage {
+  counter-increment: stage;
+}
+
+.stage-flow__num::before {
+  content: counter(stage, decimal-leading-zero);
+}
+
+.stage-flow__step {
+  counter-increment: step;
+}
+
+.stage-flow__step-num::before {
+  content: counter(step);
 }
