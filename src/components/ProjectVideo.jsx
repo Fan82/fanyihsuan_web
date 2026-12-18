@@ -8,15 +8,25 @@ import { tx, useLanguage } from "../i18n/LanguageContext";
  *         screen so several sections never decode at once.
  *   hero  Case study: muted autoplay once, with controls so the voice-over
  *         can be turned on.
+ *   figure  A clip inside a case study section: muted loop, no controls,
+ *         plays only while on screen, shows `video.poster` until then.
  *
  * Under reduced motion nothing autoplays; the controls are shown instead.
  * Playback is started from JS because React doesn't write the `muted`
  * attribute, which some browsers check before allowing autoplay.
  */
-export default function ProjectVideo({ video, variant = "work", eager = false, className = "" }) {
+export default function ProjectVideo({
+  video,
+  variant = "work",
+  eager = false,
+  className = "",
+  onError,
+}) {
   const { language } = useLanguage();
   const ref = useRef(null);
   const isWork = variant === "work";
+  // Figure clips loop silently on screen, like the Work section.
+  const loops = isWork || variant === "figure";
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -27,7 +37,7 @@ export default function ProjectVideo({ video, variant = "work", eager = false, c
     el.muted = true;
     const play = () => el.play().catch(() => {});
 
-    if (!isWork) {
+    if (!loops) {
       play();
       return undefined;
     }
@@ -41,20 +51,22 @@ export default function ProjectVideo({ video, variant = "work", eager = false, c
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [isWork, reduced]);
+  }, [loops, reduced]);
 
   return (
     <video
       ref={ref}
       className={className}
-      // #t=0.1 shows a real frame before playback, since there's no poster.
-      src={`${video.src}#t=0.1`}
+      // Without a poster, #t=0.1 shows a real frame before playback.
+      src={video.poster ? video.src : `${video.src}#t=0.1`}
+      poster={video.poster}
       aria-label={tx(video.label, language)}
       muted
       playsInline
-      loop={isWork}
-      controls={!isWork || reduced}
-      preload={eager || !isWork ? "auto" : "metadata"}
+      loop={loops}
+      controls={!loops || reduced}
+      preload={eager || !loops ? "auto" : "metadata"}
+      onError={onError}
     />
   );
 }

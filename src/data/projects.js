@@ -22,13 +22,11 @@ export const projects = [
       Year: "2026",
       Status: "Live",
     },
-    desc: "An admin dashboard for a small online shop team to manage products, orders and customers. I built it with Next.js and PostgreSQL to understand how the admin side of an e-commerce store works.",
+    desc: "An admin dashboard for a small online shop team to manage products, orders and customers.",
     focus: "Frontend architecture · Async state",
     demoUrl: "https://ecommerce-admin-next-phi.vercel.app/",
 
     decisions: {
-      intro:
-        "Three decisions shaped how I built this application, from handling everyday interactions to managing data across the system.",
       items: [
         {
           question: "When should the interface update?",
@@ -36,52 +34,27 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "While building the product list, I had to decide whether the interface should update immediately or wait for the server to respond.",
-            },
-            { type: "p", text: "I based my decision on one question." },
-            {
-              type: "quote",
-              text: "How safely can I undo a change if the request fails?",
-            },
-            { type: "h", text: "Featured toggle" },
-            {
-              type: "p",
-              text: "Changing a product's featured status is a simple boolean update. Users may toggle several products in a row, so waiting for every server response would slow them down.",
+              text: "I decided by one question: how safely can I undo the change if the request fails? The featured toggle updates at once and rolls back only that product on failure, while deletion waits for the server before the product leaves the list.",
             },
             {
-              type: "p",
-              text: "I used optimistic updates to change the interface immediately. If the request fails, only the affected product returns to its previous state.",
-            },
-            { type: "h", text: "Product deletion" },
-            {
-              type: "p",
-              text: "Deleting a product is harder to reverse. Removing it immediately and bringing it back after a failed request could cause visual disruption.",
-            },
-            {
-              type: "p",
-              text: "Restoring an older copy of the entire product list could also overwrite changes made to other products in the meantime.",
-            },
-            {
-              type: "p",
-              text: "I decided to wait for the server to confirm the deletion before removing the product from the interface.",
+              type: "figure",
+              media: "video",
+              src: "/projects/ecommerceAdmin/case/d1-updates.mp4",
+              poster: "/projects/ecommerceAdmin/case/d1-updates.webp",
+              alt: "On a slow connection, the featured toggle flips at once while a deleted product stays in the list as pending",
+              caption:
+                "Slow 3G: the toggle flips at once; the deleted product waits, marked pending, for the server.",
             },
             {
               type: "table",
               head: ["", "Featured toggle", "Product deletion"],
               rows: [
-                ["Strategy", "Optimistic", "Pessimistic"],
                 ["UI update", "Immediately", "After API success"],
                 ["On failure", "Roll back one product", "Keep the product"],
-                ["Priority", "Responsiveness", "Data consistency"],
               ],
             },
-            {
-              type: "p",
-              text: "I also tracked pending actions using `pendingIds`, disabling the relevant buttons while keeping other products interactive.",
-            },
           ],
-          learned:
-            "The right update strategy depends on the cost of failure. I learned to consider how an interaction should recover from errors when designing its behaviour.",
+          learned: "The right update strategy depends on the cost of failure.",
         },
         {
           question:
@@ -90,37 +63,21 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "As the dashboard grew, I needed a clear way to separate data fetching from user interactions.",
+              text: "Pages that only read data are Server Components that call store functions directly, so database credentials stay on the server. Only interactive parts, like the featured toggle, run in the browser, and their changes go through Route Handlers.",
             },
             {
-              type: "p",
-              text: "I used Server Components for pages that read data directly through store functions. This keeps database credentials on the server and reduces the amount of JavaScript sent to the browser.",
-            },
-            {
-              type: "p",
-              text: 'Only components that require user interaction, such as the featured toggle and order status buttons, use `"use client"`.',
-            },
-            { type: "h", text: "How data flows" },
-            {
-              type: "diagram",
+              type: "figure",
+              media: "diagram",
               name: "dataFlow",
-              labels: { read: "Read data", update: "Update data" },
-            },
-            {
-              type: "table",
-              head: ["Responsibility", "Implementation"],
-              rows: [
-                ["Read data", "Server Components"],
-                ["Handle interactions", "Client Components"],
-                ["Process data changes", "Route Handlers"],
-                ["Execute database queries", "Store Functions"],
-              ],
+              labels: { read: "Read", update: "Update" },
+              caption:
+                "Reads go straight to the store; changes pass through Route Handlers.",
             },
           ],
           tradeoff:
-            "This approach introduced additional API routes for data mutations and required me to plan component boundaries more carefully.",
+            "More API routes for changes, and component boundaries to plan up front.",
           learned:
-            "Separating components by responsibility helped me understand where data should live, where interactions should happen, and how the two should communicate.",
+            "Splitting components by job showed me where data should live and where interaction should happen.",
         },
         {
           question: "Why did my data disappear after deployment?",
@@ -128,65 +85,33 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "During development, I stored products, orders, and customers in arrays in server memory.",
+              text: "Data kept in server memory vanished whenever Vercel restarted the server, so I moved to Supabase PostgreSQL. Products already went through a store layer, so only the store changed; orders and customers needed stores of their own first.",
             },
             {
-              type: "p",
-              text: "Everything worked locally. After deploying to Vercel, however, newly created and updated data disappeared whenever the server restarted.",
-            },
-            {
-              type: "p",
-              text: "I needed persistent storage, so I migrated the application to Supabase PostgreSQL.",
-            },
-            { type: "h", text: "An earlier decision made the migration easier" },
-            {
-              type: "p",
-              text: "Before the migration, I had already introduced a product store that handled all product-related data operations.",
-            },
-            {
-              type: "p",
-              text: "Pages and Route Handlers accessed products through functions such as `listProducts()` and `findProduct()`, without knowing where the data was stored.",
-            },
-            { type: "p", text: "This separation made the migration much simpler." },
-            {
-              type: "diagram",
-              name: "storeMigration",
+              type: "figure",
+              media: "diagram",
+              name: "migrationPaths",
               labels: {
-                callers: "Pages and Route Handlers",
-                store: "Product Store",
+                productsLane: "Products",
+                othersLane: "Orders & customers",
+                productCallers: "Pages & Route Handlers",
+                store: "Product store",
                 before: "Before",
                 after: "After",
-                memory: "In-memory Arrays",
+                memory: "Memory",
                 db: "PostgreSQL",
+                otherPages: "Pages",
+                mockApi: "Mock API",
+                othersNote: "No store to swap, so I added one first.",
               },
-            },
-            {
-              type: "p",
-              text: "For products, I only needed to replace the implementation inside the store functions and add `await` to their callers.",
-            },
-            { type: "h", text: "Where the migration took more work" },
-            {
-              type: "p",
-              text: "Orders and customers were built differently. Their pages still called mock APIs directly, so I had to introduce `orderStore` and `customerStore` before updating the pages.",
-            },
-            {
-              type: "table",
-              head: ["", "Products", "Orders & Customers"],
-              rows: [
-                ["Existing store layer", "Yes", "No"],
-                [
-                  "Required changes",
-                  "Update store implementation",
-                  "Create stores and update pages",
-                ],
-                ["Migration effort", "Lower", "Higher"],
-              ],
+              caption:
+                "Products swapped storage behind one store. Orders and customers had nothing to swap yet.",
             },
           ],
           tradeoff:
-            "Moving to PostgreSQL introduced asynchronous operations, environment configuration, and a separate test database to maintain.",
+            "Async queries, environment setup and a separate test database to maintain.",
           learned:
-            "Seeing the difference in migration effort across these modules helped me understand the value of abstraction. A decision I made earlier for code organisation ended up reducing the amount of work required when the underlying storage changed.",
+            "A layer I added to keep code tidy later decided how much the storage change would cost.",
         },
       ],
     },
@@ -194,11 +119,7 @@ export const projects = [
     reflection: {
       heading: "How this project changed the way I build interfaces",
       paragraphs: [
-        "When I worked as a UI/UX designer, I spent a lot of time thinking about what should happen after a user clicks a button.",
-        "Building this project made me think about everything that happens behind that button.",
-        "What if the request fails? What if two actions happen at the same time? What if the way we store data changes in the future?",
-        "I started paying more attention to how interfaces recover from errors, how data moves through an application, and how today's technical decisions affect future development.",
-        "This is what I enjoy most about working between design and engineering. I can design an interaction, build it, test its behaviour, and understand the decisions that make it work.",
+        "As a UI/UX designer, I thought about what should happen after a user clicks a button. Building this made me think about what happens behind it: failed requests, two actions at once, and storage that changes later.",
       ],
     },
 
@@ -335,7 +256,8 @@ export const projects = [
         },
         {
           kind: "Design decision",
-          question: "How can translators move formatting without breaking HTML?",
+          question:
+            "How can translators move formatting without breaking HTML?",
           blocks: [
             {
               type: "p",

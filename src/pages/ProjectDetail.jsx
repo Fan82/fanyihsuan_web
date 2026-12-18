@@ -114,8 +114,9 @@ function HeroSection({ project }) {
         <PhoneModal url={project.demoUrl} onClose={() => setShowDemo(false)} />
       )}
 
-      <div className="px-6 pt-24 pb-8 mx-auto max-w-[1200px] grid items-center gap-16 relative overflow-hidden case:grid-cols-2 lg:px-12">
-        <div className="pt-5 case:pt-0 min-w-0">
+      {/* Text on top, key visual below at full content width */}
+      <div className="px-6 pt-24 pb-8 mx-auto max-w-[1200px] grid gap-12 relative lg:px-12">
+        <div className="pt-5 min-w-0 max-w-[52rem]">
           <BackToWork id={project.id} className="mb-8" />
           <div className="flex flex-wrap gap-2 mb-8">
             {project.tags.map((tag) => (
@@ -217,19 +218,23 @@ function HeroSection({ project }) {
           </div>
         </div>
 
-        {project.video?.src ? (
-          <ProjectVideo
-            video={project.video}
-            variant="hero"
-            className="w-full aspect-video object-contain rounded-2xl shadow-2xl bg-black"
-          />
-        ) : (
-          <img
-            src={`/projects/${project.id}/hero-mockup.png`}
-            alt={`${project.name} ${t(UI_COPY.home.keyVisual)}`}
-            className="w-full object-contain drop-shadow-2xl rounded-2xl"
-          />
-        )}
+        <div className="case-hero-visual">
+          {project.video?.src ? (
+            <ProjectVideo
+              video={project.video}
+              variant="hero"
+              className="w-full aspect-video object-contain rounded-2xl shadow-2xl bg-black"
+            />
+          ) : (
+            // Capped in height, so a square mockup doesn't fill the screen
+            // before the page gets a wider key visual.
+            <img
+              src={`/projects/${project.id}/hero-mockup.png`}
+              alt={`${project.name} ${t(UI_COPY.home.keyVisual)}`}
+              className="case-hero-visual__img"
+            />
+          )}
+        </div>
       </div>
     </>
   );
@@ -447,11 +452,9 @@ function DecisionBlock({ block }) {
     case "image":
       return <CaseImage src={block.src} alt={block.alt} />;
     case "diagram":
-      return block.name === "dataFlow" ? (
-        <DataFlowDiagram labels={block.labels} />
-      ) : block.name === "storeMigration" ? (
-        <StoreMigrationDiagram labels={block.labels} />
-      ) : null;
+      return <Diagram name={block.name} labels={block.labels} />;
+    case "figure":
+      return <CaseFigure block={block} />;
     default:
       return (
         <p className="case-p">
@@ -491,6 +494,59 @@ function CaseTable({ head, rows }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+function Diagram({ name, labels }) {
+  if (name === "dataFlow") return <DataFlowDiagram labels={labels} />;
+  if (name === "storeMigration")
+    return <StoreMigrationDiagram labels={labels} />;
+  if (name === "migrationPaths")
+    return <MigrationPathsDiagram labels={labels} />;
+  return null;
+}
+
+// One visual per case section: a short clip, a screenshot or a diagram,
+// with a one-line caption. A clip or image whose file is missing hides
+// the whole figure, caption included.
+function CaseFigure({ block }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  const fail = () => setFailed(true);
+
+  let media = null;
+  if (block.media === "video") {
+    media = (
+      <ProjectVideo
+        video={{ src: block.src, poster: block.poster, label: block.alt }}
+        variant="figure"
+        className="case-figure__media"
+        onError={fail}
+      />
+    );
+  } else if (block.media === "image") {
+    media = (
+      <img
+        src={block.src}
+        alt={block.alt}
+        loading="lazy"
+        className="case-figure__media"
+        onError={fail}
+      />
+    );
+  } else if (block.media === "diagram") {
+    media = <Diagram name={block.name} labels={block.labels} />;
+  }
+
+  return (
+    <figure className="case-figure" data-figure="">
+      {media}
+      {block.caption && (
+        <figcaption className="case-figure__caption">
+          {block.caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
@@ -561,6 +617,36 @@ function StoreMigrationDiagram({ labels }) {
       </div>
       <div className="flow-node flow-node--db" style={{ gridArea: "5 / 2" }}>
         {labels.db}
+      </div>
+    </div>
+  );
+}
+
+// Two paths to the database. Products: callers → product store → arrays,
+// later PostgreSQL. Orders and customers: pages → mock API, no store yet.
+function MigrationPathsDiagram({ labels }) {
+  return (
+    <div className="flow flow--lanes">
+      <div className="flow-lane">
+        <p className="flow-lane__title">{labels.productsLane}</p>
+        <div className="flow-node flow-node--fill">{labels.productCallers}</div>
+        <FlowArrow />
+        <div className="flow-node flow-node--fill">{labels.store}</div>
+        <div className="flow-split">
+          <FlowArrow label={labels.before} muted />
+          <FlowArrow label={labels.after} />
+          <div className="flow-node flow-node--muted">{labels.memory}</div>
+          <div className="flow-node flow-node--db">{labels.db}</div>
+        </div>
+      </div>
+      <div className="flow-lane">
+        <p className="flow-lane__title">{labels.othersLane}</p>
+        <div className="flow-node flow-node--fill">{labels.otherPages}</div>
+        <FlowArrow muted />
+        <div className="flow-node flow-node--fill flow-node--muted">
+          {labels.mockApi}
+        </div>
+        <p className="flow-note">{labels.othersNote}</p>
       </div>
     </div>
   );

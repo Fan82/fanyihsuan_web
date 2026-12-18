@@ -9,15 +9,13 @@ const PROJECT_ZH = {
   ecommerceAdmin: {
     tags: ["Next.js", "PostgreSQL", "全端開發"],
     tagline: "按鈕背後發生的事。",
-    desc: "一個給小型網店團隊管理商品、訂單與顧客的後台。我用 Next.js 和 PostgreSQL 把它做出來，想了解電商商店的後台是怎麼運作的。",
+    desc: "一個給小型網店團隊管理商品、訂單與顧客的後台。",
     focus: "前端架構 · 非同步狀態",
     meta: {
       Role: "設計 + 全端開發",
       Status: "已上線",
     },
     decisions: {
-      intro:
-        "有三個決定形塑了這個應用程式的做法，從日常的互動處理，到整個系統的資料管理。",
       items: [
         {
           question: "介面應該在什麼時候更新？",
@@ -25,49 +23,27 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "製作商品列表時，我得決定介面要立即更新，還是等伺服器回應後再更新。",
-            },
-            { type: "p", text: "我用一個問題來判斷。" },
-            { type: "quote", text: "如果請求失敗，這個變更能多安全地復原？" },
-            { type: "h", text: "精選開關" },
-            {
-              type: "p",
-              text: "切換商品是否精選，只是一個布林值的更新。使用者可能連續切換好幾個商品，如果每次都等伺服器回應，操作就會被拖慢。",
+              text: "我用一個問題判斷：請求失敗時，這個改變能多安全地復原？精選開關立即更新，失敗時只復原那一個商品；刪除則等伺服器確認後，才把商品從列表移除。",
             },
             {
-              type: "p",
-              text: "所以我用樂觀更新，讓介面立即改變。請求失敗時，只有受影響的那個商品會回到原本的狀態。",
-            },
-            { type: "h", text: "刪除商品" },
-            {
-              type: "p",
-              text: "刪除比較難復原。先把商品移除、請求失敗後再放回來，畫面會跳動。",
-            },
-            {
-              type: "p",
-              text: "如果還原整份舊的商品列表，也可能覆蓋這段期間其他商品的變更。",
-            },
-            {
-              type: "p",
-              text: "所以我等伺服器確認刪除成功後，才從介面移除商品。",
+              type: "figure",
+              media: "video",
+              src: "/projects/ecommerceAdmin/case/d1-updates.mp4",
+              poster: "/projects/ecommerceAdmin/case/d1-updates.webp",
+              alt: "網路很慢時，精選開關立即切換，被刪除的商品則以處理中狀態留在列表",
+              caption:
+                "Slow 3G 下：開關立即切換；被刪除的商品標成處理中，等伺服器確認。",
             },
             {
               type: "table",
               head: ["", "精選開關", "刪除商品"],
               rows: [
-                ["策略", "樂觀更新", "悲觀更新"],
                 ["介面更新", "立即", "API 成功後"],
                 ["失敗時", "只復原單一商品", "保留商品"],
-                ["優先考量", "反應速度", "資料一致性"],
               ],
             },
-            {
-              type: "p",
-              text: "我也用 `pendingIds` 追蹤進行中的操作，只停用相關商品的按鈕，其他商品仍然可以操作。",
-            },
           ],
-          learned:
-            "適合的更新策略取決於失敗的代價。我學會在設計互動時，就一併思考它該如何從錯誤中復原。",
+          learned: "適合的更新策略，取決於失敗的代價。",
         },
         {
           question: "哪些該放在伺服器，哪些該放在瀏覽器？",
@@ -75,37 +51,18 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "隨著後台變大，我需要一個清楚的方式，把資料讀取和使用者互動分開。",
+              text: "只讀資料的頁面用 Server Components 直接呼叫 store 函式，資料庫憑證因此留在伺服器。只有需要互動的部分（例如精選開關）在瀏覽器執行，資料變更經由 Route Handlers 處理。",
             },
             {
-              type: "p",
-              text: "需要讀資料的頁面，我用 Server Components 直接透過 store 函式讀取。資料庫憑證因此留在伺服器，傳到瀏覽器的 JavaScript 也比較少。",
-            },
-            {
-              type: "p",
-              text: '只有需要使用者互動的元件，例如精選開關和訂單狀態按鈕，才使用 `"use client"`。',
-            },
-            { type: "h", text: "資料怎麼流動" },
-            {
-              type: "diagram",
+              type: "figure",
+              media: "diagram",
               name: "dataFlow",
-              labels: { read: "讀取資料", update: "更新資料" },
-            },
-            {
-              type: "table",
-              head: ["職責", "實作方式"],
-              rows: [
-                ["讀取資料", "Server Components"],
-                ["處理互動", "Client Components"],
-                ["處理資料變更", "Route Handlers"],
-                ["執行資料庫查詢", "Store 函式"],
-              ],
+              labels: { read: "讀取", update: "更新" },
+              caption: "讀取直接走 store；變更經過 Route Handlers。",
             },
           ],
-          tradeoff:
-            "這個做法需要為資料變更多寫幾個 API 路由，也要更仔細地規劃元件的邊界。",
-          learned:
-            "依職責拆分元件，讓我理解資料該放在哪裡、互動該在哪裡發生，以及兩者該如何溝通。",
+          tradeoff: "資料變更要多寫 API 路由，元件邊界也得事先規劃。",
+          learned: "依職責拆分元件，讓我看清資料該放在哪裡、互動該在哪裡發生。",
         },
         {
           question: "為什麼部署後資料消失了？",
@@ -113,72 +70,39 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "開發時，我把商品、訂單和顧客存在伺服器記憶體的陣列裡。",
+              text: "存在伺服器記憶體的資料，每次 Vercel 重新啟動伺服器就會消失，所以我搬到 Supabase PostgreSQL。商品早就透過 store 存取，只要換掉 store；訂單和顧客得先各自建立 store。",
             },
             {
-              type: "p",
-              text: "在本機一切正常。但部署到 Vercel 後，每次伺服器重新啟動，新增和修改的資料就不見了。",
-            },
-            {
-              type: "p",
-              text: "我需要能持久保存資料的儲存方式，所以把應用程式搬到 Supabase PostgreSQL。",
-            },
-            { type: "h", text: "先前的一個決定，讓搬移變得容易" },
-            {
-              type: "p",
-              text: "在搬移之前，我已經建立了一個 product store，負責所有和商品有關的資料操作。",
-            },
-            {
-              type: "p",
-              text: "頁面和 Route Handlers 透過 `listProducts()`、`findProduct()` 這類函式取得商品，不需要知道資料存在哪裡。",
-            },
-            { type: "p", text: "這層分離讓搬移簡單了很多。" },
-            {
-              type: "diagram",
-              name: "storeMigration",
+              type: "figure",
+              media: "diagram",
+              name: "migrationPaths",
               labels: {
-                callers: "頁面與 Route Handlers",
-                store: "Product Store",
+                productsLane: "商品",
+                othersLane: "訂單與顧客",
+                productCallers: "頁面與 Route Handlers",
+                store: "Product store",
                 before: "搬移前",
                 after: "搬移後",
-                memory: "記憶體陣列",
+                memory: "記憶體",
                 db: "PostgreSQL",
+                otherPages: "頁面",
+                mockApi: "Mock API",
+                othersNote: "沒有 store 可以替換，只好先建一個。",
               },
-            },
-            {
-              type: "p",
-              text: "商品的部分，我只需要替換 store 函式內部的實作，並在呼叫端加上 `await`。",
-            },
-            { type: "h", text: "比較費工的部分" },
-            {
-              type: "p",
-              text: "訂單和顧客的寫法不同。它們的頁面仍直接呼叫 mock API，所以我得先建立 `orderStore` 和 `customerStore`，再修改頁面。",
-            },
-            {
-              type: "table",
-              head: ["", "商品", "訂單與顧客"],
-              rows: [
-                ["既有的 store 層", "有", "沒有"],
-                ["需要的修改", "更新 store 實作", "建立 store 並修改頁面"],
-                ["搬移工作量", "較低", "較高"],
-              ],
+              caption:
+                "商品在同一個 store 後面換掉儲存方式；訂單和顧客當時還沒有東西可換。",
             },
           ],
-          tradeoff:
-            "改用 PostgreSQL 後，多了非同步操作、環境設定，以及一個需要維護的獨立測試資料庫。",
+          tradeoff: "要處理非同步查詢、環境設定，還要多維護一個測試資料庫。",
           learned:
-            "看到不同模組的搬移工作量差異，讓我理解抽象化的價值。一個當初為了整理程式碼而做的決定，在底層儲存方式改變時，減少了需要的工作量。",
+            "當初為了整理程式碼加的一層，後來決定了換儲存方式要花多少力氣。",
         },
       ],
     },
     reflection: {
-      heading: "這個專案如何改變我打造介面的方式",
+      heading: "這個作品如何改變我做介面的方式",
       paragraphs: [
-        "當 UI/UX 設計師的時候，我花很多時間思考使用者按下按鈕之後應該發生什麼。",
-        "做這個專案，讓我開始思考按鈕背後發生的一切。",
-        "如果請求失敗呢？如果兩個操作同時發生呢？如果之後儲存資料的方式改變了呢？",
-        "我開始更注意介面如何從錯誤中復原、資料如何在應用程式中流動，以及今天的技術決定會如何影響之後的開發。",
-        "這也是我最喜歡在設計與工程之間工作的地方：我可以設計一個互動、把它做出來、測試它的行為，也理解讓它運作的那些決定。",
+        "當 UI/UX 設計師時，我想的是使用者按下按鈕後該發生什麼。做這個作品讓我開始想按鈕背後的事：請求失敗、兩個操作同時發生，以及日後儲存方式改變。",
       ],
     },
   },
@@ -264,8 +188,7 @@ const PROJECT_ZH = {
               ],
             },
           ],
-          tradeoff:
-            "工具比檢查清單嚴格，就算我知道某一步沒問題，也不能跳過。",
+          tradeoff: "工具比檢查清單嚴格，就算我知道某一步沒問題，也不能跳過。",
         },
         {
           kind: "設計決策",

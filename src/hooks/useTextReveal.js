@@ -1,7 +1,8 @@
 import { useLayoutEffect } from "react";
 
 // Site-wide text entrance: headings, paragraphs and list items fade in and
-// rise a few pixels the first time they scroll into view. Runs once per
+// rise a few pixels the first time they scroll into view. Text that is
+// already on screen when it appears is left alone. Runs once per
 // element, never under reduced motion, and skips places that already have
 // their own entrance (Work articles, About [data-enter]) or are interactive
 // (the Marker Merge demo, dialogs).
@@ -59,6 +60,14 @@ export function useTextReveal() {
         // Only the outermost text block moves; nested ones ride along.
         if (el.parentElement?.closest("[data-reveal]")) return;
         if (!el.textContent.trim()) return;
+        // Text already on screen shows at once: it is what the visitor
+        // reads first, and hiding it would delay the page's first paint
+        // of its main content (LCP).
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          done.add(el);
+          return;
+        }
         el.dataset.reveal = "";
         io.observe(el);
       });
