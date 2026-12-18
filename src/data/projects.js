@@ -1,5 +1,3 @@
-import { CHECK_MARKERS_CODE, DEFLATE_CODE } from "./shopifyTranslationCode";
-
 export const projects = [
   // ─── Ecommerce Admin (latest) ─────────────────────────────────
   {
@@ -268,8 +266,8 @@ export const projects = [
       {
         label: "Context & Problem",
         paragraphs: [
-          "I joined an e-commerce company in Hong Kong in July 2026, with no Shopify experience. My first rebuild: an overseas luxury brand client's English Singapore store, as a separate Traditional Chinese store for Taiwan.",
-          "Each step's output fed the next, so one wrong file broke everything after it. The export mixed real copy with handles, URLs, JSON and repeated sentences, all of which had to be sorted before marketing could translate. The rest lived in my memory: Excel turning IDs into 8.1E+12, translations dropping HTML tags, theme images matched only by exact file name.",
+          "Excel turned product IDs into 8.1E+12. Translations dropped HTML tags. Theme images matched only by exact file name. My first Shopify rebuild, an overseas luxury brand's English Singapore store as a Traditional Chinese store for Taiwan, was a chain of steps where one wrong file broke everything after it.",
+          "The export mixed real copy with handles, URLs, JSON and repeated sentences, all of which had to be sorted before marketing could translate.",
           "No single step was hard. The difficulty was how much I had to remember and re-check.",
         ],
         image: {
@@ -313,9 +311,23 @@ export const projects = [
               text: "A step unlocks only when the previous one is done. Each step shows which files it needs and where to find them in the Shopify admin, and hands back files already named for the next step.",
             },
             {
-              type: "image",
-              src: "/projects/shopifyTranslation/case/d1-step-lock.webp",
-              alt: "Locked steps, with the next file already named",
+              type: "flow",
+              label: "Four stages, eight steps",
+              stages: [
+                {
+                  name: "Prepare data",
+                  steps: ["Source store data", "Translation scope"],
+                },
+                {
+                  name: "Translate",
+                  steps: ["Translation worksheet", "Import translations"],
+                },
+                {
+                  name: "Migrate content",
+                  steps: ["Theme & images", "Products", "Manual content"],
+                },
+                { name: "Check", steps: ["Check the result"] },
+              ],
             },
           ],
           tradeoff:
@@ -327,18 +339,9 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "Translators work in Excel, and a broken tag would reach the live store. So the worksheet shows each sentence once, turns numbers into `{1}` and HTML into markers like `〔1〕text〔/1〕`. Translators can move a marker to fit the word order, but they never see the HTML itself.",
+              text: "Translators work in Excel, and a broken tag would reach the live store. So the worksheet shows HTML as markers like `〔1〕text〔/1〕` that translators can move but never see as code. At merge, every marker is checked, and a broken row keeps its original text.",
             },
-            {
-              type: "p",
-              text: "The tool also skips handles, URLs, theme sample text and customer fields, and logs every skipped row with its reason. At merge, a translation that breaks a marker keeps the original text and is flagged in the report.",
-            },
-            {
-              type: "image",
-              src: "/projects/shopifyTranslation/case/d2-marker-before-after.webp",
-              alt: "One row before and after: source HTML, then the translator's view",
-            },
-            { type: "code", lang: "js", code: CHECK_MARKERS_CODE },
+            { type: "demo", name: "markerMerge" },
           ],
           tradeoff:
             "A flagged row stays in English until someone fixes it, which is safer than shipping broken HTML.",
@@ -352,7 +355,6 @@ export const projects = [
               type: "p",
               text: "Scripts were out, and custom apps aren't allowed on this store. So the tool is one HTML file, and the ZIP, XLSX and CSV handling runs on native browser APIs: `CompressionStream`, `DOMParser` and `Blob`. On start, it checks that the browser supports these streams.",
             },
-            { type: "code", lang: "js", code: DEFLATE_CODE },
           ],
           tradeoff:
             "More code to maintain than a library would need. In return it runs anywhere with a double-click, and every file stays on my computer.",
@@ -362,53 +364,9 @@ export const projects = [
 
     reflection: {
       paragraphs: [
-        "Design can start from a daily work problem, not only a product idea. Being the requester, the designer and the user at once meant asking which problems were real and which were just my own habits.",
-        "If the marketing team or colleagues running other markets start using the tool, I'll test the flow and guidance again with them.",
+        "The tool locks each step until the last one is done. I built that rule for safety, yet I still wanted to skip ahead on steps I trusted. If other teams start using it, the first thing I'll test is where that strictness helps and where it only slows people down.",
       ],
     },
-
-    process: [
-      {
-        num: "01",
-        title: "Source store data",
-        desc: "Load the translation CSV and theme zip from the current store, and catch wrong or Excel-damaged files before any work starts.",
-      },
-      {
-        num: "02",
-        title: "Translation scope",
-        desc: "Confirm what needs translating. Default rules leave out text that never appears on the site.",
-      },
-      {
-        num: "03",
-        title: "Translation worksheet",
-        desc: "Create the Excel worksheet for translators: each sentence once, with HTML turned into markers they can move but not break.",
-      },
-      {
-        num: "04",
-        title: "Import translations",
-        desc: "Upload the completed worksheet. The tool checks every marker and applies the translations to the source store data.",
-      },
-      {
-        num: "05",
-        title: "Theme & images",
-        desc: "Prepare the translated theme zip and collect the images the theme uses from the source store.",
-      },
-      {
-        num: "06",
-        title: "Products",
-        desc: "Fill the translations into the source store's product CSV, ready to import, with a partial re-import for products that fail.",
-      },
-      {
-        num: "07",
-        title: "Manual content",
-        desc: "List the collections, pages, blogs, policies and menus that have to be created by hand, with their translations.",
-      },
-      {
-        num: "08",
-        title: "Check the result",
-        desc: "Check the new store item by item: products, theme, collections, pages, menus, both screen sizes and the publishing settings.",
-      },
-    ],
 
     screenCount: 0,
   },

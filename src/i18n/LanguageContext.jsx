@@ -38,7 +38,6 @@ export const UI_COPY = {
     back: { en: "Back to Work", zh: "回到作品" },
     outcome: { en: "Result", zh: "成果" },
     summary: { en: "Summary", zh: "Summary" },
-    showCode: { en: "Show the code", zh: "展開程式碼" },
     keyDecisions: { en: "Key Decisions", zh: "關鍵決策" },
     viewCode: { en: "View the code", zh: "看程式碼" },
     decisions: { en: "Engineering Decisions", zh: "工程決策" },

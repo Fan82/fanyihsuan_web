@@ -315,57 +315,6 @@
   border: 1px solid color-mix(in srgb, var(--accent-text) 10%, transparent);
 }
 
-.case-code-toggle {
-  margin: 1.5rem 0;
-}
-
-.case-code-toggle > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent-text) 15%, transparent);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--accent);
-  cursor: pointer;
-  list-style: none;
-}
-
-.case-code-toggle > summary::-webkit-details-marker {
-  display: none;
-}
-
-.case-code-toggle > summary::before {
-  content: "+";
-  font-weight: 400;
-}
-
-.case-code-toggle[open] > summary::before {
-  content: "−";
-}
-
-.case-code-toggle__meta {
-  font-weight: 400;
-  color: color-mix(in srgb, var(--accent-text) 50%, transparent);
-}
-
-.case-pre {
-  margin: 1rem 0 0;
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--accent-text) 5%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-text) 10%, transparent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.65;
-  color: var(--accent-text);
-  tab-size: 2;
-}
-
 .case-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -394,4 +343,102 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: color-mix(in srgb, var(--accent-text) 68%, transparent);
+}
+
+/* ── Wide container: D01 flow and D02 demo ── */
+.case-wide {
+  width: 100%;
+  max-width: 960px;
+  margin: 28px auto 32px;
+}
+
+/* ── Stage flow (four stages, eight steps) ── */
+.stage-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.stage-flow__stage {
+  position: relative;
+}
+
+/* Arrow to the next stage */
+.stage-flow__stage:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 0;
+  right: -22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--accent-text) 35%, transparent);
+}
+
+.stage-flow__name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.stage-flow__num {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.stage-flow__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.stage-flow__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 12%, transparent);
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--accent-text);
+}
+
+.stage-flow__step-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .stage-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .stage-flow__stage:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    left: 2px;
+    bottom: -20px;
+  }
 }

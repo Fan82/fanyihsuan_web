@@ -6,6 +6,7 @@ import { useScrollLock } from "../hooks/useScrollLock";
 import { UI_COPY, useLanguage } from "../i18n/LanguageContext";
 import { localizeProject } from "../i18n/projectCh";
 import ProjectVideo from "../components/ProjectVideo";
+import MarkerMergeDemo from "../components/MarkerMergeDemo";
 import "../styles/case.css";
 
 // ─── Phone Demo Modal ─────────────────────────────────────────
@@ -370,26 +371,6 @@ function CaseImage({ src, alt }) {
   );
 }
 
-// Collapsed by default so the decision reads as text first.
-function CaseCode({ code, lang }) {
-  const { t } = useLanguage();
-  const lines = code.split("\n").length;
-  return (
-    <details className="case-code-toggle">
-      <summary>
-        {t(UI_COPY.project.showCode)}
-        <span className="case-code-toggle__meta">
-          {lang ? `${lang} · ` : ""}
-          {t({ en: `${lines} lines`, zh: `${lines} 行` })}
-        </span>
-      </summary>
-      <pre className="case-pre" data-lang={lang}>
-        <code>{code}</code>
-      </pre>
-    </details>
-  );
-}
-
 // ─── Engineering decisions (for projects with `decisions`) ────
 
 // `code` spans in copy: split on backticks, odd parts are code.
@@ -402,6 +383,52 @@ function Inline({ text }) {
     ) : (
       part
     ),
+  );
+}
+
+// Blocks that break out of the text column into the Wide container.
+const WIDE_BLOCKS = new Set(["flow", "demo"]);
+
+function WideBlock({ block }) {
+  if (block.type === "flow")
+    return <StageFlow label={block.label} stages={block.stages} />;
+  if (block.type === "demo" && block.name === "markerMerge")
+    return <MarkerMergeDemo />;
+  return null;
+}
+
+// Stages in order, each with its numbered steps. Numbers run across stages.
+function StageFlow({ label, stages }) {
+  let n = 0;
+  return (
+    <ol className="stage-flow" aria-label={label}>
+      {stages.map((stage, i) => (
+        <li key={stage.name} className="stage-flow__stage">
+          <p className="stage-flow__name">
+            <span className="stage-flow__num tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            {stage.name}
+          </p>
+          <ol className="stage-flow__steps">
+            {stage.steps.map((step) => {
+              n += 1;
+              return (
+                <li key={step} className="stage-flow__step">
+                  <span
+                    className="stage-flow__step-num tabular-nums"
+                    aria-hidden="true"
+                  >
+                    {n}
+                  </span>
+                  {step}
+                </li>
+              );
+            })}
+          </ol>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -419,8 +446,6 @@ function DecisionBlock({ block }) {
       return <CaseTable head={block.head} rows={block.rows} />;
     case "image":
       return <CaseImage src={block.src} alt={block.alt} />;
-    case "code":
-      return <CaseCode code={block.code} lang={block.lang} />;
     case "diagram":
       return block.name === "dataFlow" ? (
         <DataFlowDiagram labels={block.labels} />
@@ -565,46 +590,70 @@ function DecisionsSection({ project }) {
       </h2>
       {decisions.intro && <p className="case-lede">{decisions.intro}</p>}
 
-      {decisions.items.map((item, i) => (
-        <article
-          key={item.question}
-          className="case-decision grid case:grid-cols-[200px_1fr] gap-4 case:gap-16 py-12"
-        >
-          <div className="flex case:flex-col items-baseline case:items-start gap-3 case:gap-2 pt-1">
-            <span className="case-decision__num tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="case-decision__label">
-              {item.kind ?? item.title}
-            </span>
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="case-decision__question">{item.question}</h3>
-            <div className="case-body">
-              {item.blocks.map((block, j) => (
-                <DecisionBlock key={j} block={block} />
-              ))}
-            </div>
-            {(item.tradeoff || item.learned) && (
-              <div className="case-notes">
-                {item.tradeoff && (
-                  <DecisionNote
-                    label={t(UI_COPY.project.tradeoff)}
-                    text={item.tradeoff}
-                  />
-                )}
-                {item.learned && (
-                  <DecisionNote
-                    label={t(UI_COPY.project.learned)}
-                    text={item.learned}
-                  />
-                )}
-              </div>
+      {decisions.items.map((item, i) => {
+        // Text runs stay in the right-hand column; wide blocks span the row.
+        const segments = [{ text: [] }];
+        item.blocks.forEach((block) => {
+          if (WIDE_BLOCKS.has(block.type))
+            segments.push({ wide: block }, { text: [] });
+          else segments[segments.length - 1].text.push(block);
+        });
+        const notes = (item.tradeoff || item.learned) && (
+          <div className="case-notes">
+            {item.tradeoff && (
+              <DecisionNote
+                label={t(UI_COPY.project.tradeoff)}
+                text={item.tradeoff}
+              />
+            )}
+            {item.learned && (
+              <DecisionNote
+                label={t(UI_COPY.project.learned)}
+                text={item.learned}
+              />
             )}
           </div>
-        </article>
-      ))}
+        );
+        const last = segments.length - 1;
+
+        return (
+          <article
+            key={item.question}
+            className="case-decision grid grid-cols-1 case:grid-cols-[200px_1fr] gap-4 case:gap-x-16 case:gap-y-0 py-12"
+          >
+            <div className="flex case:flex-col items-baseline case:items-start gap-3 case:gap-2 pt-1">
+              <span className="case-decision__num tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="case-decision__label">
+                {item.kind ?? item.title}
+              </span>
+            </div>
+
+            {segments.map((seg, j) =>
+              seg.wide ? (
+                <div key={j} className="case-wide case:col-span-full">
+                  <WideBlock block={seg.wide} />
+                </div>
+              ) : seg.text.length || j === 0 || j === last ? (
+                <div key={j} className="min-w-0 case:col-start-2">
+                  {j === 0 && (
+                    <h3 className="case-decision__question">{item.question}</h3>
+                  )}
+                  {seg.text.length > 0 && (
+                    <div className="case-body">
+                      {seg.text.map((block, k) => (
+                        <DecisionBlock key={k} block={block} />
+                      ))}
+                    </div>
+                  )}
+                  {j === last && notes}
+                </div>
+              ) : null,
+            )}
+          </article>
+        );
+      })}
     </section>
   );
 }
