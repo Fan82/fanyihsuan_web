@@ -513,6 +513,7 @@ function Diagram({ name, labels }) {
   if (name === "migrationPaths")
     return <MigrationPathsDiagram labels={labels} />;
   if (name === "browserFiles") return <BrowserFilesDiagram labels={labels} />;
+  if (name === "aiFlow") return <AiFlowDiagram labels={labels} />;
   return null;
 }
 
@@ -692,6 +693,39 @@ function BrowserFilesDiagram({ labels }) {
           <span className="flow-node__api">CompressionStream · Blob</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Resume + JD → server (prompt → Claude API) → JSON → UI, with the two
+// places the analysis goes wrong flagged beside their nodes.
+function AiFlowDiagram({ labels }) {
+  const warn = (text) => (
+    <span className="flow-warn">
+      <span className="flow-warn__icon" aria-hidden="true">
+        !
+      </span>
+      {text}
+    </span>
+  );
+  return (
+    <div className="flow flow--browser">
+      <div className="flow-node">
+        {labels.input}
+        {warn(labels.inputWarn)}
+      </div>
+      <FlowArrow />
+      <div className="flow-boundary">
+        <p className="flow-boundary__title">{labels.server}</p>
+        <div className="flow-node">{labels.prompt}</div>
+      </div>
+      <FlowArrow />
+      <div className="flow-node">
+        {labels.json}
+        {warn(labels.jsonWarn)}
+      </div>
+      <FlowArrow />
+      <div className="flow-node flow-node--db">{labels.ui}</div>
     </div>
   );
 }

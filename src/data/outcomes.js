@@ -14,7 +14,10 @@ export const OUTCOMES = {
     en: "",
     zh: "",
   },
-  roleFitAnalyzer: { en: "", zh: "" },
+  roleFitAnalyzer: {
+    en: "I used it in my own job search. It roughly halved my application time, and I stopped applying to roles under 60% match.",
+    zh: "我在自己的求職中實際使用，投遞時間大約減半，也不再投匹配度低於 60% 的職缺。",
+  },
   runApp: { en: "", zh: "" },
   planify: { en: "", zh: "" },
   easyBank: { en: "", zh: "" },

@@ -74,3 +74,20 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 - Result 段落拿掉，「台灣站以預覽模式上線」併進 Summary 的 Result 卡片。
 - 流程圖的階段與步驟編號改用 CSS counter，屬於裝飾，不計入頁面文字，螢幕報讀也不會唸。
 - D02 的互動 demo 計為該段的圖（`data-figure`），它沒有另外加 caption，demo 內已有一行說明。
+
+### 階段 4｜Role Fit Analyzer（進行中，缺分析結果截圖與新主圖）
+
+改版前原文備份：`docs/case-study-originals/roleFitAnalyzer.md`（含 Product Lens 與完整故事段落）。
+
+內容依線上版改寫：線上版已改成會員制（Supabase，帳號需 email 驗證）、伺服器端 `/api/analyze` 呼叫 Claude API、Beta 期間每人 3 次免費分析。Stack 補上 Supabase 與 Vercel，Status 改成 Public beta。
+
+| 驗收項目 | 結果 |
+|---|---|
+| 影像佔比 30% 以上 | 37%（截圖補上後會再提高） |
+| 字數 450 以內 | 306（截圖的 caption 補上後約 316） |
+| 頁首主圖至少與內文欄同寬 | 640px，未達標；現有主圖是正方形，待換成桌機寬版截圖 |
+| 每段一張圖 | D02 有流程圖；D01 結果截圖待補 |
+| 圖內文字 14px 以上 | 14px，無橫向捲軸 |
+| 中文版同步 | 完成 |
+
+待補：`public/projects/roleFitAnalyzer/case/d1-result.webp`（分析結果截圖）與新的橫式主圖。線上版要登入才能分析，需要一組已驗證的測試帳號。

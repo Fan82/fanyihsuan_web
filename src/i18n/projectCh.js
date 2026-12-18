@@ -209,11 +209,11 @@ const PROJECT_ZH = {
   roleFitAnalyzer: {
     tags: ["Claude API", "React", "產品工具"],
     tagline: "投遞前先判斷是否值得。",
-    desc: "從真實求職痛點出發的決策輔助工具：貼上職缺說明，幾秒內得到匹配分數、強項與技能落差。",
+    desc: "比對你的履歷與職缺說明，回傳匹配分數、技能落差與下一步建議的工具。",
     focus: "AI 產品策略 · 決策輔助",
     meta: {
       Role: "產品 + 設計 + 工程",
-      Status: "已上線",
+      Status: "公開 Beta",
     },
     overview: {
       problemSummary: "求職很耗時，因為很難快速判斷一個職缺是否值得投遞。",
@@ -226,37 +226,59 @@ const PROJECT_ZH = {
     },
     story: [
       {
-        label: "問題",
-        heading: "我在求職時，很難快速判斷一個職缺值不值得投。",
-        body: "我正在職涯轉向，背景是 UX/UI，目標是 Design Engineer 或 Product Engineer。每份職缺說明的要求都不一樣，我常常花 20 到 30 分鐘準備投遞，最後才發現匹配度很低。我需要一個更快的判斷方式。",
-      },
-      {
-        label: "決策",
-        heading: "我不想做 checklist，而是想做真正的比較工具。",
-        body: "手動勾選技能雖然簡單，但不夠細緻也不符合真實求職情境。我希望使用者只要貼上職缺說明，就能得到有脈絡的判斷。這讓 Claude API 成為合適選擇：輸入清楚、輸出可結構化，問題也足夠真實。",
-      },
-      {
-        label: "取捨",
-        heading: "Prompt 是核心，也因此最容易出錯。",
-        body: "分析品質高度依賴 prompt。早期版本常回傳不一致的結果，導致 UI 壞掉。若職缺說明本身缺少明確需求，工具會顯示不匹配技能，而不是假裝分析仍然可靠。",
-      },
-      {
-        label: "建置",
-        heading: "React 前端、Claude API，週末完成並部署到 Vercel。",
-        body: "這是一個單頁 React app。主畫面是 textarea 與分析按鈕，回傳的結構化 JSON 會驅動分數環、技能條與摘要卡。我也加入 localStorage 的歷史紀錄，方便比較多個職缺說明。",
-      },
-      {
-        label: "結果",
-        heading: "我真的拿它來求職，也改變了投遞策略。",
-        body: "不是比喻：在促使我做這個工具的那段求職期間，我真的用它來篩選職缺，投遞時間大約減半。更重要的是，它改變了我的篩選標準：我不再投遞匹配度低於 60% 的職缺，而是專注在缺口可以學起來、而不是根本不符的角色。比較已儲存的結果，也讓我更清楚了解市場。",
+        label: "背景與問題",
+        paragraphs: [
+          "從 UX/UI 設計轉向 Design Engineer 的過程中，我發現每份職缺說明的要求都略有不同。我常花 20 到 30 分鐘準備投遞，最後才發現匹配度很低。",
+        ],
       },
     ],
-    productLens: [
-      "職涯轉換者與求職者，需要快速判斷一個職缺是否值得投遞。",
-      "降低投遞前的判斷時間，並讓技能落差變得足夠具體、可行動。",
-      "用 AI 比較完整職缺說明與候選人背景，而不是要求使用者手動填 checklist。",
-      "節省的投遞時間、投遞或略過的決策信心，以及跨多個職缺說明的重複使用。",
-    ],
+    decisions: {
+      items: [
+        {
+          kind: "產品決策",
+          question: "讓使用者勾選技能，還是交給 AI 比對？",
+          blocks: [
+            {
+              type: "p",
+              text: "技能清單做起來簡單，但看不到脈絡，例如某個落差能不能學起來。所以使用者貼上履歷和完整的職缺說明，AI 回傳匹配分數、強項、落差與下一步建議。",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/roleFitAnalyzer/case/d1-result.webp",
+              alt: "一次分析的結果：匹配分數、對照職缺要求的技能拆解，以及下一步建議",
+              caption: "一次分析：分數、對照職缺要求的技能、下一步建議。",
+            },
+          ],
+        },
+        {
+          kind: "工程決策",
+          question: "怎麼讓 AI 的輸出穩定到介面可以用？",
+          blocks: [
+            {
+              type: "p",
+              text: "分數環、技能條和摘要都由結構化 JSON 產生，所以只要回答格式不一致，介面就會壞掉，早期版本就發生過。職缺說明缺少明確要求時，工具會顯示未匹配的技能，不假裝分析仍然可靠。",
+            },
+            {
+              type: "figure",
+              media: "diagram",
+              name: "aiFlow",
+              labels: {
+                input: "履歷 + 職缺說明",
+                inputWarn: "要求寫得模糊",
+                server: "伺服器 · /api/analyze",
+                prompt: "Prompt → Claude API",
+                json: "結構化 JSON",
+                jsonWarn: "格式不一致",
+                ui: "分數 · 技能 · 下一步",
+              },
+              caption: "兩個容易出錯的地方：模糊的職缺說明，和介面讀不懂的 JSON。",
+            },
+          ],
+          learned: "Prompt 是核心，也因此最容易出錯。",
+        },
+      ],
+    },
   },
   runApp: {
     tags: ["React", "Supabase", "產品流程"],

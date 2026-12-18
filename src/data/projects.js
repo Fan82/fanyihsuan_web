@@ -280,11 +280,11 @@ export const projects = [
     tags: ["Claude API", "React", "Product Tool"],
     meta: {
       Role: "Product + Design + Engineering",
-      Stack: "React · Claude API · Vite",
+      Stack: "React · Vite · Claude API · Supabase · Vercel",
       Year: "2026",
-      Status: "Shipped",
+      Status: "Public beta",
     },
-    desc: "A decision-support tool built from a real job-search pain point: paste a job description, get a match score, strengths, and skill gaps in seconds.",
+    desc: "A tool that compares your resume with a job description and returns a match score, skill gaps and next steps.",
     focus: "AI product strategy · Decision support",
     demoUrl: "https://role-fit-analyzer.vercel.app/",
     demoMobile: true,
@@ -301,60 +301,63 @@ export const projects = [
         "Paste a job description and get back a match percentage, strengths and gaps, per-skill comparisons, and a clear summary of whether the role is worth applying to. Results are saved so you can compare different roles.",
     },
 
-    // story — triggers the new StorySection in ProjectDetail
     story: [
       {
-        label: "Problem",
-        heading:
-          "I was applying for jobs and couldn't tell fast enough if a role was worth it.",
-        body: "I was in a career transition with a UX/UI background, aiming for Design Engineer or Product Engineer roles. Every job description asked for something slightly different, and I often spent 20–30 minutes preparing an application before realising the match was low. I needed a faster way to judge whether a role was worth it.",
-      },
-      {
-        label: "Decision",
-        heading:
-          "Build a tool that does the comparison — not just a checklist.",
-        body: "A manual checklist would have been easy, but it would not match the real job-search situation. I wanted users to paste a job description and receive a contextual judgment. That made Claude API a good fit: the input was clear, the output could be structured, and the problem was real enough to matter.",
-      },
-      {
-        label: "Trade-off",
-        heading:
-          "The prompt is the core, which also makes it the easiest place for things to go wrong.",
-        body: "The analysis quality depends heavily on the prompt. Early versions returned inconsistent results that broke the UI. If a job description lacks clear requirements, the tool shows unmatched skills instead of pretending the analysis is still reliable.",
-      },
-      {
-        label: "Build",
-        heading: "React frontend, Claude API, deployed on Vercel in a weekend.",
-        body: "This is a single-page React app. The main screen is a textarea and analyse button; structured JSON drives the score ring, skill bars, and summary card. I also added localStorage history so multiple job descriptions can be compared.",
-      },
-      {
-        label: "Result",
-        heading: "I actually used it. It changed which jobs I applied to.",
-        body: "Not metaphorically — I used it during the job search that prompted building it. It cut my application time by about half. More importantly, it changed my selection criteria: I stopped applying to roles under 60% match and started focusing on roles where the gaps were learnable rather than fundamental. Comparing saved results also helped me understand the market more clearly.",
+        label: "Context & Problem",
+        paragraphs: [
+          "Moving from UX/UI design into Design Engineer roles, I found every job description asked for something slightly different. I often spent 20–30 minutes on an application before realising the match was low.",
+        ],
       },
     ],
 
-    productLens: [
-      {
-        label: "User",
-        value:
-          "Career switchers and job seekers who need to decide quickly whether a role is worth applying to.",
-      },
-      {
-        label: "Product Goal",
-        value:
-          "Reduce decision time before applying and make skill gaps explicit enough to act on.",
-      },
-      {
-        label: "Key Decision",
-        value:
-          "Use AI to compare a full job description against a candidate profile instead of forcing users through a manual checklist.",
-      },
-      {
-        label: "Measure",
-        value:
-          "Application time saved, confidence in apply/skip decisions, and repeat usage across multiple job descriptions.",
-      },
-    ],
+    decisions: {
+      items: [
+        {
+          kind: "Product decision",
+          question: "Should users tick skills, or let AI compare?",
+          blocks: [
+            {
+              type: "p",
+              text: "A skill checklist was easy to build but ignored context, like whether a gap can be learned. So you paste your resume and the full job description, and the AI returns a match score, strengths, gaps and next steps.",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/roleFitAnalyzer/case/d1-result.webp",
+              alt: "An analysis result: match score, skill breakdown against the role's requirements, and next steps",
+              caption: "One analysis: score, skills against the role's requirements, next steps.",
+            },
+          ],
+        },
+        {
+          kind: "Engineering decision",
+          question: "How do I keep AI output reliable enough for the UI?",
+          blocks: [
+            {
+              type: "p",
+              text: "The score ring, skill bars and summary are drawn from structured JSON, so an inconsistent answer breaks the UI, as it did in early versions. When a job description lacks clear requirements, the tool shows unmatched skills instead of pretending the analysis is reliable.",
+            },
+            {
+              type: "figure",
+              media: "diagram",
+              name: "aiFlow",
+              labels: {
+                input: "Resume + job description",
+                inputWarn: "Vague requirements",
+                server: "Server · /api/analyze",
+                prompt: "Prompt → Claude API",
+                json: "Structured JSON",
+                jsonWarn: "Inconsistent format",
+                ui: "Score · skills · next steps",
+              },
+              caption: "The two places it goes wrong: a vague job description, and JSON the UI can't read.",
+            },
+          ],
+          learned:
+            "The prompt is the core, which also makes it the easiest place for things to go wrong.",
+        },
+      ],
+    },
 
     screenCount: 0,
   },
