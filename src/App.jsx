@@ -4,8 +4,11 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import ProjectDetail from "./pages/ProjectDetail";
 import { LanguageProvider } from "./i18n/LanguageContext";
+import { useTextReveal } from "./hooks/useTextReveal";
 
 export default function App() {
+  useTextReveal();
+
   return (
     // BrowserRouter works on GitHub Pages without a server-side redirect
     <LanguageProvider>

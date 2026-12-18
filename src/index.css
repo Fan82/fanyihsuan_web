@@ -179,3 +179,40 @@
   }
 
 }
+/* ─────────────────────────────────────────────
+   Text entrance (see hooks/useTextReveal.js)
+   JS marks text with data-reveal and adds data-revealed once it scrolls
+   into view. Nothing is marked under reduced motion.
+───────────────────────────────────────────── */
+:root {
+  --reveal-shift: 12px;
+  --reveal-duration: 560ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+}
+
+/* Transition only on the way in, so the start state applies instantly */
+[data-reveal][data-revealed] {
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --reveal-shift: 8px;
+    --reveal-duration: 480ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
