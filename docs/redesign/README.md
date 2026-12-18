@@ -37,18 +37,18 @@ Lighthouse 12，行動裝置預設設定，每頁跑三次取中位數。
 - 圖表改用程式畫（`src/pages/ProjectDetail.jsx` 的 `FlowArrow`、`flow-node`），中英文共用同一張圖，只換文字。圖內文字一律 14px 以上。
 - 文字進場動畫改成只套用在載入後才捲入畫面的文字。原本首屏文字也會先透明再淡入，讓 LCP 從 1.6 秒延後到 3.0 秒。
 
-### 階段 2｜Ecommerce Admin（完成，缺一段短片）
+### 階段 2｜Ecommerce Admin（完成）
 
 改版前原文備份：`docs/case-study-originals/ecommerceAdmin.md`。
 
 | 驗收項目 | 結果 |
 |---|---|
-| 影像佔比 30% 以上 | 33% |
-| 字數 450 以內 | 427 |
+| 影像佔比 30% 以上 | 41% |
+| 字數 450 以內 | 424 |
 | 頁首主圖至少與內文欄同寬 | 928px（內文欄 664px） |
-| 每段一張圖 | D02、D03 有圖表；D01 的短片待補，目前保留兩列比較表 |
+| 每段一張圖 | D01 操作短片，D02、D03 圖表；比較表已移除 |
 | 375px 寬圖內文字 14px 以上 | 14px，無橫向捲軸 |
 | Lighthouse Performance 不低於 96 | 本機 97～98（LCP 1.6 秒） |
 | 中文版同步 | 完成，內容與英文版一一對應 |
 
-待補：D01 操作短片 `public/projects/ecommerceAdmin/case/d1-updates.mp4` 與 poster `d1-updates.webp`。demo 站的 Products 頁需要登入才能錄。檔案放進去就會顯示，之後可以拿掉 D01 的比較表。
+D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延遲 2 秒、50 KB/s），頁面縮放 2 倍錄成 2x 畫面，裁成 1440 × 810、8.6 秒、H.264 約 139 KB；poster 取刪除處理中的畫格。

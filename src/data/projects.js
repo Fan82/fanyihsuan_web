@@ -45,14 +45,6 @@ export const projects = [
               caption:
                 "Slow 3G: the toggle flips at once; the deleted product waits, marked pending, for the server.",
             },
-            {
-              type: "table",
-              head: ["", "Featured toggle", "Product deletion"],
-              rows: [
-                ["UI update", "Immediately", "After API success"],
-                ["On failure", "Roll back one product", "Keep the product"],
-              ],
-            },
           ],
           learned: "The right update strategy depends on the cost of failure.",
         },
