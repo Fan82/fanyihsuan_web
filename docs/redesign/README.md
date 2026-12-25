@@ -92,9 +92,33 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 
 待補：`public/projects/roleFitAnalyzer/case/d1-result.webp`（分析結果截圖）與新的橫式主圖。線上版要登入才能分析，需要一組已驗證的測試帳號。
 
+### 階段 5｜Shuppatsu!（完成，缺 widget 截圖）
+
+改版前原文備份：`docs/case-study-originals/shuppatsu.md`（含 Inspiration、Process 四個小節與 Product Lens）。
+
+| 驗收項目 | 結果 |
+|---|---|
+| 影像佔比 30% 以上 | 46%（改前 21%） |
+| 字數 450 以內 | 331（改前 422） |
+| 頁首主圖至少與內文欄同寬 | 928px（改前 640px） |
+| 每段一張圖 | D02、D03 截圖，D04 節奏圖；D01 widget 截圖待補 |
+| 375px 寬圖內文字 14px 以上 | 14px，無橫向捲軸 |
+| Lighthouse Performance | 本機 91～94（中位數 93）；同一台機器改版前 94～95 |
+| 中文版同步 | 完成；tagline 中英不同是刻意的在地化，維持原樣 |
+
+做法與取捨：
+
+- 畫面截自 `public/projects/shuppatsu/demo.html`，用 Playwright 固定時鐘（台北時間 07:20～07:47、出門時間 07:45）截出待機、倒數中、已超時，不必等 30 秒 demo。demo 介面只有中文與日文，英文頁的截圖也是中文介面。
+- 頁首主圖改成三種狀態的手機畫面橫排（`hero-states.webp`，另有 1040px 寬的 `hero-states-1040.webp` 給手機）。首頁封面仍是 `hero-mockup.png`，階段 6 再決定是否同步。
+- 頁首和 D02 原本都要放三種狀態，會重複。D02 改放「出門前 5 秒」與「超過 12 秒」兩個畫面，聚焦這段的決定：倒數到零不會停。
+- D04 用節奏圖取代短片，因為自動播放的影片必須靜音。節奏資料取自 demo 的聲音設定：三次提示分別敲 2、3、8 下，間隔 130、100、80 ms，音高 1,800、2,100、2,400 Hz，每一下同步震動。
+- Lighthouse：新主圖變成 LCP 元素（改版前是一段文字），LCP 從 1.4 秒變 1.6 秒。已改用 `srcset` 讓手機載入 1040px 版本、加上 `fetchpriority="high"`，並把主圖陰影從 `filter: drop-shadow` 換成 `box-shadow`。其餘差距主要是 TBT 在 270～370 ms 之間波動。
+- 觀察（未處理）：tagline 與標籤使用的淺黃色 `#f3e29a` 在白底上對比很低，是改版前就有的問題，階段 6 可以一起看。
+
 ## 待補清單（每個階段結束、合併 main 前都要提醒 Fan）
 
 - [ ] Role Fit Analyzer 分析結果截圖：`public/projects/roleFitAnalyzer/case/d1-result.webp`（Fan 自己截，2x，完整結果頁，由 Claude 裁切）。
 - [ ] Role Fit Analyzer 橫式主圖：取代現在的正方形手機 mockup，可以和結果截圖同一次拍。
 - [ ] iPhone Safari 實機確認 Ecommerce Admin D01 短片會自動播放。
+- [ ] Shuppatsu! 主畫面 widget 截圖：`public/projects/shuppatsu/case/d1-widgets.webp`（Fan 從 iPhone 或模擬器截，Small 與 Medium 各一，由 Claude 裁切）。
 - [ ] demo 站 bug：Ecommerce Admin 的 Silk Scarf（id 2）切換精選時，`PATCH /api/products/2` 回 500。

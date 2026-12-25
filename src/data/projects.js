@@ -375,11 +375,18 @@ export const projects = [
       Stack: "React Native · Expo · TypeScript",
       Year: "2026",
     },
-    desc: "A widget-first iOS app that helps people know when to leave through glanceable countdowns, playful illustrations, and progressively urgent sound and haptic feedback.",
+    desc: "A widget-first iOS app that helps people know when to leave, with glanceable countdowns and increasingly urgent sound and haptics.",
     focus: "Glanceable UX · Multisensory interaction",
     demoUrl: "/projects/shuppatsu/demo.html",
     demoMode: "mobile",
     demoMobile: true,
+    // Case page key visual; the home cover keeps hero-mockup.png for now.
+    heroImage: {
+      src: "/projects/shuppatsu/hero-states.webp",
+      srcSet:
+        "/projects/shuppatsu/hero-states-1040.webp 1040w, /projects/shuppatsu/hero-states.webp 2080w",
+      alt: "Three Shuppatsu! screens: no departure set, counting down, and overdue",
+    },
 
     overview: {
       problemSummary:
@@ -392,54 +399,93 @@ export const projects = [
         "Users can schedule a departure or start a countdown with customizable presets. Home Screen widgets provide glanceable time awareness, while expressive penguin illustrations communicate countdown states. Progressive sound, haptic feedback, and local notifications signal increasing urgency as departure approaches.",
     },
 
-    inspiration:
-      '"What if you could feel time passing without constantly looking at a screen?"',
-
-    process: [
+    story: [
       {
-        num: "01",
-        title: "Widget-first experience",
-        desc: "Designed the Home Screen widget as the primary information surface, allowing users to check remaining time without repeatedly opening the app. Small and Medium widgets share the same departure time and countdown state.",
-      },
-      {
-        num: "02",
-        title: "State-driven interaction",
-        desc: "Defined three distinct states: idle, active, and overdue. Each state pairs clear time information with an expressive penguin illustration. Instead of stopping at zero, the countdown continues to show how much time has elapsed.",
-      },
-      {
-        num: "03",
-        title: "Personalized departure routines",
-        desc: "Designed scheduled departures and customizable Quick Start presets to accommodate different daily routines. Users can start a countdown instantly or adjust their preferred durations without navigating a complex settings system.",
-      },
-      {
-        num: "04",
-        title: "A rhythm of urgency",
-        desc: "Developed three woodblock-inspired sound patterns with progressively faster rhythms, higher pitches, and synchronized haptic feedback. Local notifications extend departure awareness to background and locked-screen contexts.",
+        label: "Context & Problem",
+        paragraphs: [
+          "Getting ready to leave means checking the clock again and again and working out how much time is left. An alarm only tells you when time is up, so the challenge was to show the time remaining without demanding constant attention.",
+        ],
       },
     ],
 
-    productLens: [
-      {
-        label: "User",
-        value:
-          "People who manage daily departure routines and want to stay aware of remaining time while getting ready, without constantly checking their phones.",
-      },
-      {
-        label: "Product Goal",
-        value:
-          "Reduce the cognitive effort of tracking time before departure through glanceable information and context-aware sensory feedback.",
-      },
-      {
-        label: "Key Decision",
-        value:
-          "Treat the Home Screen widget as the primary information surface, supported by state-based illustrations, progressive sound, and haptic feedback.",
-      },
-      {
-        label: "Measure",
-        value:
-          "Frequency of manual time checks, time required to start a countdown, recognition of sensory cues, and whether users perceive the feedback as helpful rather than disruptive.",
-      },
-    ],
+    decisions: {
+      items: [
+        {
+          kind: "Design decision",
+          question: "Where should the countdown live?",
+          blocks: [
+            {
+              type: "p",
+              text: "On the Home Screen. The widget is the main surface, so checking the time doesn't mean opening the app, and the Small and Medium widgets share one departure time and countdown.",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d1-widgets.webp",
+              alt: "Small and Medium Shuppatsu! widgets on an iPhone Home Screen",
+              caption: "Small and Medium widgets share one countdown.",
+            },
+          ],
+        },
+        {
+          kind: "Design decision",
+          question: "What happens when the countdown reaches zero?",
+          blocks: [
+            {
+              type: "p",
+              text: "The app has three states, idle, active and overdue, and each pairs the time with a penguin pose. At zero the countdown keeps going and shows how late you are, instead of stopping.",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d2-zero.webp",
+              srcMobile: "/projects/shuppatsu/case/d2-zero-mobile.webp",
+              alt: "Five seconds before departure the penguin waits with its bag; twelve seconds after, a red label says the departure time has passed and the timer keeps counting",
+              caption: "5 seconds before and 12 seconds after: the label turns red and the timer keeps running.",
+            },
+          ],
+        },
+        {
+          kind: "Design decision",
+          question: "How do you start a countdown quickly?",
+          blocks: [
+            {
+              type: "p",
+              text: "Pick a departure time for today or tomorrow, or tap a Quick Start preset. Presets can be edited right from the main screen, in 5-minute steps from 5 to 180 minutes.",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d3-routines.webp",
+              srcMobile: "/projects/shuppatsu/case/d3-routines-mobile.webp",
+              alt: "The departure time picker with today and tomorrow tabs, and the Quick Start editor with three presets",
+              caption: "Set a time, or use Quick Start presets you can edit.",
+            },
+          ],
+        },
+        {
+          kind: "Multisensory design",
+          question: "How can urgency be felt without looking?",
+          blocks: [
+            {
+              type: "p",
+              text: "Three woodblock-style cues get faster and higher as departure nears, and the phone vibrates with every tap. Local notifications extend the reminders to the background and the Lock Screen.",
+            },
+            {
+              type: "figure",
+              media: "diagram",
+              name: "rhythm",
+              labels: {
+                cues: ["First cue", "Second cue", "Time to go"],
+                axisStart: "0 ms",
+                axisEnd: "800 ms",
+              },
+              caption: "Taps per cue go from 2 to 3 to 8, closer together and higher each time.",
+            },
+          ],
+        },
+      ],
+    },
 
     screenCount: 0,
   },

@@ -229,9 +229,24 @@ function HeroSection({ project }) {
             // Capped in height, so a square mockup doesn't fill the screen
             // before the page gets a wider key visual.
             <img
-              src={`/projects/${project.id}/hero-mockup.png`}
-              alt={`${project.name} ${t(UI_COPY.home.keyVisual)}`}
-              className="case-hero-visual__img"
+              src={
+                project.heroImage?.src ??
+                `/projects/${project.id}/hero-mockup.png`
+              }
+              srcSet={project.heroImage?.srcSet}
+              sizes={
+                project.heroImage?.srcSet
+                  ? "(min-width: 1136px) 1040px, calc(100vw - 48px)"
+                  : undefined
+              }
+              alt={
+                project.heroImage?.alt ??
+                `${project.name} ${t(UI_COPY.home.keyVisual)}`
+              }
+              fetchpriority="high"
+              className={`case-hero-visual__img${
+                project.heroImage ? " case-hero-visual__img--opaque" : ""
+              }`}
             />
           )}
         </div>
@@ -514,6 +529,7 @@ function Diagram({ name, labels }) {
     return <MigrationPathsDiagram labels={labels} />;
   if (name === "browserFiles") return <BrowserFilesDiagram labels={labels} />;
   if (name === "aiFlow") return <AiFlowDiagram labels={labels} />;
+  if (name === "rhythm") return <RhythmDiagram labels={labels} />;
   return null;
 }
 
@@ -726,6 +742,43 @@ function AiFlowDiagram({ labels }) {
       </div>
       <FlowArrow />
       <div className="flow-node flow-node--db">{labels.ui}</div>
+    </div>
+  );
+}
+
+// Shuppatsu! sound cues, from the demo's sound definitions: tap times in
+// ms and the pitch of each cue. The phone vibrates on every tap.
+const CUE_RHYTHMS = [
+  { hits: [0, 130], hz: 1800 },
+  { hits: [0, 100, 200], hz: 2100 },
+  { hits: [0, 80, 160, 240, 480, 560, 640, 720], hz: 2400 },
+];
+const RHYTHM_SPAN_MS = 800;
+
+function RhythmDiagram({ labels }) {
+  return (
+    <div className="flow rhythm">
+      {CUE_RHYTHMS.map((cue, i) => (
+        <div key={cue.hz} className="rhythm-row">
+          <p className="rhythm-row__label">{labels.cues[i]}</p>
+          <div className="rhythm-track" aria-hidden="true">
+            {cue.hits.map((ms) => (
+              <span
+                key={ms}
+                className="rhythm-hit"
+                style={{ left: `${(ms / RHYTHM_SPAN_MS) * 100}%` }}
+              />
+            ))}
+          </div>
+          <p className="rhythm-row__hz tabular-nums">
+            {cue.hz.toLocaleString("en-US")} Hz
+          </p>
+        </div>
+      ))}
+      <div className="rhythm-axis tabular-nums">
+        <span>{labels.axisStart}</span>
+        <span>{labels.axisEnd}</span>
+      </div>
     </div>
   );
 }

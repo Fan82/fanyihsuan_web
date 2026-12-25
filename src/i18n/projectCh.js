@@ -514,10 +514,16 @@ const PROJECT_ZH = {
   shuppatsu: {
     tags: ["iOS", "生產力工具", "多感官設計"],
     tagline: "還可以化妝化多久？！",
-    desc: "一款以小工具為主的 iOS App，透過一眼就能看懂的倒數、有趣的插圖，以及越來越急促的聲音與震動回饋，幫助使用者掌握出門時間。",
+    desc: "一款以小工具為主的 iOS App，用一眼就能看懂的倒數，和越來越急促的聲音與震動，幫人掌握出門時間。",
     focus: "一眼可讀的 UX · 多感官互動",
     meta: {
       Role: "產品 UX + 開發",
+    },
+    heroImage: {
+      src: "/projects/shuppatsu/hero-states.webp",
+      srcSet:
+        "/projects/shuppatsu/hero-states-1040.webp 1040w, /projects/shuppatsu/hero-states.webp 2080w",
+      alt: "Shuppatsu! 的三個畫面：尚未設定出門時間、倒數中、已超過出門時間",
     },
     overview: {
       problemSummary: "知道現在幾點，和知道還剩多少時間，是兩回事。",
@@ -528,31 +534,92 @@ const PROJECT_ZH = {
       solution:
         "使用者可以排定出門時間，或用可自訂的預設時長直接開始倒數。主畫面小工具提供一眼可讀的時間感，表情豐富的企鵝插圖傳達倒數狀態；隨著出門時間接近，漸進的聲音、震動回饋與本機通知會傳達越來越強的急迫感。",
     },
-    inspiration: "「現在到底幾點！！！！！」",
-    process: [
+    story: [
       {
-        title: "以小工具為主的體驗",
-        desc: "把主畫面小工具設計成主要的資訊介面，讓使用者不必反覆打開 App 就能查看剩餘時間。小型與中型小工具共用同一個出門時間與倒數狀態。",
-      },
-      {
-        title: "由狀態驅動的互動",
-        desc: "定義三種狀態：待機、倒數中與已超時。每種狀態都搭配清楚的時間資訊與表情豐富的企鵝插圖。倒數到零之後不會停下，而是繼續顯示已經超過多少時間。",
-      },
-      {
-        title: "個人化的出門流程",
-        desc: "設計排程出門與可自訂的「快速開始」預設，配合不同的日常習慣。使用者可以立即開始倒數，或調整偏好的時長，不必進入複雜的設定。",
-      },
-      {
-        title: "急迫感的節奏",
-        desc: "設計三種受木魚啟發的聲音模式，節奏越來越快、音調越來越高，並同步震動回饋。本機通知則把出門提醒延伸到背景執行與鎖定畫面。",
+        label: "背景與問題",
+        paragraphs: [
+          "準備出門時，常常要反覆看時鐘，在腦中計算還剩多少時間。鬧鐘只在時間到了才響，所以挑戰在於：不必一直盯著螢幕，也能掌握剩下的時間。",
+        ],
       },
     ],
-    productLens: [
-      "需要管理每天出門流程、想在準備時掌握剩餘時間，又不想一直看手機的人。",
-      "透過一眼可讀的資訊與依情境調整的感官回饋，降低出門前追蹤時間的認知負擔。",
-      "以主畫面小工具作為主要資訊介面，搭配依狀態變化的插圖、漸進的聲音與震動回饋。",
-      "手動查看時間的頻率、開始倒數所需的時間、感官提示的辨識度，以及使用者是否覺得回饋有幫助而不是干擾。",
-    ],
+    decisions: {
+      items: [
+        {
+          kind: "設計決策",
+          question: "倒數應該放在哪裡？",
+          blocks: [
+            {
+              type: "p",
+              text: "放在主畫面。小工具是主要的資訊介面，不必打開 App 就能看剩餘時間；小型與中型小工具共用同一個出門時間與倒數。",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d1-widgets.webp",
+              alt: "iPhone 主畫面上的 Shuppatsu! 小型與中型小工具",
+              caption: "小型與中型小工具共用同一個倒數。",
+            },
+          ],
+        },
+        {
+          kind: "設計決策",
+          question: "倒數到零之後會怎樣？",
+          blocks: [
+            {
+              type: "p",
+              text: "App 有三種狀態：待機、倒數中、已超時，每一種都把時間和一個企鵝姿勢放在一起。倒數到零不會停下，而是繼續顯示已經超過多久。",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d2-zero.webp",
+              srcMobile: "/projects/shuppatsu/case/d2-zero-mobile.webp",
+              alt: "出門前 5 秒，企鵝提著包包等待；超過 12 秒後，紅字顯示已超過出門時間，計時繼續走",
+              caption: "出門前 5 秒與超過 12 秒：標題變紅，計時繼續走。",
+            },
+          ],
+        },
+        {
+          kind: "設計決策",
+          question: "怎麼快速開始倒數？",
+          blocks: [
+            {
+              type: "p",
+              text: "可以選今天或明天的出門時間，也可以直接點「快速開始」的預設時長。預設時長能在主畫面直接編輯，以 5 分鐘為單位，範圍 5 到 180 分鐘。",
+            },
+            {
+              type: "figure",
+              media: "image",
+              src: "/projects/shuppatsu/case/d3-routines.webp",
+              srcMobile: "/projects/shuppatsu/case/d3-routines-mobile.webp",
+              alt: "有今天與明天分頁的出門時間選擇器，以及有三個預設時長的快速開始編輯畫面",
+              caption: "設定出門時間，或用可以編輯的快速開始預設時長。",
+            },
+          ],
+        },
+        {
+          kind: "多感官設計",
+          question: "不看螢幕，怎麼感覺到時間緊迫？",
+          blocks: [
+            {
+              type: "p",
+              text: "三種受木魚啟發的提示音，越接近出門節奏越快、音調越高，每一下都同步震動。本機通知則把提醒延伸到背景與鎖定畫面。",
+            },
+            {
+              type: "figure",
+              media: "diagram",
+              name: "rhythm",
+              labels: {
+                cues: ["第一次提示", "第二次提示", "出門時間到"],
+                axisStart: "0 ms",
+                axisEnd: "800 ms",
+              },
+              caption: "每次提示的敲擊從 2 下、3 下到 8 下，間隔越來越短、音調越來越高。",
+            },
+          ],
+        },
+      ],
+    },
   },
 };
 
