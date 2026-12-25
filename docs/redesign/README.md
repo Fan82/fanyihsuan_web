@@ -91,3 +91,10 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 | 中文版同步 | 完成 |
 
 待補：`public/projects/roleFitAnalyzer/case/d1-result.webp`（分析結果截圖）與新的橫式主圖。線上版要登入才能分析，需要一組已驗證的測試帳號。
+
+## 待補清單（每個階段結束、合併 main 前都要提醒 Fan）
+
+- [ ] Role Fit Analyzer 分析結果截圖：`public/projects/roleFitAnalyzer/case/d1-result.webp`（Fan 自己截，2x，完整結果頁，由 Claude 裁切）。
+- [ ] Role Fit Analyzer 橫式主圖：取代現在的正方形手機 mockup，可以和結果截圖同一次拍。
+- [ ] iPhone Safari 實機確認 Ecommerce Admin D01 短片會自動播放。
+- [ ] demo 站 bug：Ecommerce Admin 的 Silk Scarf（id 2）切換精選時，`PATCH /api/products/2` 回 500。
