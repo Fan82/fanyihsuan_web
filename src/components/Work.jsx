@@ -126,6 +126,11 @@ export default function Work({ projects }) {
   );
 }
 
+// Painted width of a wide Work visual, for picking a srcSet candidate. On
+// phones the image fills the 4:3 box; on wider screens the box's capped
+// height limits it (object-fit: contain) to roughly 700 to 1,000px.
+const WORK_IMAGE_SIZES = "(max-width: 48rem) calc(100vw - 5rem), 56rem";
+
 function Visual({ project, layout, eager }) {
   const { language, t } = useLanguage();
   if (project.video?.src) {
@@ -135,7 +140,8 @@ function Visual({ project, layout, eager }) {
       </figure>
     );
   }
-  const image = project.work?.image;
+  // The case study's key visual doubles as the cover unless Work sets its own.
+  const image = project.work?.image ?? project.heroImage;
   const src = image?.src ?? `/projects/${project.id}/hero-mockup.png`;
   const alt = image?.alt
     ? tx(image.alt, language)
@@ -149,6 +155,8 @@ function Visual({ project, layout, eager }) {
         )}
         <img
           src={src}
+          srcSet={image?.srcSet}
+          sizes={image?.srcSet ? WORK_IMAGE_SIZES : undefined}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding="async"

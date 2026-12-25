@@ -6,6 +6,9 @@ export const projects = [
     // A walkthrough video replaces the image on Work and on the case study.
     video: {
       src: "/projects/ecommerceAdmin/walkthrough.mp4",
+      // The Products screen at 0:09: shown before playback, and in place of
+      // the video under reduced motion or iOS Low Power Mode.
+      poster: "/projects/ecommerceAdmin/walkthrough-poster.webp",
       label: {
         en: "Ecommerce Admin walkthrough video",
         zh: "Ecommerce Admin 操作導覽影片",
@@ -305,7 +308,7 @@ export const projects = [
       {
         label: "Context & Problem",
         paragraphs: [
-          "Moving from UX/UI design into Design Engineer roles, I found every job description asked for something slightly different. I often spent 20–30 minutes on an application before realising the match was low.",
+          "Moving from UX/UI design into Design Engineer roles, I found every job description asked for something slightly different. I often spent 20 to 30 minutes on an application before realising the match was low.",
         ],
       },
     ],
@@ -380,7 +383,7 @@ export const projects = [
     demoUrl: "/projects/shuppatsu/demo.html",
     demoMode: "mobile",
     demoMobile: true,
-    // Case page key visual; the home cover keeps hero-mockup.png for now.
+    // Key visual for the case page hero and the home cover (Work.jsx).
     heroImage: {
       src: "/projects/shuppatsu/hero-states.webp",
       srcSet:

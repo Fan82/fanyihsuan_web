@@ -149,15 +149,15 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "錯誤都出在步驟之間的交接，所以我引導整個流程：前一步的檔案檢查通過，下一步才會解鎖。",
+              text: "錯誤都出在步驟之間的交接，所以我引導整個流程：前一步的檔案檢查合格，下一步才會解鎖。",
             },
             {
               type: "figure",
               media: "image",
               src: "/projects/shopifyTranslation/case/d1-step-check.webp",
               srcMobile: "/projects/shopifyTranslation/case/d1-step-check-mobile.webp",
-              alt: "八個步驟中的第 1 步：兩個匯出檔都已檢查通過，右側資料檢查面板確認後才能按「確認並繼續」",
-              caption: "兩個匯出檔都通過檢查前，第 2 步保持鎖定。",
+              alt: "八個步驟中的第 1 步：兩個匯出檔都已檢查合格，右側資料檢查面板確認後才能按「確認並繼續」",
+              caption: "兩個匯出檔都檢查合格之前，第 2 步會保持鎖定。",
             },
           ],
           tradeoff: "比檢查清單嚴格：有把握的步驟也不能跳過。",
@@ -520,9 +520,6 @@ const PROJECT_ZH = {
       Role: "產品 UX + 開發",
     },
     heroImage: {
-      src: "/projects/shuppatsu/hero-states.webp",
-      srcSet:
-        "/projects/shuppatsu/hero-states-1040.webp 1040w, /projects/shuppatsu/hero-states.webp 2080w",
       alt: "Shuppatsu! 的三個畫面：尚未設定出門時間、倒數中、已超過出門時間",
     },
     overview: {
@@ -567,7 +564,7 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "App 有三種狀態：待機、倒數中、已超時，每一種都把時間和一個企鵝姿勢放在一起。倒數到零不會停下，而是繼續顯示已經超過多久。",
+              text: "App 有三種狀態：待機、倒數中、已超時，每一種都把時間和一個企鵝姿勢放在一起。倒數到零後會繼續計時，顯示已經超過出門時間多久。",
             },
             {
               type: "figure",
@@ -646,6 +643,8 @@ export function localizeProject(project, language) {
     desc: copy.desc ?? project.desc,
     summary: copy.summary ?? project.summary,
     focus: copy.focus ?? project.focus,
+    // Only the alt text differs; src and srcSet come from the shared data.
+    heroImage: project.heroImage && { ...project.heroImage, ...copy.heroImage },
     meta: {
       ...project.meta,
       ...(copy.meta ?? {}),

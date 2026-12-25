@@ -243,7 +243,10 @@ function HeroSection({ project }) {
                 project.heroImage?.alt ??
                 `${project.name} ${t(UI_COPY.home.keyVisual)}`
               }
-              fetchpriority="high"
+              // Only an optimised key visual is worth the bandwidth up
+              // front: it is the LCP. A large legacy mockup sits below the
+              // title on phones and would only compete with it.
+              fetchpriority={project.heroImage ? "high" : undefined}
               className={`case-hero-visual__img${
                 project.heroImage ? " case-hero-visual__img--opaque" : ""
               }`}
