@@ -104,7 +104,9 @@
   display: inline-block;
   white-space: nowrap;
   overflow: hidden;
-  vertical-align: baseline;
+  /* overflow: hidden moves an inline-block's baseline to its bottom edge,
+     which lifted every chip about 7px above the text around it. */
+  vertical-align: middle;
   font: 500 13px/1.5 var(--mmd-mono);
   padding: 2px 7px;
   border-radius: 6px;
@@ -226,6 +228,11 @@
 }
 .mmd-presets__k { font-size: 12px; color: var(--mmd-mute); margin-right: 2px; }
 
+/* The card lets everything shrink (min-width: 0). Presets keep their width,
+   so a narrow screen scrolls the row instead of cutting the labels. */
+.mmd-presets__k,
+.mmd-mini { flex: none; }
+
 .mmd-mini {
   min-height: 36px;
   padding: 6px 10px;
@@ -323,6 +330,9 @@ li.mmd-checks__wait {
   .mmd-card { padding: 16px; border-radius: 16px; }
   .mmd-row { font-size: 16px; padding: 12px 14px; }
   .mmd-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Three lines of text plus padding and border: the preset sentences wrap
+     to three lines on a phone, and the last one was cut off. */
+  .mmd-textarea { min-height: calc(3 * 1.7em + 26px); }
   .mmd-presets {
     flex-wrap: nowrap;
     overflow-x: auto;
