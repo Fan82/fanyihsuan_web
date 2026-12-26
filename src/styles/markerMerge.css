@@ -18,8 +18,6 @@
   --mmd-ok: #0f7a55;
   --mmd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --mmd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* Labels, hints and code: the site's floor for text inside a figure. */
-  --mmd-small: 14px;
 
   background: #fff;
   color: var(--accent-text);
@@ -52,7 +50,7 @@
 
 .mmd-pill {
   flex: none;
-  font-size: var(--mmd-small);
+  font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
@@ -65,7 +63,7 @@
 .mmd-pill--warn { background: var(--mmd-err-bg); color: var(--mmd-err); }
 
 .mmd-src {
-  font-size: var(--mmd-small);
+  font-size: 13px;
   color: var(--mmd-mute);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -109,10 +107,7 @@
   /* overflow: hidden moves an inline-block's baseline to its bottom edge,
      which lifted every chip about 7px above the text around it. */
   vertical-align: middle;
-  font: 500 var(--mmd-small)/1.5 var(--mmd-mono);
-  /* The link tag is wider than a phone's row: cut it with an ellipsis. */
-  max-width: 100%;
-  text-overflow: ellipsis;
+  font: 500 13px/1.5 var(--mmd-mono);
   padding: 2px 7px;
   border-radius: 6px;
   margin: 0 2px;
@@ -139,7 +134,7 @@
   80% { transform: translateX(2px); }
 }
 
-.mmd-hint { font-size: var(--mmd-small); color: var(--mmd-mute); }
+.mmd-hint { font-size: 13px; color: var(--mmd-mute); }
 
 /* ── Legend + start ── */
 .mmd-keys {
@@ -147,7 +142,7 @@
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 8px;
-  font-size: var(--mmd-small);
+  font-size: 12px;
   color: var(--mmd-mute);
 }
 .mmd-keys i { font-style: normal; font-family: var(--mmd-mono); padding: 0 5px; border-radius: 4px; }
@@ -198,14 +193,13 @@
 
 .mmd-pane__title {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2px 8px;
+  gap: 8px;
   margin: 0 0 10px;
   font-size: 14px;
   font-weight: 600;
 }
-.mmd-pane__title span { font-weight: 400; font-size: var(--mmd-small); color: var(--mmd-mute); }
+.mmd-pane__title span { font-weight: 400; font-size: 12px; color: var(--mmd-mute); }
 
 .mmd-textarea {
   display: block;
@@ -232,7 +226,7 @@
   gap: 6px;
   margin-top: 10px;
 }
-.mmd-presets__k { font-size: var(--mmd-small); color: var(--mmd-mute); margin-right: 2px; }
+.mmd-presets__k { font-size: 12px; color: var(--mmd-mute); margin-right: 2px; }
 
 /* The card lets everything shrink (min-width: 0). Presets keep their width,
    so a narrow screen scrolls the row instead of cutting the labels. */
@@ -247,7 +241,7 @@
   background: #fff;
   color: var(--accent-text);
   font: inherit;
-  font-size: var(--mmd-small);
+  font-size: 13px;
   white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s;
@@ -285,7 +279,7 @@ li.mmd-checks__wait {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: var(--mmd-small);
+  font-size: 12px;
   font-weight: 700;
   color: #fff;
 }
@@ -298,8 +292,8 @@ li.mmd-checks__wait {
 .mmd-ic--no { background: var(--mmd-err); }
 @keyframes mmd-spin { to { transform: rotate(360deg); } }
 
-.mmd-det { margin-left: auto; font-size: var(--mmd-small); color: var(--mmd-err); text-align: right; }
-.mmd-mk { font-family: var(--mmd-mono); font-size: var(--mmd-small); color: var(--mmd-acc); }
+.mmd-det { margin-left: auto; font-size: 12px; color: var(--mmd-err); text-align: right; }
+.mmd-mk { font-family: var(--mmd-mono); font-size: 13px; color: var(--mmd-acc); }
 
 .mmd-result {
   margin-top: 12px;
@@ -315,7 +309,7 @@ li.mmd-checks__wait {
   padding: 8px 12px;
   background: var(--mmd-soft);
   border-bottom: 1px solid var(--mmd-line);
-  font-size: var(--mmd-small);
+  font-size: 12px;
   color: var(--mmd-mute);
 }
 .mmd-badge { font-weight: 600; padding: 2px 8px; border-radius: 999px; }
@@ -329,7 +323,7 @@ li.mmd-checks__wait {
   border-top: 1px solid var(--mmd-line);
   background: var(--mmd-err-bg);
   color: var(--mmd-err);
-  font: var(--mmd-small)/1.6 var(--mmd-mono);
+  font: 12px/1.6 var(--mmd-mono);
 }
 
 @media (max-width: 760px) {
@@ -346,12 +340,6 @@ li.mmd-checks__wait {
     padding-inline: 16px;
     scrollbar-width: none;
   }
-}
-
-/* A phone has no room for the status line beside the pill: give it a line. */
-@media (max-width: 560px) {
-  .mmd-head { flex-wrap: wrap; row-gap: 6px; }
-  .mmd-src { order: 1; flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
