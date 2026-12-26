@@ -115,7 +115,7 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 - Lighthouse：新主圖變成 LCP 元素（改版前是一段文字），LCP 從 1.4 秒變 1.6 秒。已改用 `srcset` 讓手機載入 1040px 版本、加上 `fetchpriority="high"`，並把主圖陰影從 `filter: drop-shadow` 換成 `box-shadow`。其餘差距主要是 TBT 在 270～370 ms 之間波動。
 - 觀察（未處理）：tagline 與標籤使用的淺黃色 `#f3e29a` 在白底上對比很低，是改版前就有的問題，階段 6 可以一起看。
 
-### 階段 6｜收尾（完成）
+### 階段 6｜收尾（完成，2026-12-26 合併到 main）
 
 #### 首頁封面同步
 
@@ -164,7 +164,18 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 | Role Fit Analyzer | 93 | 96 | 1.9 → 1.4 秒 | 290 → 220 ms |
 | Shuppatsu! | 78 | 94 | 3.8 → 1.7 秒 | 420 → 280 ms |
 
-四頁都不低於同一台機器上的改版前版本；Shopify Translation 差 1 分，在每次量測的浮動範圍內。正式站的分數要等這批修正合併後再量。
+四頁都不低於同一台機器上的改版前版本；Shopify Translation 差 1 分，在每次量測的浮動範圍內。
+
+階段 6 合併後的正式站（2026-12-26，Lighthouse 12 行動裝置預設，每頁三次取中位數）：
+
+| 頁面 | Performance | Accessibility | Best Practices | SEO | 階段 1 的 Performance |
+|---|---|---|---|---|---|
+| Ecommerce Admin | 99 | 95 | 100 | 91 | 96 |
+| Shopify Translation | 98 | 96 | 100 | 92 | 98 |
+| Role Fit Analyzer | 99 | 95 | 100 | 92 | 98 |
+| Shuppatsu! | 98 | 95 | 100 | 92 | 98 |
+
+這次量測時機器比較快（TBT 110～180 ms，前一天是 230～470 ms），分數的提升有一部分來自機器；有沒有退步，仍以上面同一台機器的比較為準。
 
 - 首次渲染比改版前多約 8～12 ms，來自新增的圖、圖表與 demo。最大的兩個長任務一直是 Google Analytics（gtag.js），改版前後都有，這次沒有動。
 - Ecommerce Admin 的 LCP 晚 0.3 秒只出現在模擬：D01 短片的 poster 與影片資訊一開始就會下載（影片元素不能 lazy load），模擬把這段頻寬算進 LCP。實際載入時，說明文字在第一次繪製就出現。
