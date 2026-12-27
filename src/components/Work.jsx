@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useScrollBend } from "../hooks/useScrollBend";
 import { UI_COPY, tx, useLanguage } from "../i18n/LanguageContext";
 import ProjectVideo from "./ProjectVideo";
 
@@ -20,10 +21,14 @@ const seenThisLoad = new Set();
  *   wide        text on top, a wide screen below (default)
  *   detail      one enlarged screen detail | narrow text, bottom-aligned
  * DOM order is always text → visual; CSS Grid only moves them visually.
+ *
+ * Images and videos carry `data-bend`: their edges bow while the page scrolls
+ * (hooks/useScrollBend.js). The comparison doesn't, it's text to read.
  */
 export default function Work({ projects }) {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
+  useScrollBend(sectionRef);
 
   // Entrance motion: each article eases in the first time it reaches 6%
   // above the viewport's bottom edge. Articles already passed (deep link,
@@ -135,7 +140,7 @@ function Visual({ project, layout, eager }) {
   const { language, t } = useLanguage();
   if (project.video?.src) {
     return (
-      <figure className="work-article__visual">
+      <figure className="work-article__visual" data-bend="">
         <ProjectVideo video={project.video} variant="work" eager={eager} />
       </figure>
     );
@@ -148,7 +153,7 @@ function Visual({ project, layout, eager }) {
     : `${project.name} ${t(UI_COPY.home.keyVisual)}`;
 
   return (
-    <figure className="work-article__visual">
+    <figure className="work-article__visual" data-bend="">
       <picture>
         {image?.mobileSrc && (
           <source media="(max-width: 48rem)" srcSet={image.mobileSrc} />

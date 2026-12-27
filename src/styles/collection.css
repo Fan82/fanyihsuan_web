@@ -103,6 +103,8 @@
   letter-spacing: -0.045em;
   margin: 0;
   overflow-wrap: anywhere;
+  position: relative;
+  /* anchors the rising letters */
 }
 
 .home-hero__dot {
@@ -142,6 +144,48 @@
   50% { stroke-dashoffset: -36; }
   75% { stroke-dashoffset: -54; }
   100% { stroke-dashoffset: -72; }
+}
+
+/* Entrance (components/HeroName.jsx): the letters rise one after another from
+   behind an edge just under the baseline, overshoot a little and settle, then
+   the dot pops in. The real text only turns invisible, so screen readers
+   still read it. */
+.home-hero__name {
+  --rise-duration: 900ms;
+  --rise-step: 50ms;
+  /* wait between one letter and the next */
+  --rise-ease: cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+.home-hero__name[data-rising] .home-hero__text {
+  opacity: 0;
+}
+
+.home-hero__letter {
+  position: absolute;
+  white-space: pre;
+  pointer-events: none;
+  /* Only the bottom edge hides anything; it leaves room for the comma */
+  clip-path: inset(-0.4em -0.4em -0.12em);
+}
+
+.home-hero__letter > span {
+  display: inline-block;
+  animation: hero-rise var(--rise-duration) var(--rise-ease) both;
+  animation-delay: calc(var(--rise-index) * var(--rise-step));
+}
+
+.home-hero__name[data-rising] .home-hero__loader {
+  animation: hero-pop 500ms var(--rise-ease) both;
+  animation-delay: calc(var(--rise-count) * var(--rise-step) + 300ms);
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(1.1em); }
+}
+
+@keyframes hero-pop {
+  from { transform: scale(0); }
 }
 
 .home-hero__inner {
@@ -509,6 +553,15 @@
     transform: none;
     transition: none;
   }
+}
+
+/* ── Scroll bend ──────────────────────────── */
+/* While the page scrolls, hooks/useScrollBend.js bows the top and bottom of
+   each visual with clip-path. One edge always bulges past the box, so the
+   card's colour has to reach further than the box; clip-path trims the rest. */
+.work-article__visual[data-bending] {
+  overflow: visible;
+  box-shadow: 0 0 0 3rem var(--project-mainbg, var(--c-ink));
 }
 
 /* ── Section snapping (home page only) ───── */
