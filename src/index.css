@@ -22,8 +22,11 @@
   --project-bg: #050206;
 }
 
+/* --accent is for surfaces (buttons, borders); --accent-fg is the accent used as
+   text. They differ only where the accent can't be read on the page. */
 .theme-shuppatsu {
   --accent: #f3e29a;
+  --accent-fg: #806400;
   --accent-btn: #161403;
   --accent-dim: #f3e29a;
   --accent-text: #161403;
@@ -33,6 +36,7 @@
 
 .theme-ecommerceAdmin {
   --accent: #2563eb;
+  --accent-fg: var(--accent);
   --accent-btn: #ffffff;
   --accent-dim: rgba(37, 99, 235, 0.12);
   --accent-text: #0a0a0a;
@@ -42,6 +46,7 @@
 
 .theme-shopifyTranslation {
   --accent: #3f51d6;
+  --accent-fg: var(--accent);
   --accent-btn: #ffffff;
   --accent-dim: rgba(63, 81, 214, 0.12);
   --accent-text: #141824;
@@ -51,6 +56,7 @@
 
 .theme-rfa {
   --accent: #f0f0f0;
+  --accent-fg: var(--accent);
   --accent-btn: #030d17;
   --accent-dim: #030d17;
   --accent-text: #ffffff;
@@ -130,29 +136,23 @@
 
   /* Nav pill button */
   .nav-pill {
-    @apply relative rounded-full px-4 py-2 text-sm border border-transparent text-ink;
+    @apply relative rounded-full px-4 py-2 text-sm border border-transparent;
   }
 
   .nav-pill:hover,
   .nav-pill.active {
-    @apply border-ink/10 text-ink;
+    border-color: color-mix(in srgb, currentColor 10%, transparent);
   }
 
-  /* Accent-coloured pill — uses CSS var */
-  .accent-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs tracking-widest uppercase;
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .accent-pill::before {
-    content: '';
-    @apply w-1.5 h-1.5 rounded-full;
-    background: var(--accent);
+  /* The header is fixed over the page and transparent, so on the dark project
+     page its text turns light, except over the open (white) mobile menu. */
+  body:has(main.theme-rfa) .site-header:not([data-menu-open]) {
+    @apply text-chalk;
   }
 
   .key-title {
-    @apply text-xs uppercase text-muted mb-8;
+    @apply text-xs uppercase mb-8;
+    color: var(--text-soft);
   }
 
   /* CTA button — accent fill */

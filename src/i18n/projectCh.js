@@ -7,7 +7,6 @@ const lensLabelsZh = {
 
 const PROJECT_ZH = {
   ecommerceAdmin: {
-    tags: ["Next.js", "PostgreSQL", "全端開發"],
     tagline: "按鈕背後發生的事。",
     desc: "一個給小型網店團隊管理商品、訂單與顧客的後台。",
     focus: "前端架構 · 非同步狀態",
@@ -23,7 +22,7 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "我用一個問題判斷：請求失敗時，這個改變能多安全地復原？精選開關立即更新，失敗時只復原那一個商品；刪除則等伺服器確認後，才把商品從列表移除。",
+              text: "看請求失敗時，這個改變能多安全地復原。精選開關容易復原，所以立即更新；刪除則等伺服器確認。",
             },
             {
               type: "figure",
@@ -31,11 +30,9 @@ const PROJECT_ZH = {
               src: "/projects/ecommerceAdmin/case/d1-updates.mp4",
               poster: "/projects/ecommerceAdmin/case/d1-updates.webp",
               alt: "網路很慢時，精選開關立即切換，被刪除的商品則以處理中狀態留在列表",
-              caption:
-                "Slow 3G 下：開關立即切換；被刪除的商品標成處理中，等伺服器確認。",
+              caption: "Slow 3G 下：開關立即切換，刪除還在等。",
             },
           ],
-          learned: "適合的更新策略，取決於失敗的代價。",
         },
         {
           question: "哪些該放在伺服器，哪些該放在瀏覽器？",
@@ -43,7 +40,7 @@ const PROJECT_ZH = {
           blocks: [
             {
               type: "p",
-              text: "只讀資料的頁面用 Server Components 直接呼叫 store 函式，資料庫憑證因此留在伺服器。只有需要互動的部分（例如精選開關）在瀏覽器執行，資料變更經由 Route Handlers 處理。",
+              text: "只讀資料的頁面留在伺服器，資料庫憑證也一起留下。只有需要互動的部分（例如精選開關）在瀏覽器執行。代價是要多寫 API 路由，元件邊界也得事先規劃。",
             },
             {
               type: "figure",
@@ -53,16 +50,14 @@ const PROJECT_ZH = {
               caption: "讀取直接走 store；變更經過 Route Handlers。",
             },
           ],
-          tradeoff: "資料變更要多寫 API 路由，元件邊界也得事先規劃。",
-          learned: "依職責拆分元件，讓我看清資料該放在哪裡、互動該在哪裡發生。",
         },
         {
           question: "為什麼部署後資料消失了？",
-          title: "從記憶體儲存搬到 PostgreSQL",
+          title: "從記憶體搬到 PostgreSQL",
           blocks: [
             {
               type: "p",
-              text: "存在伺服器記憶體的資料，每次 Vercel 重新啟動伺服器就會消失，所以我搬到 Supabase PostgreSQL。商品早就透過 store 存取，只要換掉 store；訂單和顧客得先各自建立 store。",
+              text: "資料存在伺服器記憶體裡，Vercel 每次重新啟動伺服器就會消失，所以我搬到 Supabase PostgreSQL。當初只為了整理程式碼而加的 store，後來決定了搬移要花多少力氣。",
             },
             {
               type: "figure",
@@ -79,27 +74,21 @@ const PROJECT_ZH = {
                 db: "PostgreSQL",
                 otherPages: "頁面",
                 mockApi: "Mock API",
-                othersNote: "沒有 store 可以替換，只好先建一個。",
               },
               caption:
-                "商品在同一個 store 後面換掉儲存方式；訂單和顧客當時還沒有東西可換。",
+                "商品只要換掉 store 後面的儲存方式；訂單和顧客沒有 store，得先建起來。",
             },
           ],
-          tradeoff: "要處理非同步查詢、環境設定，還要多維護一個測試資料庫。",
-          learned:
-            "當初為了整理程式碼加的一層，後來決定了換儲存方式要花多少力氣。",
         },
       ],
     },
     reflection: {
-      heading: "這個作品如何改變我做介面的方式",
       paragraphs: [
         "當 UI/UX 設計師時，我想的是使用者按下按鈕後該發生什麼。做這個作品讓我開始想按鈕背後的事：請求失敗、兩個操作同時發生，以及日後儲存方式改變。",
       ],
     },
   },
   shopifyTranslation: {
-    tags: ["流程設計", "UX 設計", "HTML / JavaScript"],
     name: "Shopify 翻譯流程工具",
     tagline: "一步步引導，把商店重建成另一種語言。",
     desc: "八個步驟的瀏覽器工具，用來把客戶的 Shopify 商店重建成繁體中文站。",
@@ -112,7 +101,7 @@ const PROJECT_ZH = {
     summary: [
       {
         label: "問題",
-        text: "把英文 Shopify 商店重建成繁體中文站，要走八個前後相依的步驟。",
+        text: "把精品品牌的英文商店重建成繁體中文站，要走八個前後相依的步驟。",
       },
       {
         label: "做法",
@@ -127,11 +116,10 @@ const PROJECT_ZH = {
       {
         label: "背景與問題",
         paragraphs: [
-          "我把精品品牌的英文 Shopify 商店重建成台灣的繁體中文站。一個檔案出錯（例如 Excel 把 ID 變成 8.1E+12），後面每一步就全錯。",
+          "一個檔案出錯，例如 Excel 把 ID 變成 8.1E+12，後面每一步就全錯。",
         ],
         flow: {
           label: "四個階段，八個步驟",
-          caption: "每一步的檔案交給下一步使用。",
           stages: [
             { name: "準備資料", steps: ["來源商店資料", "翻譯範圍"] },
             { name: "完成翻譯", steps: ["翻譯工作表", "匯入已完成的譯文"] },
@@ -144,43 +132,38 @@ const PROJECT_ZH = {
     decisions: {
       items: [
         {
-          kind: "設計決策",
           question: "八個容易出錯的步驟，怎麼讓人不走偏？",
           blocks: [
             {
               type: "p",
-              text: "錯誤都出在步驟之間的交接，所以我引導整個流程：前一步的檔案檢查合格，下一步才會解鎖。",
+              text: "錯誤都出在交接，所以前一步的檔案檢查合格，下一步才會解鎖。這樣很嚴格，連我自己都想跳過有把握的步驟；如果其他團隊開始使用，這是我第一個要測的地方。",
             },
             {
               type: "figure",
               media: "image",
-              src: "/projects/shopifyTranslation/case/d1-step-check.webp",
+              src: "/projects/shopifyTranslation/case/d1-data-check.webp",
               srcMobile: "/projects/shopifyTranslation/case/d1-step-check-mobile.webp",
-              alt: "八個步驟中的第 1 步：兩個匯出檔都已檢查合格，右側資料檢查面板確認後才能按「確認並繼續」",
+              alt: "資料檢查面板：找到 96 個項目，翻譯資料與主題都已載入，下方是「確認並繼續」按鈕",
               caption: "兩個匯出檔都檢查合格之前，第 2 步會保持鎖定。",
             },
           ],
-          tradeoff: "比檢查清單嚴格：有把握的步驟也不能跳過。",
         },
         {
-          kind: "設計決策",
           question: "怎麼讓翻譯人員調整格式，又不會把 HTML 改壞？",
           blocks: [
             {
               type: "p",
-              text: "行銷團隊用 Excel 翻譯，一個壞掉的標籤就會進到正式商店。所以 HTML 換成可移動的 `〔1〕文字〔/1〕` 這類標記，標記有問題的列保留原文。",
+              text: "行銷團隊用 Excel 翻譯，一個壞掉的標籤就會進到正式商店。所以 HTML 換成可移動的 `〔1〕文字〔/1〕` 這類標記，標記有問題的那一列會維持英文，直到修正。",
             },
             { type: "demo", name: "markerMerge" },
           ],
-          tradeoff: "被標出的那一列維持英文直到修正，比壞掉的 HTML 上線安全。",
         },
         {
-          kind: "工程決策",
           question: "不能跑腳本，怎麼處理 ZIP 和 Excel？",
           blocks: [
             {
               type: "p",
-              text: "公司電腦不能執行腳本，也不能裝自訂 App，所以工具是單一 HTML 檔，只用瀏覽器原生 API。",
+              text: "公司電腦不能執行腳本，也不能裝自訂 App，所以工具是單一 HTML 檔，只用瀏覽器原生 API。程式碼比用套件多，但雙擊就能打開。",
             },
             {
               type: "figure",
@@ -196,18 +179,11 @@ const PROJECT_ZH = {
               caption: "在同一個頁面裡讀取、檢查、輸出。",
             },
           ],
-          tradeoff: "程式碼比用套件多，但雙擊就能執行。",
         },
-      ],
-    },
-    reflection: {
-      paragraphs: [
-        "步驟鎖是為了安全而設，但遇到有把握的步驟，我還是想跳過。如果其他團隊開始使用，這是我第一個要測的地方。",
       ],
     },
   },
   roleFitAnalyzer: {
-    tags: ["Claude API", "React", "產品工具"],
     tagline: "投遞前先判斷是否值得。",
     desc: "比對你的履歷與職缺說明，回傳匹配分數、技能落差與下一步建議的工具。",
     focus: "AI 產品策略 · 決策輔助",
@@ -235,12 +211,11 @@ const PROJECT_ZH = {
     decisions: {
       items: [
         {
-          kind: "產品決策",
           question: "讓使用者勾選技能，還是交給 AI 比對？",
           blocks: [
             {
               type: "p",
-              text: "技能清單做起來簡單，但看不到脈絡，例如某個落差能不能學起來。所以使用者貼上履歷和完整的職缺說明，AI 回傳匹配分數、強項、落差與下一步建議。",
+              text: "技能清單做起來簡單，但看不到脈絡，例如某個落差能不能學起來。所以使用者貼上履歷和完整的職缺說明，由 AI 比對。",
             },
             {
               type: "figure",
@@ -252,7 +227,6 @@ const PROJECT_ZH = {
           ],
         },
         {
-          kind: "工程決策",
           question: "怎麼讓 AI 的輸出穩定到介面可以用？",
           blocks: [
             {
@@ -275,7 +249,6 @@ const PROJECT_ZH = {
               caption: "兩個容易出錯的地方：模糊的職缺說明，和介面讀不懂的 JSON。",
             },
           ],
-          learned: "Prompt 是核心，也因此最容易出錯。",
         },
       ],
     },
@@ -512,7 +485,6 @@ const PROJECT_ZH = {
     ],
   },
   shuppatsu: {
-    tags: ["iOS", "生產力工具", "多感官設計"],
     tagline: "還可以化妝化多久？！",
     desc: "一款以小工具為主的 iOS App，用一眼就能看懂的倒數，和越來越急促的聲音與震動，幫人掌握出門時間。",
     focus: "一眼可讀的 UX · 多感官互動",
@@ -535,19 +507,18 @@ const PROJECT_ZH = {
       {
         label: "背景與問題",
         paragraphs: [
-          "準備出門時，常常要反覆看時鐘，在腦中計算還剩多少時間。鬧鐘只在時間到了才響，所以挑戰在於：不必一直盯著螢幕，也能掌握剩下的時間。",
+          "準備出門時，常常要反覆看時鐘。鬧鐘只在時間到了才響，所以挑戰在於：不必一直盯著螢幕，也能掌握剩下的時間。",
         ],
       },
     ],
     decisions: {
       items: [
         {
-          kind: "設計決策",
           question: "倒數應該放在哪裡？",
           blocks: [
             {
               type: "p",
-              text: "放在主畫面。小工具是主要的資訊介面，不必打開 App 就能看剩餘時間；小型與中型小工具共用同一個出門時間與倒數。",
+              text: "放在主畫面。小工具是主要的資訊介面，不必打開 App 就能看剩餘時間。",
             },
             {
               type: "figure",
@@ -559,12 +530,11 @@ const PROJECT_ZH = {
           ],
         },
         {
-          kind: "設計決策",
           question: "倒數到零之後會怎樣？",
           blocks: [
             {
               type: "p",
-              text: "App 有三種狀態：待機、倒數中、已超時，每一種都把時間和一個企鵝姿勢放在一起。倒數到零後會繼續計時，顯示已經超過出門時間多久。",
+              text: "計時會繼續走，顯示已經超過出門時間多久。待機、倒數中、已超時，每種狀態都有自己的企鵝姿勢。",
             },
             {
               type: "figure",
@@ -572,35 +542,16 @@ const PROJECT_ZH = {
               src: "/projects/shuppatsu/case/d2-zero.webp",
               srcMobile: "/projects/shuppatsu/case/d2-zero-mobile.webp",
               alt: "出門前 5 秒，企鵝提著包包等待；超過 12 秒後，紅字顯示已超過出門時間，計時繼續走",
-              caption: "出門前 5 秒與超過 12 秒：標題變紅，計時繼續走。",
+              caption: "出門前 5 秒，與超過出門時間 12 秒。",
             },
           ],
         },
         {
-          kind: "設計決策",
-          question: "怎麼快速開始倒數？",
-          blocks: [
-            {
-              type: "p",
-              text: "可以選今天或明天的出門時間，也可以直接點「快速開始」的預設時長。預設時長能在主畫面直接編輯，以 5 分鐘為單位，範圍 5 到 180 分鐘。",
-            },
-            {
-              type: "figure",
-              media: "image",
-              src: "/projects/shuppatsu/case/d3-routines.webp",
-              srcMobile: "/projects/shuppatsu/case/d3-routines-mobile.webp",
-              alt: "有今天與明天分頁的出門時間選擇器，以及有三個預設時長的快速開始編輯畫面",
-              caption: "設定出門時間，或用可以編輯的快速開始預設時長。",
-            },
-          ],
-        },
-        {
-          kind: "多感官設計",
           question: "不看螢幕，怎麼感覺到時間緊迫？",
           blocks: [
             {
               type: "p",
-              text: "三種受木魚啟發的提示音，越接近出門節奏越快、音調越高，每一下都同步震動。本機通知則把提醒延伸到背景與鎖定畫面。",
+              text: "三種受木魚啟發的提示音，越接近出門越急促，每一下都同步震動。通知則把提醒帶到鎖定畫面。",
             },
             {
               type: "figure",
@@ -611,7 +562,7 @@ const PROJECT_ZH = {
                 axisStart: "0 ms",
                 axisEnd: "800 ms",
               },
-              caption: "每次提示的敲擊從 2 下、3 下到 8 下，間隔越來越短、音調越來越高。",
+              caption: "從 2 下、3 下到 8 下：間隔越來越短，音調越來越高。",
             },
           ],
         },
@@ -638,7 +589,6 @@ export function localizeProject(project, language) {
   return {
     ...project,
     name: copy.name ?? project.name,
-    tags: copy.tags ?? project.tags,
     tagline: copy.tagline ?? project.tagline,
     desc: copy.desc ?? project.desc,
     summary: copy.summary ?? project.summary,

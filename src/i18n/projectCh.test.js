@@ -24,10 +24,8 @@ function caseText(p) {
     ...(p.summary ?? []).flatMap((s) => [s.label, s.text]),
     ...(p.story ?? []).flatMap((s) => [s.label, ...(s.paragraphs ?? []), s.flow?.caption]),
     ...decisions.flatMap((d) => [
-      d.kind,
       d.question,
-      d.tradeoff,
-      d.learned,
+      d.title,
       ...d.blocks.flatMap((b) => [b.text, b.caption, b.alt]),
     ]),
     ...(p.reflection?.paragraphs ?? []),
@@ -43,8 +41,6 @@ for (const project of projects) {
         blocks: d.blocks.map((b) =>
           [b.type, b.media, b.name, b.src, b.srcMobile].filter(Boolean).join(" "),
         ),
-        tradeoff: Boolean(d.tradeoff),
-        learned: Boolean(d.learned),
       })),
       reflection: (p.reflection?.paragraphs ?? []).length,
       hero: [p.heroImage?.src, p.heroImage?.srcSet],
