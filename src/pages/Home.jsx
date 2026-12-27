@@ -5,6 +5,7 @@ import {
   useNavigate,
   useNavigationType,
 } from "react-router-dom";
+import HeroName from "../components/HeroName";
 import Work from "../components/Work";
 import WorkIndex from "../components/WorkIndex";
 import { projects } from "../data/projects";
@@ -92,22 +93,7 @@ export default function Home() {
             <p className="home-hero__eyebrow">{t(UI_COPY.home.eyebrow)}</p>
             <p className="home-hero__tag">{t(UI_COPY.home.portfolioYear)}</p>
           </div>
-          <h1 className="home-hero__name">
-            {t(UI_COPY.home.greeting)}
-            <span className="home-hero__dot" aria-hidden="true">
-              <span className="home-hero__dot-static">.</span>
-              {/* A dash tracing a square, after useanimations "loading-v3" (MIT) */}
-              <svg className="home-hero__loader" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M3 3V21H21V3Z"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </h1>
+          <HeroName key={language} text={t(UI_COPY.home.greeting)} />
         </div>
 
         <div className="home-hero__inner">
