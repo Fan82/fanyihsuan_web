@@ -6,7 +6,7 @@
 .mmd-card {
   --mmd-line: color-mix(in srgb, var(--accent-text) 12%, transparent);
   --mmd-soft: color-mix(in srgb, var(--accent-text) 3%, #fff);
-  --mmd-mute: color-mix(in srgb, var(--accent-text) 58%, transparent);
+  --mmd-mute: var(--text-soft);
   --mmd-acc: var(--accent);
   --mmd-acc-bg: color-mix(in srgb, var(--accent) 10%, #fff);
   --mmd-html: #b45309;

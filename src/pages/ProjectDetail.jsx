@@ -101,6 +101,8 @@ function HeroSection({ project }) {
   const [showDemo, setShowDemo] = useState(false);
   useScrollLock(showDemo);
   const isDesktopDemo = project.demoMode === "desktop";
+  // The summary cards right below the hero say what the description would.
+  const hasSummary = project.summary?.length > 0;
 
   return (
     <>
@@ -118,13 +120,6 @@ function HeroSection({ project }) {
       <div className="px-6 pt-24 pb-8 mx-auto max-w-[1200px] grid gap-12 relative lg:px-12">
         <div className="pt-5 min-w-0 max-w-[52rem]">
           <BackToWork id={project.id} className="mb-8" />
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tags.map((tag) => (
-              <span key={tag} className="accent-pill">
-                {tag}
-              </span>
-            ))}
-          </div>
 
           <h1
             className="mb-3"
@@ -139,17 +134,20 @@ function HeroSection({ project }) {
           </h1>
 
           <p
-            className="mb-4"
+            className={hasSummary ? "mb-10" : "mb-4"}
             style={{
               fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
-              color: "var(--accent)",
+              color: "var(--accent-fg)",
               fontWeight: 300,
+              textWrap: "balance",
             }}
           >
             {project.tagline}
           </p>
 
-          <p className="text-muted leading-relaxed mb-12">{project.desc}</p>
+          {!hasSummary && (
+            <p className="case-hero__desc">{project.desc}</p>
+          )}
 
           {project.demoUrl &&
             (isDesktopDemo || project.demoMobile ? (
@@ -293,7 +291,7 @@ function StorySection({ project }) {
 
   return (
     <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-4">
-      {project.story.map((beat, i) => (
+      {project.story.map((beat) => (
         <div
           key={beat.label}
           className="grid grid-cols-1 case:grid-cols-[200px_1fr] gap-4 case:gap-x-16 case:gap-y-0 py-12"
@@ -301,33 +299,8 @@ function StorySection({ project }) {
             borderTop: "1px solid rgba(255,255,255,0.07)",
           }}
         >
-          {/* Left: label + number */}
-          <div className="flex case:flex-col items-baseline case:items-start gap-3 case:gap-2 pt-1">
-            <span
-              className="tabular-nums"
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-                letterSpacing: "0.1em",
-                color: "var(--accent)",
-                textTransform: "uppercase",
-              }}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "var(--accent-text)",
-                opacity: 0.35,
-              }}
-            >
-              {beat.label}
-            </span>
-          </div>
+          {/* Left: label */}
+          <p className="case-label pt-1">{beat.label}</p>
 
           {/* Right: heading + body */}
           <div className="min-w-0">
@@ -685,7 +658,6 @@ function MigrationPathsDiagram({ labels }) {
         <div className="flow-node flow-node--fill flow-node--muted">
           {labels.mockApi}
         </div>
-        <p className="flow-note">{labels.othersNote}</p>
       </div>
     </div>
   );
@@ -786,28 +758,14 @@ function RhythmDiagram({ labels }) {
   );
 }
 
-function DecisionNote({ label, text }) {
-  return (
-    <div className="case-note">
-      <p className="case-note__label">{label}</p>
-      <p className="case-note__text">{text}</p>
-    </div>
-  );
-}
-
 function DecisionsSection({ project }) {
   const { t } = useLanguage();
   const decisions = project.decisions;
   if (!decisions?.items?.length) return null;
-  // Items with a `kind` (design / engineering) mix types, so the section
-  // gets a neutral heading and each item shows its kind on the left.
-  const mixed = decisions.items.some((item) => item.kind);
 
   return (
     <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-4">
-      <h2 className="key-title">
-        {t(mixed ? UI_COPY.project.keyDecisions : UI_COPY.project.decisions)}
-      </h2>
+      <h2 className="key-title">{t(UI_COPY.project.keyDecisions)}</h2>
       {decisions.intro && <p className="case-lede">{decisions.intro}</p>}
 
       {decisions.items.map((item, i) => {
@@ -818,23 +776,6 @@ function DecisionsSection({ project }) {
             segments.push({ wide: block }, { text: [] });
           else segments[segments.length - 1].text.push(block);
         });
-        const notes = (item.tradeoff || item.learned) && (
-          <div className="case-notes">
-            {item.tradeoff && (
-              <DecisionNote
-                label={t(UI_COPY.project.tradeoff)}
-                text={item.tradeoff}
-              />
-            )}
-            {item.learned && (
-              <DecisionNote
-                label={t(UI_COPY.project.learned)}
-                text={item.learned}
-              />
-            )}
-          </div>
-        );
-        const last = segments.length - 1;
 
         return (
           <article
@@ -845,9 +786,7 @@ function DecisionsSection({ project }) {
               <span className="case-decision__num tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="case-decision__label">
-                {item.kind ?? item.title}
-              </span>
+              {item.title && <span className="case-label">{item.title}</span>}
             </div>
 
             {segments.map((seg, j) =>
@@ -855,7 +794,7 @@ function DecisionsSection({ project }) {
                 <div key={j} className="case-wide case:col-span-full">
                   <WideBlock block={seg.wide} />
                 </div>
-              ) : seg.text.length || j === 0 || j === last ? (
+              ) : seg.text.length || j === 0 ? (
                 <div key={j} className="min-w-0 case:col-start-2">
                   {j === 0 && (
                     <h3 className="case-decision__question">{item.question}</h3>
@@ -867,7 +806,6 @@ function DecisionsSection({ project }) {
                       ))}
                     </div>
                   )}
-                  {j === last && notes}
                 </div>
               ) : null,
             )}
@@ -884,21 +822,15 @@ function ReflectionSection({ project }) {
   if (!reflection?.paragraphs?.length) return null;
 
   return (
-    <section className="case-reflection px-6 lg:px-12 mx-auto max-w-[1200px] pt-16 pb-12">
-      <h2 className="key-title">{t(UI_COPY.project.reflection)}</h2>
-      <div className="grid case:grid-cols-[200px_1fr] gap-4 case:gap-16">
-        <div aria-hidden="true" />
-        <div className="min-w-0">
-          {reflection.heading && (
-            <h3 className="case-reflection__heading">{reflection.heading}</h3>
-          )}
-          <div className="case-body">
-            {reflection.paragraphs.map((text) => (
-              <p key={text} className="case-p">
-                {text}
-              </p>
-            ))}
-          </div>
+    <section className="px-6 lg:px-12 mx-auto max-w-[1200px] pb-4">
+      <div className="case-reflection grid case:grid-cols-[200px_1fr] gap-4 case:gap-x-16 py-12">
+        <h2 className="case-label pt-1">{t(UI_COPY.project.reflection)}</h2>
+        <div className="case-body min-w-0">
+          {reflection.paragraphs.map((text) => (
+            <p key={text} className="case-p">
+              {text}
+            </p>
+          ))}
         </div>
       </div>
     </section>
@@ -929,7 +861,7 @@ function ProductLensSection({ project }) {
             <p
               className="text-xs uppercase mb-3"
               style={{
-                color: "var(--accent)",
+                color: "var(--accent-fg)",
                 letterSpacing: "0.1em",
               }}
             >
@@ -1093,7 +1025,7 @@ function ProcessSection({ project }) {
           <div key={step.num}>
             <p
               className="text-xs font-medium tracking-widest mb-3"
-              style={{ color: "var(--accent)" }}
+              style={{ color: "var(--accent-fg)" }}
             >
               {step.num}
             </p>

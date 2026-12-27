@@ -18,7 +18,6 @@ export const projects = [
     accent: "#2563eb",
     name: "Ecommerce Admin",
     tagline: "What happens behind the button.",
-    tags: ["Next.js", "PostgreSQL", "Full-stack"],
     meta: {
       Role: "Design + Full-stack Development",
       Stack: "Next.js · TypeScript · Supabase PostgreSQL",
@@ -37,7 +36,7 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "I decided by one question: how safely can I undo the change if the request fails? The featured toggle updates at once and rolls back only that product on failure, while deletion waits for the server before the product leaves the list.",
+              text: "It depends on how safely I can undo the change if the request fails. The featured toggle is easy to roll back, so it updates at once. A deletion waits for the server.",
             },
             {
               type: "figure",
@@ -45,11 +44,9 @@ export const projects = [
               src: "/projects/ecommerceAdmin/case/d1-updates.mp4",
               poster: "/projects/ecommerceAdmin/case/d1-updates.webp",
               alt: "On a slow connection, the featured toggle flips at once while a deleted product stays in the list as pending",
-              caption:
-                "Slow 3G: the toggle flips at once; the deleted product waits, marked pending, for the server.",
+              caption: "On Slow 3G: the toggle flips at once, the deletion waits.",
             },
           ],
-          learned: "The right update strategy depends on the cost of failure.",
         },
         {
           question:
@@ -58,7 +55,7 @@ export const projects = [
           blocks: [
             {
               type: "p",
-              text: "Pages that only read data are Server Components that call store functions directly, so database credentials stay on the server. Only interactive parts, like the featured toggle, run in the browser, and their changes go through Route Handlers.",
+              text: "Pages that only read data stay on the server, and so do the database credentials. Only the interactive parts, like the featured toggle, run in the browser. The cost is more API routes, and component boundaries to plan up front.",
             },
             {
               type: "figure",
@@ -69,18 +66,14 @@ export const projects = [
                 "Reads go straight to the store; changes pass through Route Handlers.",
             },
           ],
-          tradeoff:
-            "More API routes for changes, and component boundaries to plan up front.",
-          learned:
-            "Splitting components by job showed me where data should live and where interaction should happen.",
         },
         {
           question: "Why did my data disappear after deployment?",
-          title: "Migrating from in-memory storage to PostgreSQL",
+          title: "In-memory storage to PostgreSQL",
           blocks: [
             {
               type: "p",
-              text: "Data kept in server memory vanished whenever Vercel restarted the server, so I moved to Supabase PostgreSQL. Products already went through a store layer, so only the store changed; orders and customers needed stores of their own first.",
+              text: "It lived in server memory and vanished whenever Vercel restarted the server, so I moved it to Supabase PostgreSQL. A store layer I had added to keep the code tidy ended up deciding how much work that was.",
             },
             {
               type: "figure",
@@ -97,22 +90,16 @@ export const projects = [
                 db: "PostgreSQL",
                 otherPages: "Pages",
                 mockApi: "Mock API",
-                othersNote: "No store to swap, so I added one first.",
               },
               caption:
-                "Products swapped storage behind one store. Orders and customers had nothing to swap yet.",
+                "Products only swapped what sits behind the store. Orders and customers had no store, so I built those first.",
             },
           ],
-          tradeoff:
-            "Async queries, environment setup and a separate test database to maintain.",
-          learned:
-            "A layer I added to keep code tidy later decided how much the storage change would cost.",
         },
       ],
     },
 
     reflection: {
-      heading: "How this project changed the way I build interfaces",
       paragraphs: [
         "As a UI/UX designer, I thought about what should happen after a user clicks a button. Building this made me think about what happens behind it: failed requests, two actions at once, and storage that changes later.",
       ],
@@ -149,7 +136,6 @@ export const projects = [
     accent: "#3f51d6",
     name: "Shopify Translation Workflow Tool",
     tagline: "A guided tool for rebuilding a store in another language.",
-    tags: ["Workflow Design", "UX Design", "HTML / JavaScript"],
     meta: {
       Role: "Frontend Engineer · solo designer and developer",
       Stack: "HTML · JavaScript · Browser APIs",
@@ -166,7 +152,7 @@ export const projects = [
     summary: [
       {
         label: "Problem",
-        text: "Rebuilding an English Shopify store in Traditional Chinese took eight order-dependent steps.",
+        text: "Rebuilding a luxury brand's English store in Traditional Chinese took eight order-dependent steps.",
       },
       {
         label: "What I built",
@@ -182,11 +168,10 @@ export const projects = [
       {
         label: "Context & Problem",
         paragraphs: [
-          "I rebuilt a luxury brand's English Shopify store in Traditional Chinese for Taiwan. One wrong file, like Excel turning IDs into 8.1E+12, broke every later step.",
+          "One wrong file, like Excel turning IDs into 8.1E+12, broke every later step.",
         ],
         flow: {
           label: "Four stages, eight steps",
-          caption: "Each step's files feed the next.",
           stages: [
             { name: "Prepare data", steps: ["Source store data", "Translation scope"] },
             { name: "Translate", steps: ["Translation worksheet", "Import translations"] },
@@ -200,48 +185,41 @@ export const projects = [
     decisions: {
       items: [
         {
-          kind: "Design decision",
           question:
             "How do I keep eight fragile steps on track?",
           blocks: [
             {
               type: "p",
-              text: "Errors came from hand-offs between steps, so I guided the whole flow: each step unlocks only after the previous one passes its file checks.",
+              text: "Errors came from the hand-offs, so each step unlocks only after the previous one passes its file checks. It is strict: even I want to skip steps I trust, so that's the first thing I'd test with other teams.",
             },
             {
               type: "figure",
               media: "image",
-              src: "/projects/shopifyTranslation/case/d1-step-check.webp",
+              src: "/projects/shopifyTranslation/case/d1-data-check.webp",
               srcMobile: "/projects/shopifyTranslation/case/d1-step-check-mobile.webp",
-              alt: "Step 1 of 8: both exported files are checked, and a Data check panel confirms them before Confirm and continue",
+              alt: "The Data check panel: 96 items found, translation data and theme loaded, above a Confirm and continue button",
               caption: "Step 2 stays locked until both exports pass.",
             },
           ],
-          tradeoff:
-            "Stricter than a checklist: I can't skip a step I trust.",
         },
         {
-          kind: "Design decision",
           question:
             "How can translators move formatting without breaking HTML?",
           blocks: [
             {
               type: "p",
-              text: "Marketing translates in Excel, where one broken tag reaches the live store. So HTML becomes movable markers like `〔1〕text〔/1〕`, and rows with broken markers keep the original.",
+              text: "Marketing translates in Excel, where one broken tag reaches the live store. So HTML becomes movable markers like `〔1〕text〔/1〕`, and a row with broken markers stays in English until it's fixed.",
             },
             { type: "demo", name: "markerMerge" },
           ],
-          tradeoff:
-            "A flagged row stays in English until fixed: safer than broken HTML.",
         },
         {
-          kind: "Engineering decision",
           question:
             "How do I handle ZIP and Excel files without scripts?",
           blocks: [
             {
               type: "p",
-              text: "My work computer can't run scripts and custom apps are banned, so the tool is one HTML file on native browser APIs.",
+              text: "My work computer can't run scripts and custom apps are banned, so the tool is one HTML file on native browser APIs. That took more code than a library would, but it opens with a double-click.",
             },
             {
               type: "figure",
@@ -257,15 +235,7 @@ export const projects = [
               caption: "Read, checked and written inside one page.",
             },
           ],
-          tradeoff:
-            "More code than a library, but it runs with a double-click.",
         },
-      ],
-    },
-
-    reflection: {
-      paragraphs: [
-        "I built the step lock for safety, yet still wanted to skip steps I trusted. That tension is the first thing I'd test with other teams.",
       ],
     },
 
@@ -280,7 +250,6 @@ export const projects = [
     accent: "#05df72",
     name: "Role Fit Analyzer",
     tagline: "Know before you apply.",
-    tags: ["Claude API", "React", "Product Tool"],
     meta: {
       Role: "Product + Design + Engineering",
       Stack: "React · Vite · Claude API · Supabase · Vercel",
@@ -316,12 +285,11 @@ export const projects = [
     decisions: {
       items: [
         {
-          kind: "Product decision",
           question: "Should users tick skills, or let AI compare?",
           blocks: [
             {
               type: "p",
-              text: "A skill checklist was easy to build but ignored context, like whether a gap can be learned. So you paste your resume and the full job description, and the AI returns a match score, strengths, gaps and next steps.",
+              text: "A checklist was easy to build but ignored context, like whether a gap can be learned. So you paste your resume and the full job description, and the AI compares the two.",
             },
             {
               type: "figure",
@@ -333,7 +301,6 @@ export const projects = [
           ],
         },
         {
-          kind: "Engineering decision",
           question: "How do I keep AI output reliable enough for the UI?",
           blocks: [
             {
@@ -356,8 +323,6 @@ export const projects = [
               caption: "The two places it goes wrong: a vague job description, and JSON the UI can't read.",
             },
           ],
-          learned:
-            "The prompt is the core, which also makes it the easiest place for things to go wrong.",
         },
       ],
     },
@@ -372,7 +337,6 @@ export const projects = [
     accent: "#F5CF2E",
     name: "Shuppatsu!",
     tagline: "Know when to go.",
-    tags: ["iOS", "Productivity", "Multisensory Design"],
     meta: {
       Role: "Product UX + Development",
       Stack: "React Native · Expo · TypeScript",
@@ -406,7 +370,7 @@ export const projects = [
       {
         label: "Context & Problem",
         paragraphs: [
-          "Getting ready to leave means checking the clock again and again and working out how much time is left. An alarm only tells you when time is up, so the challenge was to show the time remaining without demanding constant attention.",
+          "Getting ready to leave means checking the clock again and again. An alarm only tells you when time is up, so the challenge was to show the time left without demanding constant attention.",
         ],
       },
     ],
@@ -414,12 +378,11 @@ export const projects = [
     decisions: {
       items: [
         {
-          kind: "Design decision",
           question: "Where should the countdown live?",
           blocks: [
             {
               type: "p",
-              text: "On the Home Screen. The widget is the main surface, so checking the time doesn't mean opening the app, and the Small and Medium widgets share one departure time and countdown.",
+              text: "On the Home Screen. The widget is the main surface, so you can check the time without opening the app.",
             },
             {
               type: "figure",
@@ -431,12 +394,11 @@ export const projects = [
           ],
         },
         {
-          kind: "Design decision",
           question: "What happens when the countdown reaches zero?",
           blocks: [
             {
               type: "p",
-              text: "The app has three states, idle, active and overdue, and each pairs the time with a penguin pose. At zero the countdown keeps going and shows how late you are, instead of stopping.",
+              text: "It keeps going and shows how late you are. Each state has its own penguin pose: idle, active and overdue.",
             },
             {
               type: "figure",
@@ -444,35 +406,16 @@ export const projects = [
               src: "/projects/shuppatsu/case/d2-zero.webp",
               srcMobile: "/projects/shuppatsu/case/d2-zero-mobile.webp",
               alt: "Five seconds before departure the penguin waits with its bag; twelve seconds after, a red label says the departure time has passed and the timer keeps counting",
-              caption: "5 seconds before and 12 seconds after: the label turns red and the timer keeps running.",
+              caption: "5 seconds before departure, and 12 seconds after.",
             },
           ],
         },
         {
-          kind: "Design decision",
-          question: "How do you start a countdown quickly?",
-          blocks: [
-            {
-              type: "p",
-              text: "Pick a departure time for today or tomorrow, or tap a Quick Start preset. Presets can be edited right from the main screen, in 5-minute steps from 5 to 180 minutes.",
-            },
-            {
-              type: "figure",
-              media: "image",
-              src: "/projects/shuppatsu/case/d3-routines.webp",
-              srcMobile: "/projects/shuppatsu/case/d3-routines-mobile.webp",
-              alt: "The departure time picker with today and tomorrow tabs, and the Quick Start editor with three presets",
-              caption: "Set a time, or use Quick Start presets you can edit.",
-            },
-          ],
-        },
-        {
-          kind: "Multisensory design",
           question: "How can urgency be felt without looking?",
           blocks: [
             {
               type: "p",
-              text: "Three woodblock-style cues get faster and higher as departure nears, and the phone vibrates with every tap. Local notifications extend the reminders to the background and the Lock Screen.",
+              text: "Three woodblock-style cues sound more urgent as departure nears, and the phone vibrates with every tap. Notifications carry the reminders to the Lock Screen.",
             },
             {
               type: "figure",
@@ -483,7 +426,7 @@ export const projects = [
                 axisStart: "0 ms",
                 axisEnd: "800 ms",
               },
-              caption: "Taps per cue go from 2 to 3 to 8, closer together and higher each time.",
+              caption: "2, 3, then 8 taps: closer together and higher each time.",
             },
           ],
         },

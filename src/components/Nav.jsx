@@ -61,12 +61,13 @@ export default function Nav() {
       <header
         // Keyboard users never land on links inside a hidden header
         onFocus={() => setVisible(true)}
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-12 py-4 transition-transform duration-300 ease-in-out
+        data-menu-open={menuOpen ? "" : undefined}
+        className={`site-header fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-12 py-4 transition-transform duration-300 ease-in-out
           ${visible || menuOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
         <Link
           to="/"
-          className="text-[1.375rem] font-medium leading-10 text-ink hover:underline"
+          className="text-[1.375rem] font-medium leading-10 hover:underline"
         >
           Fan YiHsuan
         </Link>
@@ -111,20 +112,20 @@ export default function Nav() {
           }
         >
           <span
-            className="block w-5 h-px bg-ink transition-all duration-300 origin-center"
+            className="block w-5 h-px bg-current transition-all duration-300 origin-center"
             style={{
               transform: menuOpen ? "translateY(7px) rotate(45deg)" : "none",
             }}
           />
           <span
-            className="block w-5 h-px bg-ink transition-all duration-300"
+            className="block w-5 h-px bg-current transition-all duration-300"
             style={{
               opacity: menuOpen ? 0 : 1,
               transform: menuOpen ? "scaleX(0)" : "none",
             }}
           />
           <span
-            className="block w-5 h-px bg-ink transition-all duration-300 origin-center"
+            className="block w-5 h-px bg-current transition-all duration-300 origin-center"
             style={{
               transform: menuOpen ? "translateY(-7px) rotate(-45deg)" : "none",
             }}
