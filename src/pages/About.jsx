@@ -65,8 +65,8 @@ const EXPERIENCE = [
         zh: "以 Shopify 原生功能開發滿額贈活動，15 天內禮盒銷量成長 3.7 倍。",
       },
       {
-        en: "Built a 7-step browser tool to turn the Singapore store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
-        zh: "開發 7 步驟的瀏覽器工具，將新加坡官網轉成繁體中文官網。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有出現任何標記錯誤。",
+        en: "Built an 8-step browser tool to turn the Singapore store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
+        zh: "開發 8 步驟的瀏覽器工具，將新加坡官網轉成繁體中文官網。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有出現任何標記錯誤。",
       },
       {
         en: "Built a member registration form with marketing consent tracking, synced to BON CRM. Traced a consent-status tagging error to a third-party app and worked with its developers on the fix.",
