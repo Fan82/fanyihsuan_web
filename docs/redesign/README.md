@@ -227,6 +227,14 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 | Role Fit Analyzer | 298 → 261 | 37% → 38% |
 | Shuppatsu! | 321 → 208 | 47% → 41% |
 
+### 關於頁動態頭像（2026-12-28）
+
+- 原本的 `portrait.webp` 是從 GIF 轉來的動態圖，4.5 MB，大半花在 GIF 的網點上。改成 H.264 影片 `portrait.mp4`（667 KB）加第一格封面 `portrait-poster.webp`（47 KB），長度、速度與循環都和原本一樣。
+- 壓縮方式：先輕輕去掉網點、保留邊緣，再用 macOS 內建編碼器壓到約 2 Mbps。334 KB 與 467 KB 也試過，臉會糊；同樣去掉網點的動態 WebP 至少要 1.3 MB。
+- 不能播放時（減少動態、iPhone 低耗電模式）顯示 `portrait-still.webp`，選臉朝鏡頭的那一格；原本的靜態圖是背影。
+- 本機量測（390px，慢速 4G 1.6 Mbps）：整段動畫載入完成從 24.5 秒縮短到 5.6 秒。
+- 原檔可以從 git 取回：`git show c03f4da:public/portrait.webp > portrait.webp`。
+
 ## 待補清單（每個階段結束、合併 main 前都要提醒 Fan）
 
 - [ ] Role Fit Analyzer 分析結果截圖：`public/projects/roleFitAnalyzer/case/d1-result.webp`（Fan 自己截，2x，完整結果頁，由 Claude 裁切）。

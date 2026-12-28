@@ -12,6 +12,9 @@ import { tx, useLanguage } from "../i18n/LanguageContext";
  *         plays only while on screen, shows `video.poster` until then.
  *
  * Under reduced motion nothing autoplays; the controls are shown instead.
+ * A clip that stands in for a photo sets `video.still`: that picture is shown
+ * instead, without controls, and also when the browser refuses to autoplay
+ * (iPhone Low Power Mode).
  * Playback is started from JS because React doesn't write the `muted`
  * attribute, which some browsers check before allowing autoplay.
  */
@@ -30,12 +33,18 @@ export default function ProjectVideo({
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = reduced ? video.still : undefined;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return undefined;
     el.muted = true;
-    const play = () => el.play().catch(() => {});
+    const play = () =>
+      el.play().catch((error) => {
+        if (video.still && error.name === "NotAllowedError") {
+          el.poster = video.still;
+        }
+      });
 
     if (!loops) {
       play();
@@ -51,7 +60,7 @@ export default function ProjectVideo({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [loops, reduced]);
+  }, [loops, reduced, video.still]);
 
   return (
     <video
@@ -59,13 +68,13 @@ export default function ProjectVideo({
       className={className}
       // Without a poster, #t=0.1 shows a real frame before playback.
       src={video.poster ? video.src : `${video.src}#t=0.1`}
-      poster={video.poster}
+      poster={still ?? video.poster}
       aria-label={tx(video.label, language)}
       muted
       playsInline
       loop={loops}
-      controls={!loops || reduced}
-      preload={eager || !loops ? "auto" : "metadata"}
+      controls={!still && (!loops || reduced)}
+      preload={still ? "none" : eager || !loops ? "auto" : "metadata"}
       onError={onError}
     />
   );

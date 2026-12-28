@@ -55,14 +55,10 @@
   grid-area: photo;
   align-self: center;
   display: block;
-  min-width: 0;
-}
-
-.about-hero__photo img {
-  display: block;
   width: 100%;
-  height: auto;
-  /* keeps 720 × 552 */
+  min-width: 0;
+  /* holds the space before the poster arrives */
+  aspect-ratio: 720 / 552;
   border-radius: 1rem;
 }
 

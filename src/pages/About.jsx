@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import ProjectVideo from "../components/ProjectVideo.jsx";
 import { tx, useLanguage } from "../i18n/LanguageContext.jsx";
 import "../styles/about.css";
 
@@ -9,7 +10,14 @@ const HERO = {
     en: "I’m a front-end developer based in Taiwan. I started in UI/UX design and now build storefronts and membership experiences.",
     zh: "我是在台灣的前端工程師，從 UI/UX 設計起步，現在負責打造電商店面與會員體驗。",
   },
-  photoAlt: { en: "YiHsuan Fan", zh: "范翊萱" },
+  // A 2.8 s loop: the poster is its first frame, the still is the frame that
+  // faces the camera, for when the loop can't play.
+  photo: {
+    src: "/portrait.mp4",
+    poster: "/portrait-poster.webp",
+    still: "/portrait-still.webp",
+    label: { en: "YiHsuan Fan", zh: "范翊萱" },
+  },
 };
 
 // Strengths: one word each, plus a line or two of proof.
@@ -286,19 +294,12 @@ export default function About() {
         >
           YiHsuan <span className="about-hero__last">Fan.</span>
         </h1>
-        <picture className="about-hero__photo">
-          <source
-            srcSet="/portrait-still.webp"
-            media="(prefers-reduced-motion: reduce)"
-          />
-          <img
-            src="/portrait.webp"
-            width="720"
-            height="552"
-            alt={t(HERO.photoAlt)}
-            decoding="async"
-          />
-        </picture>
+        <ProjectVideo
+          video={HERO.photo}
+          variant="figure"
+          eager
+          className="about-hero__photo"
+        />
         <p className="about-hero__intro">{t(HERO.intro)}</p>
         <ul className="about-footer__links">
           {FOOTER_LINKS.map((link) => (
