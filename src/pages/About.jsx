@@ -66,7 +66,7 @@ const EXPERIENCE = [
       },
       {
         en: "Built a delivery flow from scratch by integrating Detrack with Shopify, including a delivery-date picker in the cart. It handled 238 orders in 3 months.",
-        zh: "從零建立外送流程，串接 Detrack 與 Shopify，並在購物車加入到貨日期選擇，3 個月內處理 238 筆訂單。",
+        zh: "從零建立配送流程，串接 Detrack 與 Shopify，並在購物車加入到貨日期選擇，3 個月內處理 238 筆訂單。",
       },
       {
         en: "Built a pizza brand's member campaign in 20 days with a backend developer, handling duplicate entries and submissions after the campaign ended. In its first two weeks it brought 81 new members, and orders were 40% above the average for the year before the campaign.",
