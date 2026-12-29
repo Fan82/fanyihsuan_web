@@ -57,32 +57,32 @@ const EXPERIENCE = [
     role: { en: "Front-End Developer", zh: "前端工程師" },
     details: [
       {
-        en: "Led the rebrand of a luxury brand's Singapore Shopify store, from requirements to launch.",
-        zh: "主導精品品牌新加坡 Shopify 官網改版，從需求確認到上線。",
+        en: "Designed and built an 8-step browser tool that turned a Singapore Shopify store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
+        zh: "設計並開發 8 個步驟的瀏覽器工具，把新加坡 Shopify 商店轉成繁體中文商店。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有任何標記錯誤。",
       },
       {
-        en: "Built a delivery flow from scratch by integrating Detrack with Shopify, handling 238 orders in 3 months.",
-        zh: "從零建立配送流程，整合 Detrack 與 Shopify，上線 3 個月處理 238 筆訂單。",
+        en: "Led the rebrand of a luxury brand's Singapore Shopify store from requirements to launch as the only front-end developer.",
+        zh: "以唯一前端工程師的身分，主導奢侈品牌新加坡 Shopify 商店的品牌改版，從需求一路做到上線。",
       },
       {
-        en: "Built a pizza brand's member campaign in 20 days with a backend developer, handling duplicate entries and submissions after the campaign ended. In its first two weeks, the campaign brought 81 new members and orders grew 40%.",
-        zh: "與後端工程師合作，20 天內完成披薩品牌會員活動，處理重複參加、活動結束後提交等情境。活動上線兩週新增 81 位會員，訂單成長 40%。",
+        en: "Built a delivery flow from scratch by integrating Detrack with Shopify, including a delivery-date picker in the cart. It handled 238 orders in 3 months.",
+        zh: "從零建立外送流程，串接 Detrack 與 Shopify，並在購物車加入到貨日期選擇，3 個月內處理 238 筆訂單。",
       },
       {
-        en: "Built a gift-with-purchase campaign on native Shopify. Gift-set sales grew 3.7x in 15 days.",
-        zh: "以 Shopify 原生功能開發滿額贈活動，15 天內禮盒銷量成長 3.7 倍。",
+        en: "Built a pizza brand's member campaign in 20 days with a backend developer, handling duplicate entries and submissions after the campaign ended. In its first two weeks it brought 81 new members, and orders were 40% above the average for the year before the campaign.",
+        zh: "和後端工程師在 20 天內完成披薩品牌的會員活動，處理重複報名與活動結束後的送出。活動開始後兩週內新增 81 位會員，訂單比活動前一年的平均高 40%。",
       },
       {
-        en: "Built an 8-step browser tool to turn the Singapore store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
-        zh: "開發 8 步驟的瀏覽器工具，將新加坡官網轉成繁體中文官網。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有出現任何標記錯誤。",
+        en: "Built a gift-with-purchase campaign on native Shopify features with custom cart JavaScript. In 15 days, gift-set sales reached 3.7x the average for the year before the campaign.",
+        zh: "用 Shopify 原生功能加上自訂購物車 JavaScript 完成滿額贈活動，15 天內禮盒銷量達到活動前一年平均的 3.7 倍。",
       },
       {
         en: "Built a member registration form with marketing consent tracking, synced to BON CRM. Traced a consent-status tagging error to a third-party app and worked with its developers on the fix.",
-        zh: "開發會員註冊表單與行銷訂閱同意紀錄，並同步至 BON CRM；追查訂閱狀態標記錯誤，定位到第三方 App，並持續與其開發團隊追蹤修正。",
+        zh: "建立含行銷同意追蹤的會員註冊表單，同步到 BON CRM；查出同意狀態標記錯誤來自第三方 App，並和對方開發者合作修正。",
       },
       {
-        en: "Worked in English with teams in Japan, Hong Kong, Korea, Singapore and Malaysia to clarify business rules and specs for each market.",
-        zh: "以英文與日本、香港、韓國、新加坡、馬來西亞團隊協作，釐清各市場的業務規則與規格。",
+        en: "Worked in English with teams in Japan, Hong Kong, Korea, Singapore and Malaysia to turn business rules into specs for each market.",
+        zh: "用英文和日本、香港、韓國、新加坡、馬來西亞的團隊合作，把各市場的商業規則整理成規格。",
       },
     ],
     tags: ["Shopify", "JavaScript", "Detrack", "BON CRM"],
@@ -96,7 +96,7 @@ const EXPERIENCE = [
     role: { en: "Volunteer UI Designer", zh: "志工 UI 設計師" },
     details: [
       {
-        en: "Designed user flows, data visualization and reward features for a sustainability app, collaborating remotely with international PMs and a React Native team.",
+        en: "Designed user flows, data visualizations and reward features for a sustainability app, working remotely with international PMs and a React Native team.",
         zh: "為永續 App 設計使用者流程、數據視覺化與獎勵功能，與遠端的國際 PM 及 React Native 團隊合作。",
       },
     ],
@@ -111,24 +111,24 @@ const EXPERIENCE = [
     },
     details: [
       {
-        en: "Designed and built UI for gaming platforms with PMs and engineers.",
-        zh: "與 PM、工程師合作，設計並開發遊戲平台介面。",
+        en: "Built reusable design system components to keep the gaming platform UI consistent.",
+        zh: "建立可重複使用的設計系統元件，讓遊戲平台介面保持一致。",
+      },
+      {
+        en: "Designed and built gaming platform UI with PMs and engineers.",
+        zh: "和 PM、工程師一起設計並開發遊戲平台介面。",
       },
       {
         en: "Removed duplicate UI components with engineers and made the game lobby load faster.",
-        zh: "與工程師一起移除重複的 UI 元件，提升遊戲大廳載入速度。",
+        zh: "和工程師一起移除重複的 UI 元件，加快遊戲大廳的載入速度。",
       },
       {
         en: "Simplified game lobby flows and information architecture, removing unnecessary steps.",
         zh: "簡化遊戲大廳流程與資訊架構，移除不必要的步驟。",
       },
       {
-        en: "Built reusable design system components to keep the UI consistent.",
-        zh: "建立可重複使用的設計系統元件，維持介面一致性。",
-      },
-      {
         en: "Found UX problems through user research, usability testing and behavior data.",
-        zh: "透過使用者研究、易用性測試與行為數據找出 UX 問題。",
+        zh: "從使用者研究、易用性測試與行為數據找出 UX 問題。",
       },
     ],
     tags: [
@@ -144,18 +144,15 @@ const EXPERIENCE = [
     role: { en: "UI Designer", zh: "UI 設計師" },
     details: [
       {
-        en: "Redesigned the mobile purchase flow for security products.",
-        zh: "重新設計資安產品的行動版購買流程。",
-      },
-      {
-        en: "Created wireframes, prototypes and UI specs in Figma, and worked with developers on responsive builds.",
-        zh: "以 Figma 製作 wireframe、prototype 與 UI 規格，並與工程師合作完成響應式開發。",
+        en: "Redesigned the mobile purchase flow for security products, with Figma wireframes, prototypes and UI specs, working with developers on responsive builds.",
+        zh: "重新設計資安產品的行動版購買流程，以 Figma 製作 wireframe、prototype 與 UI 規格，並與工程師合作完成響應式開發。",
       },
     ],
     tags: ["UI", "Figma", { en: "Product UX", zh: "產品 UX" }],
   },
 ];
 
+// Every skill listed in either résumé, so the page covers both.
 const SKILLS = [
   {
     label: { en: "Front-End Development", zh: "前端開發" },
@@ -172,36 +169,33 @@ const SKILLS = [
     ],
   },
   {
-    label: { en: "Integration", zh: "系統串接" },
+    label: { en: "Integration & Data", zh: "系統串接與資料" },
     items: [
       "RESTful APIs",
+      "Route Handlers",
+      "Supabase PostgreSQL",
       {
         en: "Third-party integrations (Detrack, BON CRM)",
-        zh: "三方系統整合（Detrack、BON CRM）",
+        zh: "第三方串接（Detrack、BON CRM）",
       },
+      "Shopify Liquid",
     ],
   },
   {
-    label: { en: "UI/UX & Product", zh: "UI/UX 與產品" },
+    label: { en: "UI/UX Design", zh: "UI/UX 設計" },
     items: [
+      "Figma",
+      { en: "Design Systems", zh: "設計系統" },
+      { en: "Prototyping", zh: "原型設計" },
       { en: "User Research", zh: "使用者研究" },
       { en: "Usability Testing", zh: "易用性測試" },
-      { en: "Design Systems", zh: "設計系統" },
-      "Prototyping",
-      "Figma",
+      { en: "Information Architecture", zh: "資訊架構" },
+      { en: "Interaction Design", zh: "互動設計" },
     ],
   },
   {
-    label: { en: "E-commerce Development", zh: "電商開發" },
-    items: [
-      "Shopify Liquid",
-      { en: "Theme Development", zh: "佈景主題開發" },
-      { en: "Cart and Checkout Logic", zh: "購物車與結帳規則" },
-    ],
-  },
-  {
-    label: { en: "Tools & Collaboration", zh: "工具與協作" },
-    items: ["Git", "GitHub", "Vercel"],
+    label: { en: "Tools", zh: "工具" },
+    items: ["Git", "GitHub", "Vercel", "Supabase", "Playwright"],
   },
 ];
 
