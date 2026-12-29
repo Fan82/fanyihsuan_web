@@ -209,13 +209,13 @@ const SKILLS = [
 const FOOTER_LINKS = [
   {
     label: { en: "Résumé (English)", zh: "英文履歷" },
-    href: "/resume/YiHsuan-Fan-Resume-EN.pdf",
-    download: "YiHsuan Fan Design Engineer.pdf",
+    href: "/resume/FanYiHsuan_Design%20Engineer.pdf",
+    download: "FanYiHsuan_Design Engineer.pdf",
     lang: "en",
   },
   {
     label: { en: "Résumé (Chinese)", zh: "中文履歷" },
-    href: "/resume/YiHsuan-Fan-Resume-ZH.pdf",
+    href: "/resume/范翊萱_Design%20Engineer.pdf",
     download: "范翊萱_Design Engineer.pdf",
     lang: "zh-Hant",
   },
