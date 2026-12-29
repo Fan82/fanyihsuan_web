@@ -235,6 +235,12 @@ D01 短片：從 demo 站 Products 頁錄製，Chrome 模擬慢速網路（延�
 - 本機量測（390px，慢速 4G 1.6 Mbps）：整段動畫載入完成從 24.5 秒縮短到 5.6 秒。
 - 原檔可以從 git 取回：`git show c03f4da:public/portrait.webp > portrait.webp`。
 
+### 分享預覽與關於頁間距（2026-12-29）
+
+- 分享標籤（`og:url`、`og:image`、`twitter:image`）原本指向已停用的 GitHub Pages，網頁與圖片都是 404。改成正式站網址，並補上 `public/og-image.png`（1200 × 630，49 KB）。
+- 預覽圖沿用首頁主視覺的文字與顏色，拿掉導覽列、按鈕和年份，小字放大到縮圖也能讀。首頁問候語或職稱改動時，這張圖要一起重做。
+- 關於頁自介與按鈕之間加上至少 32px 的間距。原本靠剩餘高度撐開，英文版在 1280 × 800 會貼在一起。
+
 ## 待補清單（每個階段結束、合併 main 前都要提醒 Fan）
 
 - [ ] Role Fit Analyzer 分析結果截圖：`public/projects/roleFitAnalyzer/case/d1-result.webp`（Fan 自己截，2x，完整結果頁，由 Claude 裁切）。

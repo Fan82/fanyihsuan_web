@@ -46,7 +46,8 @@
   grid-area: intro;
   align-self: start;
   max-width: 34rem;
-  margin: 1.75rem 0 0;
+  /* bottom: the least space above the buttons on short screens */
+  margin: 1.75rem 0 2rem;
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   line-height: 1.6;
 }
@@ -296,7 +297,7 @@
   }
 
   .about-hero__intro {
-    margin-top: 0;
+    margin: 0;
   }
 
   .about-job {
