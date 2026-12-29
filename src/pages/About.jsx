@@ -199,19 +199,22 @@ const SKILLS = [
   },
 ];
 
-// Both résumés are offered in either site language; `download` names the saved file.
+// Both résumés are offered in either site language and open in the browser's
+// PDF viewer. A saved copy is named after the file in the URL.
 const FOOTER_LINKS = [
   {
     label: { en: "Résumé (English)", zh: "英文履歷" },
     href: "/resume/FanYiHsuan_Design%20Engineer.pdf",
-    download: "FanYiHsuan_Design Engineer.pdf",
     lang: "en",
+    pdf: true,
+    newTab: true,
   },
   {
     label: { en: "Résumé (Chinese)", zh: "中文履歷" },
     href: "/resume/范翊萱_Design%20Engineer.pdf",
-    download: "范翊萱_Design Engineer.pdf",
     lang: "zh-Hant",
+    pdf: true,
+    newTab: true,
   },
   {
     label: { en: "Get in touch", zh: "聯絡我" },
@@ -230,7 +233,7 @@ const COPY = {
   contact: { en: "Résumé and contact", zh: "履歷與聯絡方式" },
   tagsLabel: { en: "Skills used", zh: "使用技能" },
   newTab: { en: "(opens in a new tab)", zh: "（在新分頁開啟）" },
-  pdf: { en: "(PDF download)", zh: "（下載 PDF）" },
+  pdf: { en: "(PDF)", zh: "（PDF）" },
 };
 
 // ─── Page ─────────────────────────────────────────────────────
@@ -301,16 +304,13 @@ export default function About() {
               <a
                 href={tx(link.href, language)}
                 className="about-footer__link"
-                download={link.download}
                 hrefLang={link.lang}
-                type={link.download ? "application/pdf" : undefined}
+                type={link.pdf ? "application/pdf" : undefined}
                 target={link.newTab ? "_blank" : undefined}
                 rel={link.newTab ? "noreferrer" : undefined}
               >
                 {t(link.label)}
-                {link.download && (
-                  <span className="sr-only"> {t(COPY.pdf)}</span>
-                )}
+                {link.pdf && <span className="sr-only"> {t(COPY.pdf)}</span>}
                 {link.newTab && (
                   <span className="sr-only"> {t(COPY.newTab)}</span>
                 )}
@@ -325,11 +325,7 @@ export default function About() {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  {link.download ? (
-                    <path d="M7 2v8M3.5 6.5L7 10l3.5-3.5M2.5 12.5h9" />
-                  ) : (
-                    <path d="M3 11L11 3M5 3h6v6" />
-                  )}
+                  <path d="M3 11L11 3M5 3h6v6" />
                 </svg>
               </a>
             </li>
