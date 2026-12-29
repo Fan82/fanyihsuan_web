@@ -34,7 +34,7 @@ const TRAITS = {
     {
       word: { en: "Honest", zh: "坦誠" },
       line: {
-        en: "If I don't know, then I don't know",
+        en: "If I don't know something, I say so.",
         zh: "不知道就說不知道",
       },
     },
@@ -57,7 +57,7 @@ const EXPERIENCE = [
     role: { en: "Front-End Developer", zh: "前端工程師" },
     details: [
       {
-        en: "Designed and built an 8-step browser tool that turned a Singapore Shopify store into a Traditional Chinese store. Marketing used it to translate 1,367 rows and fill all 93 products, with zero marker errors on merge.",
+        en: "Designed and built an 8-step browser tool that turned a Singapore Shopify store into a Traditional Chinese store. Marketing used it to translate 1,367 rows of content and complete all 93 product listings, with zero marker errors on merge.",
         zh: "設計並開發 8 個步驟的瀏覽器工具，把新加坡 Shopify 商店轉成繁體中文商店。行銷團隊用它翻譯 1,367 列內容、補齊全部 93 項商品，合併時沒有任何標記錯誤。",
       },
       {
@@ -69,7 +69,7 @@ const EXPERIENCE = [
         zh: "從零建立配送流程，串接 Detrack 與 Shopify，並在購物車加入到貨日期選擇，3 個月內處理 238 筆訂單。",
       },
       {
-        en: "Built a pizza brand's member campaign in 20 days with a backend developer, handling duplicate entries and submissions after the campaign ended. In its first two weeks it brought 81 new members, and orders were 40% above the average for the year before the campaign.",
+        en: "Built a pizza brand's member campaign in 20 days with a backend developer, adding safeguards against duplicate entries and late submissions. In its first two weeks, it brought in 81 new members, and orders were 40% above the average for the year before the campaign.",
         zh: "和後端工程師在 20 天內完成披薩品牌的會員活動，處理重複報名與活動結束後的送出。活動開始後兩週內新增 81 位會員，訂單比活動前一年的平均高 40%。",
       },
       {
@@ -119,7 +119,7 @@ const EXPERIENCE = [
         zh: "和 PM、工程師一起設計並開發遊戲平台介面。",
       },
       {
-        en: "Removed duplicate UI components with engineers and made the game lobby load faster.",
+        en: "Worked with engineers to remove duplicate UI components, making the game lobby load faster.",
         zh: "和工程師一起移除重複的 UI 元件，加快遊戲大廳的載入速度。",
       },
       {
@@ -144,7 +144,7 @@ const EXPERIENCE = [
     role: { en: "UI Designer", zh: "UI 設計師" },
     details: [
       {
-        en: "Redesigned the mobile purchase flow for security products, with Figma wireframes, prototypes and UI specs, working with developers on responsive builds.",
+        en: "Redesigned the mobile purchase flow for security products. Created wireframes, prototypes and UI specs in Figma, and worked with developers on responsive builds.",
         zh: "重新設計資安產品的行動版購買流程，以 Figma 製作 wireframe、prototype 與 UI 規格，並與工程師合作完成響應式開發。",
       },
     ],
